@@ -32,14 +32,12 @@ seven-second scratch health probe reproduced the HTTP client stall in
 the isolated shell and returned HTTP 200 outside that shell. The
 iteration curve uses the direct handler and has no traceback timer.
 
-The upcoming 100 bb precompute experiment fixes a 2.5 bb button raise,
+The 100 bb precompute experiment fixes a 2.5 bb button raise,
 big-blind call and big-blind flop check, with no opponent profile. The
 existing exact cache keys include the board and hero combo. Even with
 one canonical order for each board, a fixed line has
 22,100 × 1,176 = 25,989,600 possible board-and-hero combinations before
-accounting for selection effects from preflop strategy. The experiment
-will measure serialized payload sizes and exact repeat hits on paired,
-rainbow, two-tone and monotone textures in a separate scratch file.
+accounting for selection effects from preflop strategy.
 
 ## Iteration curve and previews under concurrent learning load
 
@@ -59,6 +57,7 @@ latency differences with less exposure to host variation.
 | 48 iterations | 2.767 s | 3.389 s | 4.994 s | 6.300 s | 134/144 | 133/144 | 0.1810 bb (144/144) | 0 |
 | Current quick answer | — | 0.005 s | 0.006 s | 0.009 s | 75/144 | 75/144 | 7.6720 bb (144/144) | 0 |
 | Expert rule preview | — | 0.002 s | 0.002 s | 0.003 s | 61/144 | 48/144 | 2.7304 bb (79/144) | 0 |
+| Precomputed exact flop hit | — | 0.380 s | — | — | 12/12 hits | 12/12 hits | 0 bb on hits | 28.52 MiB for 12 |
 
 All four fixed budgets matched the 48 preflop actions and sizes. The
 largest observed EV costs for 8, 16, 32 and 48 iterations were 21.04,
@@ -74,3 +73,35 @@ fixed budget exceeded the target on the turn and river. Keep full
 advice as the default. The 48-iteration arm is an owner option for
 offline evaluation because it agreed on the most actions and sizes.
 Its 22.85 bb outlier weighs against enabling it for regular advice.
+
+## Exact precomputed flops
+
+The 12 fixed-line trials included three examples in each texture
+group. A deliberate exact replay hit disk 12 times out of 12 after
+the memory caches were cleared. Cold p95 was 938.90 ms and disk-hit
+p95 was 380.33 ms. The temporary SQLite file used 29,908,992 bytes.
+The mean payload was 2,487,615 bytes.
+
+The 22,100 unordered boards include 10,296 two-tone boards, 6,864
+rainbow boards, 3,796 paired or tripled boards and 1,144 monotone
+boards under this grouping. Three sampled exact entries fit an 8 MiB
+payload budget before SQLite overhead. For uniformly sampled boards
+and hero cards in this fixed line, three exact entries cover about
+0.0000115% of requests. That estimate assumes a canonical board
+order and excludes other preflop sizes. Texture coverage alone does
+not cause a cache hit. A separate bundled cache of these exact
+entries would rarely hit fresh deals.
+
+## Exact implementation candidates
+
+Replacing the normalization copies in CFR preserved the exact
+policies in the synthetic microbenchmark. At 169 and 600 combos
+the candidate was slower, so it was discarded.
+
+The chosen lock-fitting change skips the last scale update, which
+the solver never reads. C- and Fortran-order synthetic cases with
+169, 600 and 1,100 combos returned identical fitted policies. At
+1,100 combos the median across repeated batches of 300 calls went
+from 442.23 to 422.06 ms for C-order arrays and from 834.59 to
+802.41 ms for Fortran-order arrays. Those are component timings.
+The full default reference suite is running on the implementation.
