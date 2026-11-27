@@ -112,3 +112,23 @@ Set `POKER_COACH_POSTFLOP_ITERATIONS` to `8`, `16`, `32` or `48`
 before starting Coach to try an experimental budget. An unset variable
 uses the full policy. The solve cache keys include the iteration
 budget, so it keeps exact and reduced policies separate.
+
+## Randomized timing repeat
+
+The repeat ran 12 requests per street in randomized budget order.
+It cleared the memory solve and equity caches for each request,
+disabled disk caching and verified the default fingerprint on all
+36 spots. The table shows the median ratio of the candidate time to
+the full-solve time for the identical request.
+
+| Budget | Flop | Turn | River |
+| --- | ---: | ---: | ---: |
+| 8 | 0.391 | 0.389 | 0.328 |
+| 16 | 0.434 | 0.483 | 0.465 |
+| 32 | 0.637 | 0.656 | 0.651 |
+| 48 | 0.868 | 0.813 | 0.811 |
+
+Each lower budget reduced the median paired time on every street.
+The p95 at 12 samples is the slowest request. The best p95 across
+the reduced arms was 1.13 s on the flop, 1.81 s on the turn and
+1.84 s on the river. This timing repeat did not reach sub-second p95.
