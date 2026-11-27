@@ -34,6 +34,22 @@ On the opponent's turn, **Recent** records a legal bet or raise from their saved
 
 The Coach is manual entry for study, review, and practice. Using real-time assistance while playing on a poker site breaks most sites' rules; this project does not automate or assist play on any site.
 
+### How opponent learning works
+
+Log finished heads-up hands under the same opponent name. Coach counts
+the actions you saw, such as how often that opponent bets when checked to
+or folds when facing a bet. It keeps those counts across visits and gives
+more weight to a read when it has seen more chances for that action.
+Showdown cards you enter help it estimate how closely bets and calls
+track hand strength. You can see the sample size and confidence for each
+read in the profile.
+
+The full solver remains the default. In the overnight 192-spot comparison,
+16 iterations reached a 0.68-second flop p95 and matched 115 of 144
+postflop actions. The turn and river remained above one second. The
+48-iteration arm matched 134 of 144 actions. Timing varied as the machine
+load changed. [Overnight speed measurements](autopilot/overnight/postflop-speed-options.md)
+
 ## Analyzer
 
 The Analyzer supports:

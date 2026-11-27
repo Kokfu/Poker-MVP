@@ -350,3 +350,25 @@ before and after. The direct service call's cold-profile p95 fell from
 cohorts each contained 24 observations. These timings exclude HTTP and
 measure the non-decision responses. The midnight full suite covered
 the hero path with all 192 reference answers.
+
+### November 28 overnight postflop budgets
+
+All 192 default response fingerprints matched. During concurrent
+learning, default p95 was 3.86 s on the flop, 8.15 s on the turn and
+10.20 s on the river. Preflop p95 ranged from 1.01 to 3.78 s across
+arms while its budget stayed fixed, showing substantial variation in
+host timing.
+
+The 16-iteration arm recorded p95 of 0.68, 1.18 and 1.30 s by street.
+It matched the full answer on 115 of 144 actions and 108 of 144
+actions with size. The 48-iteration arm agreed on 134 actions and
+133 exact action-size pairs. A single 48-iteration river decision
+gave up 22.85 bb when evaluated using the full solve's continuation.
+The iteration override is opt-in. The existing preview matched 75
+actions, and the rule-based preview matched 61.
+
+For 12 deliberately repeated 100 bb button-versus-big-blind flops,
+the separate exact cache reduced p95 from 938.90 to 380.33 ms. Its
+file used 28.52 MiB. An 8 MiB payload budget fit three sampled entries
+and covered about 0.0000115% of uniform fresh board-and-hand draws for
+one fixed line. [Full measurements and method](postflop-speed-options.md)

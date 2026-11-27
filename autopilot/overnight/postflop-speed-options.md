@@ -104,4 +104,11 @@ the solver never reads. C- and Fortran-order synthetic cases with
 1,100 combos the median across repeated batches of 300 calls went
 from 442.23 to 422.06 ms for C-order arrays and from 834.59 to
 802.41 ms for Fortran-order arrays. Those are component timings.
-The full default reference suite is running on the implementation.
+The implementation passed 84 focused tests and all 1,190 backend
+tests. The independent post-commit reference replay matched all 192
+default responses.
+
+Set `POKER_COACH_POSTFLOP_ITERATIONS` to `8`, `16`, `32` or `48`
+before starting Coach to try an experimental budget. An unset variable
+uses the full policy. The solve cache keys include the iteration
+budget, so it keeps exact and reduced policies separate.
