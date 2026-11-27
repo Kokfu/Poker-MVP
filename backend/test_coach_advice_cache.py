@@ -15,6 +15,8 @@ from coach.service import _PROFILES, advise, log_hand, spot_to_dict
 from coach.store import HandStore
 from main import app
 from solver.bot import _PREFLOP_CACHE, SolverBot
+from solver.cfr import RangeSolver
+from solver.exact_cache import ExactCache
 from solver.preflop import load_charts, load_class_equity
 from test_coach import spot
 
@@ -23,6 +25,29 @@ def comparable(response):
     result = deepcopy(response)
     result["explanation"].pop("solve_seconds", None)
     return result
+
+
+def test_postflop_iteration_override_has_a_separate_solve_cache_key(monkeypatch, tmp_path):
+    store = HandStore(tmp_path / "iterations.sqlite")
+    flop = spot(("villain", "raise", 250), ("hero", "call"), board=("7h", "8d", "2c"), position="big_blind")
+    budgets = []
+    original = RangeSolver.solve
+
+    def solve(self, iterations, *args, **kwargs):
+        budgets.append(iterations)
+        return original(self, iterations, *args, **kwargs)
+
+    monkeypatch.setattr("coach.advisor._SOLVES", ExactCache(4))
+    monkeypatch.setattr(RangeSolver, "solve", solve)
+    monkeypatch.setenv("POKER_COACH_SOLVE_CACHE", "1")
+    monkeypatch.setenv("POKER_COACH_POSTFLOP_ITERATIONS", "16")
+    reduced = advise(flop, store=store)
+    assert comparable(advise(flop, store=store)) == comparable(reduced)
+
+    monkeypatch.delenv("POKER_COACH_POSTFLOP_ITERATIONS")
+    default = advise(flop, store=store)
+    assert comparable(advise(flop, store=store)) == comparable(default)
+    assert budgets == [16, SolverBot.iterations["flop"]]
 
 
 def test_cached_advice_matches_uncached_across_requests_and_profile_mutations(monkeypatch, tmp_path):

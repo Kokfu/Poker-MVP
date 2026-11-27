@@ -42,9 +42,11 @@ def fit_frequencies(sigma: np.ndarray, reach: np.ndarray, target: np.ndarray, fl
     # buffer keeps ``base``'s memory layout because NumPy sums a Fortran-ordered
     # array in a different order than a C-ordered one.
     weighted = np.empty_like(base, dtype=np.result_type(np.float64, reach.dtype))
-    for _ in range(rounds):
+    for iteration in range(rounds):
         fitted = base * scale[:, None]
         fitted /= fitted.sum(axis=0, keepdims=True)
+        if iteration == rounds - 1:
+            break  # The next scale is only used by a later round.
         np.multiply(fitted, reach, out=weighted)
         aggregate = weighted.sum(axis=1) / total
         scale = scale * target / np.maximum(aggregate, 1e-9)
