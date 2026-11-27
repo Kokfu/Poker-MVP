@@ -132,3 +132,13 @@ Each lower budget reduced the median paired time on every street.
 The p95 at 12 samples is the slowest request. The best p95 across
 the reduced arms was 1.13 s on the flop, 1.81 s on the turn and
 1.84 s on the river. This timing repeat did not reach sub-second p95.
+
+## Compressed flop payloads
+
+Lossless compression fit all 12 fixed-line entries in 7,397,376 bytes
+of SQLite storage, down from 29,908,992 bytes. All 12 deliberate
+repeat answers matched. In this run the compressed disk-hit p95
+was 616.32 ms and the incremental median encode cost was 269.07 ms.
+Timing varied between the two runs. Compression lifts modeled uniform
+coverage of the 12 entries to about 0.0000462% for the fixed line.
+That coverage still weighs against shipping a bundled exact cache.
