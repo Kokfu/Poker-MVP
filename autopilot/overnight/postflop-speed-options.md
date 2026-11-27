@@ -40,3 +40,13 @@ one canonical order for each board, a fixed line has
 accounting for selection effects from preflop strategy. The experiment
 will measure serialized payload sizes and exact repeat hits on paired,
 rainbow, two-tone and monotone textures in a separate scratch file.
+
+## Default under concurrent learning load
+
+The November 27 run starting at 16:23 MYT matched all 192 default
+response fingerprints. It took 11 minutes 2 seconds. The learning
+control ran concurrently. These times show the cost under that load.
+
+| Option | Preflop p95 | Flop p95 | Turn p95 | River p95 | Same action | Same action and size | Mean EV cost | Extra disk |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default 60/70/80 | 3.78 s | 3.86 s | 8.15 s | 10.20 s | 144/144 | 144/144 | 0 bb | 0 |
