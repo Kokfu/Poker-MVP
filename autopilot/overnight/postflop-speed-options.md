@@ -41,12 +41,36 @@ accounting for selection effects from preflop strategy. The experiment
 will measure serialized payload sizes and exact repeat hits on paired,
 rainbow, two-tone and monotone textures in a separate scratch file.
 
-## Default under concurrent learning load
+## Iteration curve and previews under concurrent learning load
 
 The November 27 run starting at 16:23 MYT matched all 192 default
 response fingerprints. It took 11 minutes 2 seconds. The learning
-control ran concurrently. These times show the cost under that load.
+control ran throughout the curve. Timing varied across arms. Preflop
+uses the same budget in every arm and its p95 ranged from 1.01 to
+3.78 seconds. A randomized, per-spot timing repeat can quantify the
+latency differences with less exposure to host variation.
 
 | Option | Preflop p95 | Flop p95 | Turn p95 | River p95 | Same action | Same action and size | Mean EV cost | Extra disk |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Default 60/70/80 | 3.78 s | 3.86 s | 8.15 s | 10.20 s | 144/144 | 144/144 | 0 bb | 0 |
+| 8 iterations | 3.307 s | 1.247 s | 2.436 s | 3.227 s | 108/144 | 101/144 | 0.4361 bb (144/144) | 0 |
+| 16 iterations | 1.014 s | 0.683 s | 1.179 s | 1.301 s | 115/144 | 108/144 | 0.2385 bb (144/144) | 0 |
+| 32 iterations | 1.079 s | 0.883 s | 1.417 s | 1.704 s | 127/144 | 123/144 | 0.1423 bb (144/144) | 0 |
+| 48 iterations | 2.767 s | 3.389 s | 4.994 s | 6.300 s | 134/144 | 133/144 | 0.1810 bb (144/144) | 0 |
+| Current quick answer | — | 0.005 s | 0.006 s | 0.009 s | 75/144 | 75/144 | 7.6720 bb (144/144) | 0 |
+| Expert rule preview | — | 0.002 s | 0.002 s | 0.003 s | 61/144 | 48/144 | 2.7304 bb (79/144) | 0 |
+
+All four fixed budgets matched the 48 preflop actions and sizes. The
+largest observed EV costs for 8, 16, 32 and 48 iterations were 21.04,
+14.99, 14.63 and 22.85 bb, respectively. At 48 iterations five spots
+lost at least 1 bb against the full solution's action. At 16 iterations
+twelve did. The mean can obscure large discrepancies on individual
+spots. Expert sizing mapped to the full action menu on 79 spots, so
+its displayed EV average covers a narrower set than the current quick
+answer.
+
+The 16-iteration arm achieved sub-second flop p95 in this run. Every
+fixed budget exceeded the target on the turn and river. Keep full
+advice as the default. The 48-iteration arm is an owner option for
+offline evaluation because it agreed on the most actions and sizes.
+Its 22.85 bb outlier weighs against enabling it for regular advice.
