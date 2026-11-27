@@ -26,6 +26,17 @@ resamples and statistics seed 91002. These intervals describe session
 variation on the observed development schedules. Later saved-profile
 sessions depend on earlier ones.
 
+## Initial expert schedule, first half
+
+The first 12 matched expert sessions reached the checkpoint at
+17:23 MYT on November 27. The saved arm scored +16.53 bb/100 and the
+fresh arm scored +120.86 bb/100. Their paired difference was
+−104.33 bb/100 with a 95% interval from −225.98 to +14.66 bb/100.
+Each arm contributed 1,440 hands. All duplicate deals verified and
+both arms recorded zero illegal actions, engine fallbacks and solver
+fallbacks. The interval still includes zero. The rest of the original
+schedule and the replication are in progress.
+
 ## How the profile uses history
 
 The model counts each completed hand's public actions. One old
