@@ -1,0 +1,42 @@
+# Postflop speed options
+
+The target is a one-second p95 for a fresh Coach request. The existing
+full solve remains the default. The November 27 reference run reported
+approximately 1.06 seconds on the flop, 1.96 on the turn and 2.42 on the
+river. The existing quick answer matched the full solve's action in
+75 of 144 postflop spots.
+
+## November 28 measurements
+
+The iteration curve uses all 192 checked-in reference requests and the
+fixture's synthetic opponent histories. It checks the default response
+fingerprint on every spot, then compares constant postflop budgets of
+8, 16, 32 and 48 iterations. The default uses 60 on the flop, 70 on the
+turn and 80 on the river. Each budget runs in a separate process with a
+fresh temporary database and cache. The timing covers request-model
+validation and the advice handler. It excludes HTTP transport.
+
+P95 is the nearest-rank percentile for each street. Action agreement
+compares the selected action. Action and size agreement also compares
+the exact target amount. EV cost is the full solution's value for its
+chosen action minus its value for the candidate action, in big blinds.
+It uses the full solution's continuation and reports coverage when the
+candidate action or size is absent from that solution's action menu.
+The estimate can be negative because the default samples a mixed policy.
+
+The component profiling attempt stalled before the first spot in the
+isolated HTTP test client. A retry reached 20 matching reference
+fingerprints before a Windows access violation during the Python
+traceback timer. No complete component measurements survived. A
+seven-second scratch health probe reproduced the HTTP client stall in
+the isolated shell and returned HTTP 200 outside that shell. The
+iteration curve uses the direct handler and has no traceback timer.
+
+The upcoming 100 bb precompute experiment fixes a 2.5 bb button raise,
+big-blind call and big-blind flop check, with no opponent profile. The
+existing exact cache keys include the board and hero combo. Even with
+one canonical order for each board, a fixed line has
+22,100 × 1,176 = 25,989,600 possible board-and-hero combinations before
+accounting for selection effects from preflop strategy. The experiment
+will measure serialized payload sizes and exact repeat hits on paired,
+rainbow, two-tone and monotone textures in a separate scratch file.
