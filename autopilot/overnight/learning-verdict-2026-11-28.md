@@ -62,3 +62,21 @@ counts even when the mix of situations has shifted. The replication
 captures counts at each session boundary so the analysis can compare
 early and late action frequencies with the cumulative read and its
 pooled estimate.
+
+## Development follow-up
+
+The late range-expert penalty motivates a recency diagnostic. The
+candidate retains each seat's action counts from the previous three
+sessions and adds the current session as it plays. The candidate
+changes only the solver's model of its opponent. The opposing bot's
+model and the solver's showdown read continue to accumulate. This
+isolates the effect of remembering fewer action opportunities.
+
+Use the first 12 sessions of the range-expert replication at offset
+153800. Compare its paired scores with the same 12 fresh sessions
+and use the saved sessions as a secondary comparison. The first
+four candidate sessions should reproduce the saved arm, since the
+three-session window has yet to discard any history. Report all
+12 sessions and the final eight when the window can affect advice.
+This design uses development deals and leaves the production policy
+as configured.
