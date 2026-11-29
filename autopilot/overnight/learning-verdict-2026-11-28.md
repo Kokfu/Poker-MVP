@@ -82,6 +82,23 @@ observed late frequency and retained some of the earlier rate.
 The action samples also depend on how the solver and opponent played,
 so the differences can reflect changes in the situations they reached.
 
+## Range-expert replication stopped after 11 saved sessions
+
+The first attempt ran out of memory after its first completed session.
+The retry reached 11 sessions, then Windows denied an atomic checkpoint
+replacement. The fresh arm continued. The saved prefix can diagnose
+profile lag and be compared with the matching fresh prefix, while
+the 24-session replication and its late half remain incomplete.
+
+The following comparison uses sessions 1–5 and 6–11 of that saved arm.
+
+| Solver seat | Read | Sessions 1–5 | Estimate after 5 | Sessions 6–11 | Estimate after 11 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| B | Flop call facing a bet | 4/19 (21.1%) | 22.1% | 19/47 (40.4%) | 34.0% |
+| A | Flop fold facing a bet | 42/92 (45.7%) | 45.1% | 21/65 (32.3%) | 40.0% |
+| B | Turn bet with no wager to call | 19/31 (61.3%) | 58.0% | 26/37 (70.3%) | 64.2% |
+| A | Preflop raise | 44/311 (14.1%) | 14.4% | 16/406 (3.9%) | 8.5% |
+
 ## Development follow-up
 
 The late range-expert penalty motivates a recency diagnostic. The
@@ -97,5 +114,6 @@ and use the saved sessions as a secondary comparison. The first
 four candidate sessions should reproduce the saved arm, since the
 three-session window has yet to discard any history. Report all
 12 sessions and the final eight when the window can affect advice.
+The secondary comparison uses the 11 available saved sessions.
 This design uses development deals and leaves the production policy
 as configured.
