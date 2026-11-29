@@ -44,6 +44,11 @@ Showdown cards you enter help it estimate how closely bets and calls
 track hand strength. You can see the sample size and confidence for each
 read in the profile.
 
+In the overnight development study, the agent's cumulative profiles
+scored 126 bb/100 lower than fresh profiles across 48 matched expert
+sessions. The range-expert pool also favored fresh profiles and
+includes a partial replication. [Opponent learning results](autopilot/overnight/learning-verdict-2026-11-28.md)
+
 The full solver remains the default. In the overnight 192-spot comparison,
 16 iterations reached a 0.68-second flop p95 and matched 115 of 144
 postflop actions. The turn and river remained above one second. The

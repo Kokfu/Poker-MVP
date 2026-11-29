@@ -103,9 +103,10 @@ so the differences can reflect changes in the situations they reached.
 
 The first attempt ran out of memory after its first completed session.
 The retry reached 11 sessions, then Windows denied an atomic checkpoint
-replacement. The fresh arm continued. The saved prefix can diagnose
-profile lag and be compared with the matching fresh prefix, while
-the 24-session replication and its late half remain incomplete.
+replacement. The fresh arm completed all 24 sessions with zero illegal
+actions, engine or solver fallbacks, and deal mismatches. The saved
+prefix can diagnose profile lag and be compared with the matching fresh
+prefix. The 24-session replication and its late half remain incomplete.
 
 | Comparison | Matched sessions | Saved minus fresh, bb/100 [95% interval] |
 | --- | ---: | ---: |
@@ -137,12 +138,20 @@ changes only the solver's model of its opponent. The opposing bot's
 model and the solver's showdown read continue to accumulate. This
 isolates the effect of remembering fewer action opportunities.
 
-Use the first 12 sessions of the range-expert replication at offset
-153800. Compare its paired scores with the same 12 fresh sessions
-and use the saved sessions as a secondary comparison. The first
-four candidate sessions should reproduce the saved arm, since the
-three-session window has yet to discard any history. Report all
-12 sessions and the final eight when the window can affect advice.
-The secondary comparison uses the 11 available saved sessions.
-This design uses development deals and leaves the production policy
-as configured.
+The candidate ran 12 sessions against range expert at development
+offset 153800. Its first four sessions matched the cumulative
+saved arm exactly. All candidate deals verified with zero illegal
+actions, engine fallbacks and solver fallbacks.
+
+| Candidate minus control | Matched sessions | Difference in bb/100 [95% interval] |
+| --- | ---: | ---: |
+| Fresh, all matched | 12 | −71.97 [−178.05, +31.55] |
+| Fresh, window active | 8 | −100.76 [−258.02, +56.13] |
+| Cumulative saved, all available | 11 | +20.44 [−13.20, +64.50] |
+| Cumulative saved, window active | 7 | +32.12 [−21.31, +96.12] |
+
+The window's point estimate favored it over cumulative carryover and
+favored fresh profiles over the window. Every interval included zero.
+Keep the window as a development option. Owner review can determine
+whether another development schedule warrants a frozen strength gate.
+No holdout deals were used. [Strength-gate draft](recency-strength-gate-draft-2026-11-28.md)

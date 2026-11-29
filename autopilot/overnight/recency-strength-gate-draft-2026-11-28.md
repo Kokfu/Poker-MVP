@@ -6,6 +6,10 @@ learns during the current session. The solver keeps the existing
 showdown model, action menu, confidence thresholds and CFR budgets.
 The experiment does not affect the production Coach setting.
 
+The 12-session development comparison was inconclusive against
+both cumulative and fresh profiles. Keep this protocol in draft
+pending evidence from another development schedule.
+
 ## Arms and independent blocks
 
 - Candidate with the three-session action-count window.
