@@ -1,8 +1,11 @@
 # Opponent profile carryover
 
-Carryover hurt on both original matched development schedules.
-Replication on new deals is in progress. The first session for each
-opponent reproduced the saved arm exactly with both profiles empty.
+Carryover hurt on the matched development schedules. Against expert,
+the full replication confirmed the original result. Against range
+expert, the original schedule and the available pool both favored
+fresh profiles, while the incomplete replication alone was
+inconclusive. The first session for each matchup matched with both
+profiles empty.
 
 ## Comparison
 
@@ -63,11 +66,21 @@ captures counts at each session boundary so the analysis can compare
 early and late action frequencies with the cumulative read and its
 pooled estimate.
 
-## Expert action counts on the replication schedule
+## Expert replication and pooled estimate
 
-The first 12 matched sessions at offset 147200 gave saved minus
-fresh of −173.35 bb/100 [−284.84, −53.42]. The second half is still
-running. The completed pairs had zero illegal actions and fallbacks.
+| Comparison | Matched sessions | Saved minus fresh, bb/100 [95% interval] |
+| --- | ---: | ---: |
+| Replication overall | 24 | −146.14 [−219.88, −70.71] |
+| Replication first half | 12 | −173.35 [−284.84, −53.42] |
+| Replication second half | 12 | −118.93 [−221.23, −11.01] |
+| Pooled overall | 48 | −125.96 [−180.98, −71.37] |
+| Pooled first half | 24 | −138.84 [−225.00, −60.98] |
+| Pooled second half | 24 | −113.08 [−187.32, −33.37] |
+
+The expert replication verified all 5,760 hands and recorded zero
+illegal actions, engine fallbacks and solver fallbacks.
+
+## Expert action counts on the replication schedule
 
 These reads come from the saved-profile arm, measured separately for
 each solver seat. The midpoint read is the solver's partially pooled
