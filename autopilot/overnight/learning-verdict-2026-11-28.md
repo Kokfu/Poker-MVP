@@ -94,6 +94,18 @@ replacement. The fresh arm continued. The saved prefix can diagnose
 profile lag and be compared with the matching fresh prefix, while
 the 24-session replication and its late half remain incomplete.
 
+| Comparison | Matched sessions | Saved minus fresh, bb/100 [95% interval] |
+| --- | ---: | ---: |
+| Replication sessions 1–11 | 11 | −78.95 [−219.66, +44.65] |
+| All available sessions across both schedules | 35 | −79.06 [−150.61, −10.39] |
+| Available first-half sessions across both schedules | 23 | −42.91 [−132.31, +40.15] |
+| Original second-half sessions only | 12 | −148.36 [−259.62, −54.08] |
+
+All 11 replication pairs verified with zero illegal actions and
+fallbacks. The pooled intervals resample within each schedule and
+weight each available session equally. The replication prefix alone
+includes zero, and the pool has no second-half replication evidence.
+
 The following comparison uses sessions 1–5 and 6–11 of that saved arm.
 
 | Solver seat | Read | Sessions 1–5 | Estimate after 5 | Sessions 6–11 | Estimate after 11 |
