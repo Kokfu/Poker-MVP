@@ -65,6 +65,10 @@ pooled estimate.
 
 ## Expert action counts on the replication schedule
 
+The first 12 matched sessions at offset 147200 gave saved minus
+fresh of −173.35 bb/100 [−284.84, −53.42]. The second half is still
+running. The completed pairs had zero illegal actions and fallbacks.
+
 These reads come from the saved-profile arm, measured separately for
 each solver seat. The midpoint read is the solver's partially pooled
 estimate after session 12. Late counts describe sessions 13–24.
