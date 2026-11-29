@@ -63,6 +63,25 @@ captures counts at each session boundary so the analysis can compare
 early and late action frequencies with the cumulative read and its
 pooled estimate.
 
+## Expert action counts on the replication schedule
+
+These reads come from the saved-profile arm, measured separately for
+each solver seat. The midpoint read is the solver's partially pooled
+estimate after session 12. Late counts describe sessions 13–24.
+
+| Solver seat | Read | First-half actions | Midpoint estimate | Second-half actions | Final estimate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| B | Turn fold facing a bet | 12/41 (29.3%) | 31.4% | 3/24 (12.5%) | 25.5% |
+| A | River bets when checked to | 19/35 (54.3%) | 53.7% | 21/31 (67.7%) | 59.7% |
+| A | Turn bets when checked to | 42/66 (63.6%) | 61.8% | 42/57 (73.7%) | 67.1% |
+| B | Turn raise facing a bet | 12/41 (29.3%) | 27.5% | 4/24 (16.7%) | 23.9% |
+
+All four midpoint reads had high confidence because lock confidence
+uses pooled opportunities. The cumulative read moved toward the
+observed late frequency and retained some of the earlier rate.
+The action samples also depend on how the solver and opponent played,
+so the differences can reflect changes in the situations they reached.
+
 ## Development follow-up
 
 The late range-expert penalty motivates a recency diagnostic. The
