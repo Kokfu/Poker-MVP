@@ -1,8 +1,8 @@
 # Opponent profile carryover
 
-The matched development runs are in progress. The first expert
-session reproduced the saved arm exactly, including its scores and
-diagnostic counts, with both arms starting from empty profiles.
+Carryover hurt on both original matched development schedules.
+Replication on new deals is in progress. The first session for each
+opponent reproduced the saved arm exactly with both profiles empty.
 
 ## Comparison
 
@@ -26,16 +26,24 @@ resamples and statistics seed 91002. These intervals describe session
 variation on the observed development schedules. Later saved-profile
 sessions depend on earlier ones.
 
-## Initial expert schedule, first half
+## Original matched schedules
 
-The first 12 matched expert sessions reached the checkpoint at
-17:23 MYT on November 27. The saved arm scored +16.53 bb/100 and the
-fresh arm scored +120.86 bb/100. Their paired difference was
-−104.33 bb/100 with a 95% interval from −225.98 to +14.66 bb/100.
-Each arm contributed 1,440 hands. All duplicate deals verified and
-both arms recorded zero illegal actions, engine fallbacks and solver
-fallbacks. The interval still includes zero. The rest of the original
-schedule and the replication are in progress.
+| Opponent | Sessions | Saved bb/100 | Fresh bb/100 | Saved minus fresh, bb/100 [95% interval] |
+| --- | --- | ---: | ---: | ---: |
+| Expert | All 24 | −5.51 | +100.27 | −105.78 [−187.28, −27.12] |
+| Expert | First 12 | +16.53 | +120.86 | −104.33 [−225.98, +14.66] |
+| Expert | Last 12 | −27.55 | +79.68 | −107.23 [−229.34, +7.84] |
+| Range expert | All 24 | −71.24 | +7.88 | −79.12 [−158.60, −1.18] |
+| Range expert | First 12 | −47.38 | −37.51 | −9.87 [−117.06, +99.04] |
+| Range expert | Last 12 | −95.10 | +53.26 | −148.36 [−259.62, −54.08] |
+
+Each arm contributed 2,880 hands per opponent. All 11,520 hands
+passed duplicate-deal verification. Illegal actions, engine
+fallbacks and solver fallbacks were all zero. The overall intervals
+were below zero for both opponents. The range-expert penalty was
+concentrated in its second half, while the expert estimates were
+similar in both halves. These are development diagnostics for the
+observed schedules.
 
 ## How the profile uses history
 
