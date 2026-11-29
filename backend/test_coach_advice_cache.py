@@ -364,3 +364,44 @@ def test_delete_all_also_removes_the_solve_cache(tmp_path):
     cache.write_bytes(b"cached strategies")
     store.delete_all()
     assert not cache.exists()
+
+
+@pytest.mark.parametrize("street", ["preflop", "flop"])
+def test_delete_all_invalidates_a_pending_disk_cache_write(monkeypatch, tmp_path, street):
+    from coach.store import solve_cache_path
+
+    store = HandStore(tmp_path / "pending.sqlite")
+    store.add("Synthetic", {})
+    cache = solve_cache_path(store.path)
+    ready = Event()
+    release = Event()
+    if street == "preflop":
+        value = {0: np.full((2, 3), .5)}
+        tree = SimpleNamespace(nodes=[SimpleNamespace(kind="decision", index=0, actions=("fold", "call"))])
+    else:
+        value = SimpleNamespace(solver=object(), unlocked_average=None, sized_info=None,
+                                locked_nodes=1, candidate_locks=1, seconds=0.)
+        monkeypatch.setattr(solve_disk, "_pack", lambda solve: b"synthetic disk cache payload")
+
+    def compute():
+        ready.set()
+        assert release.wait(timeout=5)
+        return value
+
+    def load():
+        if street == "preflop":
+            return solve_disk.load_preflop_policy(cache, ("test",), tree, 3, compute)
+        return solve_disk.load_or_compute(cache, ("test",), None, None, None, compute)
+
+    with ThreadPoolExecutor(max_workers=1) as worker:
+        pending = worker.submit(load)
+        try:
+            assert ready.wait(timeout=5)
+            assert store.delete_all() == 1
+        finally:
+            release.set()
+        assert pending.result(timeout=5) is value
+    assert not cache.exists()
+
+    assert load() is value
+    assert cache.is_file()

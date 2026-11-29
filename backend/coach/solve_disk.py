@@ -18,6 +18,7 @@ import numpy as np
 from solver.bot import StreetSolve
 from solver.cfr import RangeSolver
 from solver.tree import StreetTree
+from .store import current_solve_cache, solve_cache_revision
 
 
 _LIMIT = 32 * 1024 * 1024  # disposable; oldest solves go first
@@ -123,7 +124,9 @@ def _write(path, key, solve):
         return  # A failed write must not interfere with advice.
 
 
-def load_or_compute(path, exact_key, root_state, menu, ranges, compute):
+def load_or_compute(path, exact_key, root_state, menu, ranges, compute, *, revision=None):
+    if revision is None:
+        revision = solve_cache_revision(path)
     try:
         key = _key_digest(exact_key)
     except OSError:
@@ -132,11 +135,15 @@ def load_or_compute(path, exact_key, root_state, menu, ranges, compute):
     if cached is not None:
         return cached
     solve = compute()
-    _write(path, key, solve)
+    with current_solve_cache(path, revision) as current:
+        if current:
+            _write(path, key, solve)
     return solve
 
 
-def load_preflop_policy(path, exact_key, tree, classes, compute):
+def load_preflop_policy(path, exact_key, tree, classes, compute, *, revision=None):
+    if revision is None:
+        revision = solve_cache_revision(path)
     try:
         key = _key_digest(("locked_preflop", exact_key))
     except OSError:
@@ -155,18 +162,21 @@ def load_preflop_policy(path, exact_key, tree, classes, compute):
         pass
 
     policy = compute()
-    data = BytesIO()
-    np.savez(data, **{f"policy_{node}": values for node, values in policy.items()})
-    try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with closing(sqlite3.connect(path, timeout=0.05)) as connection, connection:
-            connection.execute("CREATE TABLE IF NOT EXISTS preflop_policies "
-                               "(ordinal INTEGER PRIMARY KEY, cache_key TEXT UNIQUE, payload BLOB NOT NULL)")
-            connection.execute("INSERT OR REPLACE INTO preflop_policies (cache_key, payload) VALUES (?, ?)",
-                               (key, data.getvalue()))
-            connection.execute("DELETE FROM preflop_policies WHERE ordinal IN "
-                               "(SELECT ordinal FROM preflop_policies ORDER BY ordinal DESC LIMIT -1 OFFSET ?)",
-                               (_PREFLOP_LIMIT,))
-    except (OSError, sqlite3.Error):
-        pass
+    with current_solve_cache(path, revision) as current:
+        if not current:
+            return policy
+        data = BytesIO()
+        np.savez(data, **{f"policy_{node}": values for node, values in policy.items()})
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with closing(sqlite3.connect(path, timeout=0.05)) as connection, connection:
+                connection.execute("CREATE TABLE IF NOT EXISTS preflop_policies "
+                                   "(ordinal INTEGER PRIMARY KEY, cache_key TEXT UNIQUE, payload BLOB NOT NULL)")
+                connection.execute("INSERT OR REPLACE INTO preflop_policies (cache_key, payload) VALUES (?, ?)",
+                                   (key, data.getvalue()))
+                connection.execute("DELETE FROM preflop_policies WHERE ordinal IN "
+                                   "(SELECT ordinal FROM preflop_policies ORDER BY ordinal DESC LIMIT -1 OFFSET ?)",
+                                   (_PREFLOP_LIMIT,))
+        except (OSError, sqlite3.Error):
+            pass
     return policy
