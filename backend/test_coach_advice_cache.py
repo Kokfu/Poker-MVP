@@ -15,6 +15,8 @@ from coach.service import _PROFILES, advise, log_hand, spot_to_dict
 from coach.store import HandStore
 from main import app
 from solver.bot import _PREFLOP_CACHE, SolverBot
+from solver.cfr import RangeSolver
+from solver.exact_cache import ExactCache
 from solver.preflop import load_charts, load_class_equity
 from test_coach import spot
 
@@ -23,6 +25,29 @@ def comparable(response):
     result = deepcopy(response)
     result["explanation"].pop("solve_seconds", None)
     return result
+
+
+def test_postflop_iteration_override_has_a_separate_solve_cache_key(monkeypatch, tmp_path):
+    store = HandStore(tmp_path / "iterations.sqlite")
+    flop = spot(("villain", "raise", 250), ("hero", "call"), board=("7h", "8d", "2c"), position="big_blind")
+    budgets = []
+    original = RangeSolver.solve
+
+    def solve(self, iterations, *args, **kwargs):
+        budgets.append(iterations)
+        return original(self, iterations, *args, **kwargs)
+
+    monkeypatch.setattr("coach.advisor._SOLVES", ExactCache(4))
+    monkeypatch.setattr(RangeSolver, "solve", solve)
+    monkeypatch.setenv("POKER_COACH_SOLVE_CACHE", "1")
+    monkeypatch.setenv("POKER_COACH_POSTFLOP_ITERATIONS", "16")
+    reduced = advise(flop, store=store)
+    assert comparable(advise(flop, store=store)) == comparable(reduced)
+
+    monkeypatch.delenv("POKER_COACH_POSTFLOP_ITERATIONS")
+    default = advise(flop, store=store)
+    assert comparable(advise(flop, store=store)) == comparable(default)
+    assert budgets == [16, SolverBot.iterations["flop"]]
 
 
 def test_cached_advice_matches_uncached_across_requests_and_profile_mutations(monkeypatch, tmp_path):
@@ -339,3 +364,44 @@ def test_delete_all_also_removes_the_solve_cache(tmp_path):
     cache.write_bytes(b"cached strategies")
     store.delete_all()
     assert not cache.exists()
+
+
+@pytest.mark.parametrize("street", ["preflop", "flop"])
+def test_delete_all_invalidates_a_pending_disk_cache_write(monkeypatch, tmp_path, street):
+    from coach.store import solve_cache_path
+
+    store = HandStore(tmp_path / "pending.sqlite")
+    store.add("Synthetic", {})
+    cache = solve_cache_path(store.path)
+    ready = Event()
+    release = Event()
+    if street == "preflop":
+        value = {0: np.full((2, 3), .5)}
+        tree = SimpleNamespace(nodes=[SimpleNamespace(kind="decision", index=0, actions=("fold", "call"))])
+    else:
+        value = SimpleNamespace(solver=object(), unlocked_average=None, sized_info=None,
+                                locked_nodes=1, candidate_locks=1, seconds=0.)
+        monkeypatch.setattr(solve_disk, "_pack", lambda solve: b"synthetic disk cache payload")
+
+    def compute():
+        ready.set()
+        assert release.wait(timeout=5)
+        return value
+
+    def load():
+        if street == "preflop":
+            return solve_disk.load_preflop_policy(cache, ("test",), tree, 3, compute)
+        return solve_disk.load_or_compute(cache, ("test",), None, None, None, compute)
+
+    with ThreadPoolExecutor(max_workers=1) as worker:
+        pending = worker.submit(load)
+        try:
+            assert ready.wait(timeout=5)
+            assert store.delete_all() == 1
+        finally:
+            release.set()
+        assert pending.result(timeout=5) is value
+    assert not cache.exists()
+
+    assert load() is value
+    assert cache.is_file()

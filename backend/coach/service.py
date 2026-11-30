@@ -300,6 +300,9 @@ def advise(spot: Spot, opponent: str | None = None, exploit: bool = True, store:
         advisor = (CoachAdvisor(seed=seed, exploit=False, cache_solves=True, disk_path=disk_path, cancelled=cancelled)
                    if cache_solves else SolverBot(seed=seed))
     advisor.persistent_ranges = getenv("POKER_COACH_PERSISTENT_RANGES") == "1"
+    postflop_iterations = getenv("POKER_COACH_POSTFLOP_ITERATIONS")
+    if postflop_iterations in {"8", "16", "32", "48"}:
+        advisor.iterations = dict.fromkeys(advisor.iterations, int(postflop_iterations))
     advisor.explain_ev = True
     advisor.explain_preflop_ev = include_preflop_ev
     if shadow:

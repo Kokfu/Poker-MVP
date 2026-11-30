@@ -3,6 +3,7 @@ from solver.bot import AdaptiveSolverBot, StreetSolve
 from solver.exact_cache import ExactCache
 from solver.exploit import locks_key
 from .speculation import StaleSpeculation
+from .store import solve_cache_revision
 
 
 _SOLVES = ExactCache[StreetSolve](4)  # one hand's streets plus an off-tree re-solve
@@ -17,6 +18,8 @@ class CoachAdvisor(AdaptiveSolverBot):
         self.pool_streets = exploit
         self.cache_solves = cache_solves
         self.disk_path = disk_path
+        # Capture the revision before the service loads any saved opponent hands.
+        self.disk_revision = solve_cache_revision(disk_path) if disk_path is not None else None
         self.cancelled = cancelled
 
     def _check_speculation(self):
@@ -39,7 +42,8 @@ class CoachAdvisor(AdaptiveSolverBot):
         key = (tree.root, nodes, opponent, iterations,
                locks_key(locks, exact=True),
                tuple((matrix.shape, matrix.dtype.str, matrix.tobytes()) for matrix in (class_d, class_w)))
-        return load_preflop_policy(self.disk_path, key, tree, class_d.shape[0], compute)
+        return load_preflop_policy(self.disk_path, key, tree, class_d.shape[0], compute,
+                                   revision=self.disk_revision)
 
     def _preflop_policy(self, depth, opponent, locks):
         # Check before joining an in-flight policy. Cancellation must never
@@ -74,4 +78,5 @@ class CoachAdvisor(AdaptiveSolverBot):
 
         return _SOLVES.get_or_compute(key, lambda: load_or_compute(
             self.disk_path, key, root_state, self.postflop_menu, ranges, compute,
+            revision=self.disk_revision,
         ))

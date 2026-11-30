@@ -1,0 +1,144 @@
+# Postflop speed options
+
+The target is a one-second p95 for a fresh Coach request. The existing
+full solve remains the default. The November 27 reference run reported
+approximately 1.06 seconds on the flop, 1.96 on the turn and 2.42 on the
+river. The existing quick answer matched the full solve's action in
+75 of 144 postflop spots.
+
+## November 28 measurements
+
+The iteration curve uses all 192 checked-in reference requests and the
+fixture's synthetic opponent histories. It checks the default response
+fingerprint on every spot, then compares constant postflop budgets of
+8, 16, 32 and 48 iterations. The default uses 60 on the flop, 70 on the
+turn and 80 on the river. Each budget runs in a separate process with a
+fresh temporary database and cache. The timing covers request-model
+validation and the advice handler. It excludes HTTP transport.
+
+P95 is the nearest-rank percentile for each street. Action agreement
+compares the selected action. Action and size agreement also compares
+the exact target amount. EV cost is the full solution's value for its
+chosen action minus its value for the candidate action, in big blinds.
+It uses the full solution's continuation and reports coverage when the
+candidate action or size is absent from that solution's action menu.
+The estimate can be negative because the default samples a mixed policy.
+
+The component profiling attempt stalled before the first spot in the
+isolated HTTP test client. A retry reached 20 matching reference
+fingerprints before a Windows access violation during the Python
+traceback timer. No complete component measurements survived. A
+seven-second scratch health probe reproduced the HTTP client stall in
+the isolated shell and returned HTTP 200 outside that shell. The
+iteration curve uses the direct handler and has no traceback timer.
+
+The 100 bb precompute experiment fixes a 2.5 bb button raise,
+big-blind call and big-blind flop check, with no opponent profile. The
+existing exact cache keys include the board and hero combo. Even with
+one canonical order for each board, a fixed line has
+22,100 × 1,176 = 25,989,600 possible board-and-hero combinations before
+accounting for selection effects from preflop strategy.
+
+## Iteration curve and previews under concurrent learning load
+
+The November 27 run starting at 16:23 MYT matched all 192 default
+response fingerprints. It took 11 minutes 2 seconds. The learning
+control ran throughout the curve. Timing varied across arms. Preflop
+uses the same budget in every arm and its p95 ranged from 1.01 to
+3.78 seconds. A randomized, per-spot timing repeat can quantify the
+latency differences with less exposure to host variation.
+
+| Option | Preflop p95 | Flop p95 | Turn p95 | River p95 | Same action | Same action and size | Mean EV cost | Extra disk |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default 60/70/80 | 3.78 s | 3.86 s | 8.15 s | 10.20 s | 144/144 | 144/144 | 0 bb | 0 |
+| 8 iterations | 3.307 s | 1.247 s | 2.436 s | 3.227 s | 108/144 | 101/144 | 0.4361 bb (144/144) | 0 |
+| 16 iterations | 1.014 s | 0.683 s | 1.179 s | 1.301 s | 115/144 | 108/144 | 0.2385 bb (144/144) | 0 |
+| 32 iterations | 1.079 s | 0.883 s | 1.417 s | 1.704 s | 127/144 | 123/144 | 0.1423 bb (144/144) | 0 |
+| 48 iterations | 2.767 s | 3.389 s | 4.994 s | 6.300 s | 134/144 | 133/144 | 0.1810 bb (144/144) | 0 |
+| Current quick answer | — | 0.005 s | 0.006 s | 0.009 s | 75/144 | 75/144 | 7.6720 bb (144/144) | 0 |
+| Expert rule preview | — | 0.002 s | 0.002 s | 0.003 s | 61/144 | 48/144 | 2.7304 bb (79/144) | 0 |
+| Precomputed exact flop hit | — | 0.380 s | — | — | 12/12 hits | 12/12 hits | 0 bb on hits | 28.52 MiB for 12 |
+
+All four fixed budgets matched the 48 preflop actions and sizes. The
+largest observed EV costs for 8, 16, 32 and 48 iterations were 21.04,
+14.99, 14.63 and 22.85 bb, respectively. At 48 iterations five spots
+lost at least 1 bb against the full solution's action. At 16 iterations
+twelve did. The mean can obscure large discrepancies on individual
+spots. Expert sizing mapped to the full action menu on 79 spots, so
+its displayed EV average covers a narrower set than the current quick
+answer.
+
+The 16-iteration arm achieved sub-second flop p95 in this run. Every
+fixed budget exceeded the target on the turn and river. Keep full
+advice as the default. The 48-iteration arm is an owner option for
+offline evaluation because it agreed on the most actions and sizes.
+Its 22.85 bb outlier weighs against enabling it for regular advice.
+
+## Exact precomputed flops
+
+The 12 fixed-line trials included three examples in each texture
+group. A deliberate exact replay hit disk 12 times out of 12 after
+the memory caches were cleared. Cold p95 was 938.90 ms and disk-hit
+p95 was 380.33 ms. The temporary SQLite file used 29,908,992 bytes.
+The mean payload was 2,487,615 bytes.
+
+The 22,100 unordered boards include 10,296 two-tone boards, 6,864
+rainbow boards, 3,796 paired or tripled boards and 1,144 monotone
+boards under this grouping. Three sampled exact entries fit an 8 MiB
+payload budget before SQLite overhead. For uniformly sampled boards
+and hero cards in this fixed line, three exact entries cover about
+0.0000115% of requests. That estimate assumes a canonical board
+order and excludes other preflop sizes. Texture coverage alone does
+not cause a cache hit. A separate bundled cache of these exact
+entries would rarely hit fresh deals.
+
+## Exact implementation candidates
+
+Replacing the normalization copies in CFR preserved the exact
+policies in the synthetic microbenchmark. At 169 and 600 combos
+the candidate was slower, so it was discarded.
+
+The chosen lock-fitting change skips the last scale update, which
+the solver never reads. C- and Fortran-order synthetic cases with
+169, 600 and 1,100 combos returned identical fitted policies. At
+1,100 combos the median across repeated batches of 300 calls went
+from 442.23 to 422.06 ms for C-order arrays and from 834.59 to
+802.41 ms for Fortran-order arrays. Those are component timings.
+The implementation passed 84 focused tests and all 1,190 backend
+tests. The independent post-commit reference replay matched all 192
+default responses.
+
+Set `POKER_COACH_POSTFLOP_ITERATIONS` to `8`, `16`, `32` or `48`
+before starting Coach to try an experimental budget. An unset variable
+uses the full policy. The solve cache keys include the iteration
+budget, so it keeps exact and reduced policies separate.
+
+## Randomized timing repeat
+
+The repeat ran 12 requests per street in randomized budget order.
+It cleared the memory solve and equity caches for each request,
+disabled disk caching and verified the default fingerprint on all
+36 spots. The table shows the median ratio of the candidate time to
+the full-solve time for the identical request.
+
+| Budget | Flop | Turn | River |
+| --- | ---: | ---: | ---: |
+| 8 | 0.391 | 0.389 | 0.328 |
+| 16 | 0.434 | 0.483 | 0.465 |
+| 32 | 0.637 | 0.656 | 0.651 |
+| 48 | 0.868 | 0.813 | 0.811 |
+
+Each lower budget reduced the median paired time on every street.
+The p95 at 12 samples is the slowest request. The best p95 across
+the reduced arms was 1.13 s on the flop, 1.81 s on the turn and
+1.84 s on the river. This timing repeat did not reach sub-second p95.
+
+## Compressed flop payloads
+
+Lossless compression fit all 12 fixed-line entries in 7,397,376 bytes
+of SQLite storage, down from 29,908,992 bytes. All 12 deliberate
+repeat answers matched. In this run the compressed disk-hit p95
+was 616.32 ms and the incremental median encode cost was 269.07 ms.
+Timing varied between the two runs. Compression lifts modeled uniform
+coverage of the 12 entries to about 0.0000462% for the fixed line.
+That coverage still weighs against shipping a bundled exact cache.

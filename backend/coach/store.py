@@ -7,10 +7,13 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+from threading import Lock
 from typing import Any, Iterator
 
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "data" / "coach.sqlite"
 MAX_NAME_LENGTH = 60
+_SOLVE_CACHE_LOCK = Lock()
+_SOLVE_CACHE_REVISIONS: dict[Path, int] = {}
 
 
 def default_path() -> Path:
@@ -31,22 +34,37 @@ def solve_cache_path(database: Path) -> Path:
     return database.with_suffix(".exact-solves.sqlite")
 
 
+def solve_cache_revision(path: Path) -> int:
+    with _SOLVE_CACHE_LOCK:
+        return _SOLVE_CACHE_REVISIONS.get(Path(os.path.abspath(path)), 0)
+
+
+@contextmanager
+def current_solve_cache(path: Path, revision: int) -> Iterator[bool]:
+    """Hold the write lock while checking that Delete all has not intervened."""
+    with _SOLVE_CACHE_LOCK:
+        yield _SOLVE_CACHE_REVISIONS.get(Path(os.path.abspath(path)), 0) == revision
+
+
 def clear_solve_cache(database: Path) -> None:
     """Remove the exact-solve cache; it holds strategies derived from saved hands."""
     path = solve_cache_path(database)
-    try:
-        path.unlink(missing_ok=True)
-        return
-    except OSError:
-        pass  # Windows keeps a file open by another request; empty it instead.
-    try:
-        with closing(sqlite3.connect(path, timeout=5)) as connection:
-            for table in ("exact_solves", "preflop_policies"):
-                connection.execute(f"DROP TABLE IF EXISTS {table}")
-            connection.commit()
-            connection.execute("VACUUM")
-    except sqlite3.Error:
-        pass
+    key = Path(os.path.abspath(path))
+    with _SOLVE_CACHE_LOCK:
+        _SOLVE_CACHE_REVISIONS[key] = _SOLVE_CACHE_REVISIONS.get(key, 0) + 1
+        try:
+            path.unlink(missing_ok=True)
+            return
+        except OSError:
+            pass  # Windows keeps a file open by another request; empty it instead.
+        try:
+            with closing(sqlite3.connect(path, timeout=5)) as connection:
+                for table in ("exact_solves", "preflop_policies"):
+                    connection.execute(f"DROP TABLE IF EXISTS {table}")
+                connection.commit()
+                connection.execute("VACUUM")
+        except sqlite3.Error:
+            pass
 
 
 def normalize_name(name: str) -> str:
