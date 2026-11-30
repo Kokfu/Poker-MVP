@@ -187,3 +187,23 @@ EVs and equity information shown with the recommendation.
 The largest self times in the table are terminal values and the
 frequency-fitting loop. These are the first targets for quiet paired
 timing. [Machine-readable measurements](jobs/dec01-coach-direct-profile.summary.json)
+
+### First paired timing trials
+
+On the same 12 turn and 12 river requests, each spot ran the
+unchanged control and both allocation candidates in a seeded random
+order. Each call used cold memory and disk caches, with disk caching
+enabled. Every one of the 72 fingerprints matched. The lock-fitting
+candidate also matched the original arrays across the tested numeric
+types, C and Fortran layouts, and round counts.
+
+| Candidate | Median paired turn speed-up | Median paired river speed-up | Turn p95 | River p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Unchanged control | — | — | 2.071 s | 2.525 s |
+| Reuse fitted, column-sum and aggregate buffers | −1.96% | +1.08% | 2.308 s | 2.227 s |
+| Apply fold terminal adjustments in place | −2.08% | −0.77% | 1.799 s | 2.244 s |
+
+Both candidates missed the 5% paired median threshold. The next
+trial removes reach propagation that cannot feed a lock fit.
+No learning jobs ran during these timings.
+[Paired observations](jobs/dec01-coach-exact-speed.summary.json)
