@@ -224,3 +224,32 @@ lock-ordering change was present in both arms. The trial ran with
 no learning job. The speed threshold passed. The full reference
 suite will check the production change after the learning arms finish.
 [Paired observations](jobs/dec01-coach-lock-reach.summary.json)
+
+### Cache serialization outside the write lock
+
+The disk cache now prepares its ZIP payload and directory before
+acquiring the revision lock. The cache still checks the generation
+under that lock before the SQLite write. Both the exact postflop
+payload and the locked-preflop policy use this ordering.
+
+The focused race tests stalled packing deliberately, let Delete all
+finish, and then released packing. The old request returned its
+answer and the cache stayed empty. This passed on both paths, along
+with the existing races that pause the solve itself.
+
+The isolated lock-order comparison matched all 96 fingerprints,
+using 12 cold spots per street and no learning job. This is a
+single-request workload. Its elapsed times include both packing
+and writing, so the primary gain is that packing does not hold up
+an unrelated cache operation. The measurements varied across
+individual requests.
+
+| Street | Median paired speed-up | Old p95 | New p95 |
+| --- | ---: | ---: | ---: |
+| Preflop | −4.70% | 0.622 s | 0.819 s |
+| Flop | −20.85% | 2.012 s | 2.540 s |
+| Turn | +2.27% | 4.353 s | 3.647 s |
+| River | −6.69% | 2.643 s | 3.810 s |
+
+The solver's lock-reach candidate was outside this comparison.
+[Paired observations](jobs/dec01-coach-cache-order.summary.json)

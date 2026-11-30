@@ -1,0 +1,631 @@
+{
+  "rows": [
+    {
+      "id": "river-1-11",
+      "street": "river",
+      "milliseconds": {
+        "after": 3810.3063000016846,
+        "before": 2385.0429999874905
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "river-4-04",
+      "street": "river",
+      "milliseconds": {
+        "after": 841.5350000141189,
+        "before": 717.2879999852739
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "preflop-3-12",
+      "street": "preflop",
+      "milliseconds": {
+        "before": 448.7628000206314,
+        "after": 463.2598999887705
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "preflop-4-02",
+      "street": "preflop",
+      "milliseconds": {
+        "before": 621.7434999998659,
+        "after": 818.8592999940738
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "turn-1-09",
+      "street": "turn",
+      "milliseconds": {
+        "after": 3646.5208000154234,
+        "before": 4353.0983999953605
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "turn-1-03",
+      "street": "turn",
+      "milliseconds": {
+        "before": 3550.7994000217877,
+        "after": 2260.2850000257604
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "river-4-03",
+      "street": "river",
+      "milliseconds": {
+        "after": 1417.2713000443764,
+        "before": 1209.7646999754943
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "river-4-10",
+      "street": "river",
+      "milliseconds": {
+        "after": 1193.5403000097722,
+        "before": 985.675000003539
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "river-3-11",
+      "street": "river",
+      "milliseconds": {
+        "before": 593.6212000087835,
+        "after": 665.3881999664009
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "flop-2-10",
+      "street": "flop",
+      "milliseconds": {
+        "before": 1108.4433000069112,
+        "after": 1935.149899974931
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "river-3-06",
+      "street": "river",
+      "milliseconds": {
+        "before": 1800.2707000123337,
+        "after": 1636.7094999877736
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "preflop-4-11",
+      "street": "preflop",
+      "milliseconds": {
+        "after": 22.171400021761656,
+        "before": 16.449799994006753
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "flop-3-02",
+      "street": "flop",
+      "milliseconds": {
+        "before": 386.49520004400983,
+        "after": 335.8954999712296
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "flop-4-11",
+      "street": "flop",
+      "milliseconds": {
+        "before": 227.0769999595359,
+        "after": 216.53480001259595
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "river-2-10",
+      "street": "river",
+      "milliseconds": {
+        "before": 2639.028799952939,
+        "after": 2673.0776999611408
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "preflop-4-07",
+      "street": "preflop",
+      "milliseconds": {
+        "before": 1.5303000109270215,
+        "after": 0.8339000050909817
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "turn-1-10",
+      "street": "turn",
+      "milliseconds": {
+        "after": 763.1766999838874,
+        "before": 689.8377999896184
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "flop-4-09",
+      "street": "flop",
+      "milliseconds": {
+        "after": 565.0100000202656,
+        "before": 336.11329999985173
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "turn-4-09",
+      "street": "turn",
+      "milliseconds": {
+        "before": 667.2155999694951,
+        "after": 687.8099999739788
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "turn-2-01",
+      "street": "turn",
+      "milliseconds": {
+        "after": 1509.084100020118,
+        "before": 1268.3358000358567
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "river-1-07",
+      "street": "river",
+      "milliseconds": {
+        "after": 800.8752000168897,
+        "before": 1162.8467999980785
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "flop-3-04",
+      "street": "flop",
+      "milliseconds": {
+        "before": 1524.9539999640547,
+        "after": 2539.808500034269
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "flop-2-06",
+      "street": "flop",
+      "milliseconds": {
+        "before": 189.40739997196943,
+        "after": 215.94259998528287
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "turn-2-09",
+      "street": "turn",
+      "milliseconds": {
+        "before": 592.9403000045568,
+        "after": 610.6540999608114
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "preflop-2-12",
+      "street": "preflop",
+      "milliseconds": {
+        "before": 1.1543000000528991,
+        "after": 0.8779999916441739
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "flop-4-08",
+      "street": "flop",
+      "milliseconds": {
+        "before": 896.2397000286728,
+        "after": 1144.3496000138111
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "preflop-3-02",
+      "street": "preflop",
+      "milliseconds": {
+        "before": 1.984999980777502,
+        "after": 1.8699000356718898
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "turn-1-05",
+      "street": "turn",
+      "milliseconds": {
+        "before": 3054.190099996049,
+        "after": 2256.4869000343606
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "preflop-3-05",
+      "street": "preflop",
+      "milliseconds": {
+        "after": 1.4095999649725854,
+        "before": 0.9607999818399549
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "preflop-3-09",
+      "street": "preflop",
+      "milliseconds": {
+        "before": 465.69199999794364,
+        "after": 479.2581999790855
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "turn-2-04",
+      "street": "turn",
+      "milliseconds": {
+        "after": 2058.8676999905147,
+        "before": 1668.6125000123866
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "flop-1-02",
+      "street": "flop",
+      "milliseconds": {
+        "before": 931.9355000043288,
+        "after": 936.745599959977
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "flop-4-04",
+      "street": "flop",
+      "milliseconds": {
+        "before": 313.6852000025101,
+        "after": 817.4864000175148
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "preflop-3-06",
+      "street": "preflop",
+      "milliseconds": {
+        "after": 616.8315000250004,
+        "before": 511.00430003134534
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "turn-2-03",
+      "street": "turn",
+      "milliseconds": {
+        "before": 506.14589999895543,
+        "after": 444.504999963101
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "river-1-12",
+      "street": "river",
+      "milliseconds": {
+        "before": 2558.225599990692,
+        "after": 3795.5129999900237
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "flop-1-03",
+      "street": "flop",
+      "milliseconds": {
+        "after": 1371.5813999879174,
+        "before": 1052.7363999863155
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "turn-1-06",
+      "street": "turn",
+      "milliseconds": {
+        "after": 2038.762799988035,
+        "before": 2074.4751999736764
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "flop-1-12",
+      "street": "flop",
+      "milliseconds": {
+        "after": 1949.6903999825008,
+        "before": 2012.0197999640368
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "river-2-08",
+      "street": "river",
+      "milliseconds": {
+        "before": 2642.591600015294,
+        "after": 2102.550900017377
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "preflop-1-07",
+      "street": "preflop",
+      "milliseconds": {
+        "before": 1.0486000101082027,
+        "after": 1.5727000427432358
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "preflop-4-04",
+      "street": "preflop",
+      "milliseconds": {
+        "before": 1.7982000135816634,
+        "after": 1.7012000316753983
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "turn-4-12",
+      "street": "turn",
+      "milliseconds": {
+        "after": 2189.3123000045307,
+        "before": 2252.846400020644
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "preflop-2-05",
+      "street": "preflop",
+      "milliseconds": {
+        "after": 581.8576000165194,
+        "before": 548.0466999579221
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "turn-1-11",
+      "street": "turn",
+      "milliseconds": {
+        "after": 2478.9969000266865,
+        "before": 3881.4796999795362
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "river-3-12",
+      "street": "river",
+      "milliseconds": {
+        "before": 2091.759200033266,
+        "after": 1752.9464999679476
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "flop-2-08",
+      "street": "flop",
+      "milliseconds": {
+        "after": 1518.7416999833658,
+        "before": 1465.6589000369422
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "id": "river-4-07",
+      "street": "river",
+      "milliseconds": {
+        "before": 1197.3498000297695,
+        "after": 983.3491999888793
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    }
+  ],
+  "by_street": {
+    "turn": {
+      "before": {
+        "median_ms": 1871.5438499930315,
+        "p95_ms": 4353.0983999953605,
+        "median_speedup_percent": 0.0
+      },
+      "after": {
+        "median_ms": 2048.815249989275,
+        "p95_ms": 3646.5208000154234,
+        "median_speedup_percent": 2.2708424953995943
+      }
+    },
+    "river": {
+      "before": {
+        "median_ms": 1505.017699993914,
+        "p95_ms": 2642.591600015294,
+        "median_speedup_percent": 0.0
+      },
+      "after": {
+        "median_ms": 1526.990400016075,
+        "p95_ms": 3810.3063000016846,
+        "median_speedup_percent": -6.689950975204484
+      }
+    },
+    "preflop": {
+      "before": {
+        "median_ms": 9.217399987392128,
+        "p95_ms": 621.7434999998659,
+        "median_speedup_percent": 0.0
+      },
+      "after": {
+        "median_ms": 12.020650028716773,
+        "p95_ms": 818.8592999940738,
+        "median_speedup_percent": -4.69990295436955
+      }
+    },
+    "flop": {
+      "before": {
+        "median_ms": 914.0876000165008,
+        "p95_ms": 2012.0197999640368,
+        "median_speedup_percent": 0.0
+      },
+      "after": {
+        "median_ms": 1040.547599986894,
+        "p95_ms": 2539.808500034269,
+        "median_speedup_percent": -20.846510517398986
+      }
+    }
+  },
+  "disk_cache": true
+}
