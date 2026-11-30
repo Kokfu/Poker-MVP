@@ -298,10 +298,9 @@ def coach_opponents():
 
 @app.get("/api/coach/opponents/{name}")
 def coach_opponent(name: str):
-    from coach.service import profile_for, profile_summary
+    from coach.service import display_profile_for
     from coach.store import HandStore
-    model = _coach_call(profile_for, HandStore(), name)
-    return {"name": name, "profile": profile_summary(model.snapshot()) if model.hands_observed else None}
+    return {"name": name, "profile": _coach_call(display_profile_for, HandStore(), name)}
 
 
 @app.get("/api/coach/review")

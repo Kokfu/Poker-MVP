@@ -3,8 +3,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 import main
-from coach.service import Spot, SpotAction, advise, log_hand, profile_for
+from coach.service import Spot, SpotAction, _compare_read, advise, log_hand, profile_for, spot_to_dict
 from coach.store import HandStore
+from simulation.opponent_model import OpponentStats
 
 
 @pytest.fixture()
@@ -17,6 +18,51 @@ def store(tmp_path, monkeypatch):
 def spot(*actions, board=(), position="button", cards=("As", "Kd"), villain_cards=None):
     return Spot(hero_cards=list(cards), board=list(board), hero_position=position,
                 actions=[SpotAction(*a) for a in actions], villain_cards=villain_cards)
+
+
+def recent_demo_spots():
+    checked_to = (("villain", "call"), ("hero", "check"), ("hero", "check"))
+    old = spot(*checked_to, ("villain", "bet", 100), ("hero", "fold"),
+               board=("2s", "7c", "Th"), position="big_blind")
+    new = spot(*checked_to, ("villain", "check"), ("hero", "bet", 100), ("villain", "fold"),
+               board=("2s", "7c", "Th", "9d"), position="big_blind")
+    no_flop = spot(("villain", "fold"), position="big_blind")
+    return [old] * 10 + [no_flop] * 15 + [old] * 5 + [new] * 15 + [no_flop] * 15
+
+
+@pytest.mark.parametrize(("recent_n", "recent_yes", "all_n", "all_yes", "expected"), [
+    (14, 14, 30, 15, False),
+    (20, 15, 30, 18, False),
+    (20, 16, 30, 18, True),
+    (20, 5, 30, 15, True),
+])
+def test_recent_change_needs_sample_and_gap(recent_n, recent_yes, all_n, all_yes, expected):
+    recent = OpponentStats(recent_n, recent_yes).snapshot()
+    all_time = OpponentStats(all_n, all_yes).snapshot()
+    assert _compare_read(all_time, recent)["changed"] is expected
+
+
+def test_opponent_display_compares_last_50_saved_hands(store):
+    hands = recent_demo_spots()
+    for hand in hands[:-1]:
+        store.add("Style change demo", spot_to_dict(hand))
+    logged = log_hand(hands[-1], "Style change demo", store)["opponent_profile"]
+    with TestClient(main.app) as client:
+        fetched = client.get("/api/coach/opponents/Style%20change%20demo").json()["profile"]
+
+    assert fetched == logged
+    assert fetched["hands_observed"] == 60
+    recent = fetched["recent_play"]
+    assert recent["hands_observed"] == 50
+    assert recent["postflop"]["flop"]["bet"] == {
+        "recent": {"frequency": 0.25, "opportunities": 20},
+        "all_time": {"frequency": 0.50, "opportunities": 30},
+        "changed": True,
+    }
+    assert not recent["postflop"]["turn"]["fold_to_bet"]["changed"]
+    reply = advise(spot(), opponent="Style change demo", store=store)
+    assert reply["opponent_profile"]["hands_observed"] == 60
+    assert "recent_play" not in reply["opponent_profile"]
 
 
 def test_first_decision_gets_solver_advice(store):

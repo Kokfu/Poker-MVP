@@ -19,7 +19,7 @@ from typing import Any, Literal
 from poker_analyzer import FULL_DECK, calculate_equity
 from simulation.actions import Action
 from simulation.engine import HandEngine
-from simulation.opponent_model import OpponentModel, confidence_for
+from simulation.opponent_model import OpponentModel, StatEstimate, confidence_for
 
 from . import explain
 from .store import HandStore, default_path, solve_cache_path
@@ -30,6 +30,9 @@ STREET_BOARD = {"flop": 3, "turn": 4, "river": 5}
 _PROFILES = OrderedDict()
 _PROFILES_LOCK = Lock()
 _MAX_PROFILES = 8
+RECENT_PROFILE_HANDS = 50
+RECENT_MIN_CHANCES = 15
+RECENT_CHANGE_POINTS = 15
 
 
 @dataclass
@@ -225,14 +228,7 @@ def profile_for(store: HandStore, opponent: str, observer=None, *, through_id: i
         hands = map(json.loads, rows)
     else:
         hands = store.hands(opponent, through_id=through_id) if through_id is not None else store.hands(opponent)
-    model = OpponentModel(VILLAIN)
-    for stored in hands:
-        spot = spot_from_dict(stored)
-        status, payload, _ = _replay(spot)
-        if status == "hand_complete":
-            model.update(payload["result"]["history"])
-            if observer is not None:
-                observer.observe_completed_hand(payload["result"]["history"], HERO)
+    model = _build_profile(hands, observer)
     if profile_key is not None:
         # Advice reads these models. Training only happens while building a miss.
         with _PROFILES_LOCK:
@@ -241,6 +237,33 @@ def profile_for(store: HandStore, opponent: str, observer=None, *, through_id: i
             if len(_PROFILES) > _MAX_PROFILES:
                 _PROFILES.popitem(last=False)
     return model
+
+
+def _build_profile(hands, observer=None, *, recent_model=None, recent_start=0) -> OpponentModel:
+    model = OpponentModel(VILLAIN)
+    for index, stored in enumerate(hands):
+        status, payload, _ = _replay(spot_from_dict(stored))
+        if status != "hand_complete":
+            continue
+        history = payload["result"]["history"]
+        model.update(history)
+        if recent_model is not None and index >= recent_start:
+            recent_model.update(history)
+        if observer is not None:
+            observer.observe_completed_hand(history, HERO)
+    return model
+
+
+def _display_models(store: HandStore, opponent: str) -> tuple[OpponentModel, OpponentModel]:
+    hands = store.hands(opponent)
+    recent = OpponentModel(VILLAIN)
+    all_time = _build_profile(hands, recent_model=recent, recent_start=len(hands) - RECENT_PROFILE_HANDS)
+    return all_time, recent
+
+
+def display_profile_for(store: HandStore, opponent: str) -> dict[str, Any] | None:
+    all_time, recent = _display_models(store, opponent)
+    return profile_summary(all_time.snapshot(), recent=recent.snapshot()) if all_time.hands_observed else None
 
 
 def quick_advice(spot: Spot) -> dict[str, Any] | None:
@@ -344,12 +367,24 @@ def log_hand(spot: Spot, opponent: str, store: HandStore | None = None) -> dict[
     if status != "hand_complete":
         raise ValueError("only completed hands can be logged; finish entering the actions")
     store.add(opponent, spot_to_dict(spot))
-    model = profile_for(store, opponent)
+    model, recent = _display_models(store, opponent)
     store.save_sized_reads(opponent, {bucket: (v.opportunities, v.folds, v.calls, v.raises) for bucket, v in model.sized_stats.items()})
-    return {"logged": True, "opponent_profile": profile_summary(model.snapshot())}
+    return {"logged": True, "opponent_profile": profile_summary(model.snapshot(), recent=recent.snapshot())}
 
 
-def profile_summary(snapshot) -> dict[str, Any] | None:
+def _compare_read(all_time: StatEstimate, recent: StatEstimate) -> dict[str, Any]:
+    """Mark an observed gap over 15 points when both samples have at least 15 chances."""
+    total_n, recent_n = all_time.opportunities, recent.opportunities
+    cross_gap = abs(recent.occurrences * total_n - all_time.occurrences * recent_n)
+    return {
+        "all_time": {"frequency": round(all_time.raw_frequency, 3), "opportunities": total_n},
+        "recent": {"frequency": round(recent.raw_frequency, 3), "opportunities": recent_n},
+        "changed": (min(total_n, recent_n) >= RECENT_MIN_CHANCES
+                    and cross_gap * 100 > RECENT_CHANGE_POINTS * recent_n * total_n),
+    }
+
+
+def profile_summary(snapshot, *, recent=None) -> dict[str, Any] | None:
     if snapshot is None:
         return None
     stats = {name: {"frequency": round(value.smoothed_frequency, 3), "opportunities": value.opportunities, "confidence": value.confidence}
@@ -358,7 +393,19 @@ def profile_summary(snapshot) -> dict[str, Any] | None:
     streets = {street: {name: {"frequency": round(value.smoothed_frequency, 3), "opportunities": value.opportunities, "confidence": value.confidence}
                         for name, value in values.items() if name in ("bet", "fold_to_bet", "call_vs_bet", "raise_vs_bet")}
                for street, values in snapshot.street_statistics.items()}
-    return {"hands_observed": snapshot.hands_observed, "classification": snapshot.classification, "label": type_label(snapshot), "preflop": stats, "postflop": streets}
+    summary = {"hands_observed": snapshot.hands_observed, "classification": snapshot.classification,
+               "label": type_label(snapshot), "preflop": stats, "postflop": streets}
+    if recent is not None:
+        summary["recent_play"] = {
+            "hands_observed": recent.hands_observed,
+            "preflop": {name: _compare_read(snapshot.statistics[name], recent.statistics[name]) for name in stats},
+            "postflop": {
+                street: {name: _compare_read(snapshot.street_statistics[street][name], recent.street_statistics[street][name])
+                         for name in reads}
+                for street, reads in streets.items()
+            },
+        }
+    return summary
 
 
 def type_label(snapshot) -> dict[str, Any]:
