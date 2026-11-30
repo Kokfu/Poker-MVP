@@ -88,3 +88,19 @@ The table shows bb/100 and 95% paired session intervals.
 | Cumulative minus fresh | −106.65 [−162.03, −50.53] | −64.07 [−118.84, −1.22] | −149.24 [−224.81, −51.56] |
 | Cap minus cumulative | +81.64 [+29.23, +128.84] | +76.34 [−6.84, +152.04] | +86.94 [+15.80, +139.92] |
 | Cap minus fresh | −25.01 [−74.17, +24.44] | +12.28 [−32.03, +70.25] | −62.30 [−129.38, +18.13] |
+
+### Range expert, offset 169000
+
+The cumulative and fresh arms each completed 12 paired sessions,
+for 5,760 individual hands combined, with zero diagnostic failures.
+The fresh arm resumed from session four after the scheduled
+checkpoint and finished at 06:29 MYT. The range-expert capped
+arm was still queued when final regression began.
+
+| Contrast | All 12 | First six | Last six |
+| --- | ---: | ---: | ---: |
+| Cumulative minus fresh | −57.91 [−133.10, +4.37] | −82.45 [−195.11, +17.58] | −33.37 [−130.86, +39.44] |
+
+The cumulative point estimate was negative in both halves. The
+intervals include zero. [Cumulative summary](jobs/dec01-long-saved-range_expert.summary.json)
+[Fresh summary](jobs/dec01-long-fresh-range_expert.summary.json)
