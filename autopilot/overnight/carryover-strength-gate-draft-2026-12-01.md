@@ -3,9 +3,12 @@
 On 24 matched development sessions at offset 147200, the 0.40 cap
 scored +103.78 [+53.61, +153.27] bb/100 versus cumulative profiles
 with the current weights. The comparison with fresh profiles was
-−42.36 [−112.89, +21.09] bb/100. Each arm played 2,880 hands with
-zero illegal actions, engine or solver fallbacks, or deal mismatches.
-The expert result qualifies the cap for a proposed strength gate.
+−42.36 [−112.89, +21.09] bb/100. Against range expert at offset
+153800, the cap scored +68.33 [+2.31, +135.76] bb/100 versus
+cumulative and −52.50 [−126.34, +14.67] versus fresh. Each arm and
+opponent played 2,880 hands with zero illegal actions, engine or
+solver fallbacks, or deal mismatches. Both comparisons against
+cumulative qualify the cap for a proposed strength gate.
 
 ## Arms and independent blocks
 
