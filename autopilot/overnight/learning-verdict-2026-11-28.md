@@ -155,3 +155,25 @@ favored fresh profiles over the window. Every interval included zero.
 Keep the window as a development option. Owner review can determine
 whether another development schedule warrants a frozen strength gate.
 No holdout deals were used. [Strength-gate draft](recency-strength-gate-draft-2026-11-28.md)
+
+## December 1 follow-up on the range-expert replication
+
+The saved arm resumed at session 12 and completed the 24-session
+schedule at development offset 153800. Both arms played 2,880 hands
+with zero deal mismatches, illegal actions, engine fallbacks or solver
+fallbacks. The first-session result matched with empty profiles.
+
+| Comparison | Matched sessions | Saved minus fresh, bb/100 [95% interval] |
+| --- | ---: | ---: |
+| Replication overall | 24 | −120.84 [−204.90, −40.24] |
+| Replication first half | 12 | −107.66 [−238.41, +22.48] |
+| Replication second half | 12 | −134.01 [−236.83, −24.50] |
+| Pooled overall | 48 | −99.98 [−158.09, −40.64] |
+| Pooled first half | 24 | −58.77 [−148.82, +26.91] |
+| Pooled second half | 24 | −141.18 [−215.35, −70.40] |
+
+The pool includes the original development offset 116700. The
+late penalty appears in both schedules, while both early intervals
+include zero. The comparison measures the effect of cumulative carryover
+on these schedules. The decay, lock-cap and expert read experiments test
+how much of that penalty can be attributed to each mechanism.
