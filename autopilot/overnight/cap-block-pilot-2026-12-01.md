@@ -50,3 +50,23 @@ fresh profiles crossed zero. The eight pilot blocks took 6 hours
 gate's 576 paired sessions would take about 19 hours 20 minutes
 serially or about 9 hours 40 minutes at two equally paced workers.
 [Range-expert pilot summary](jobs/dec01-cap-pilot-range_expert.summary.json)
+
+## Two additional blocks per opponent
+
+The supplement used development offsets 189000 and 195000. All four
+additional blocks verified, with zero failed arms. The 96 paired
+sessions took 2 hours 1 minute serially. The table gives each of the
+six complete blocks per opponent equal weight.
+
+| Opponent | Contrast, sessions 2–8 | Mean bb/100 [95% interval] | Block standard deviation |
+| --- | --- | ---: | ---: |
+| Expert | Cap minus cumulative | +92.24 [+34.78, +137.05] | 65.04 |
+| Expert | Cap minus fresh | −16.16 [−83.51, +55.60] | 95.42 |
+| Range expert | Cap minus cumulative | +37.56 [−7.21, +80.44] | 62.49 |
+| Range expert | Cap minus fresh | −40.68 [−76.44, +2.71] | 53.58 |
+
+The six-block estimate favors capped carryover over cumulative
+against expert. Range expert's interval still includes zero.
+Fresh remains inconclusive against the cap for both opponents.
+[Expert pooled summary](jobs/dec01-cap-pooled-expert.summary.json)
+[Range-expert pooled summary](jobs/dec01-cap-pooled-range_expert.summary.json)

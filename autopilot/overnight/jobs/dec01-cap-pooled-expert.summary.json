@@ -1,0 +1,46 @@
+{
+  "opponent": "expert",
+  "blocks": 6,
+  "schedule_offsets": [
+    187000,
+    189000
+  ],
+  "effects": {
+    "cap_minus_fresh_after_first": {
+      "bb_per_100": -16.164682539682538,
+      "block_stdev": 95.41625790444085,
+      "interval": {
+        "lower": -83.5111111111111,
+        "upper": 55.59555555555551,
+        "confidence_level": 0.95
+      }
+    },
+    "cap_minus_fresh_all": {
+      "bb_per_100": -10.839236111111111,
+      "block_stdev": 95.26531250328411,
+      "interval": {
+        "lower": -81.87673611111111,
+        "upper": 56.018055555555556,
+        "confidence_level": 0.95
+      }
+    },
+    "cap_minus_saved_after_first": {
+      "bb_per_100": 92.23670634920636,
+      "block_stdev": 65.03725963060623,
+      "interval": {
+        "lower": 34.77556547619051,
+        "upper": 137.04861111111111,
+        "confidence_level": 0.95
+      }
+    },
+    "cap_minus_saved_all": {
+      "bb_per_100": 84.01197916666666,
+      "block_stdev": 62.7693923275727,
+      "interval": {
+        "lower": 33.208506944444444,
+        "upper": 123.76979166666666,
+        "confidence_level": 0.95
+      }
+    }
+  }
+}
