@@ -100,12 +100,8 @@ def _read(path, key, root_state, menu, ranges):
         return None  # The cache is disposable and may be in use by another process.
 
 
-def _write(path, key, solve):
-    if solve.solver is None or solve.unlocked_average is not None or solve.sized_info is not None:
-        return
+def _write(path, key, solve, payload):
     try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        payload = _pack(solve)
         with closing(sqlite3.connect(path, timeout=0.05)) as connection, connection:
             connection.execute(
                 "CREATE TABLE IF NOT EXISTS exact_solves (ordinal INTEGER PRIMARY KEY, cache_key TEXT UNIQUE, "
@@ -135,9 +131,16 @@ def load_or_compute(path, exact_key, root_state, menu, ranges, compute, *, revis
     if cached is not None:
         return cached
     solve = compute()
+    if solve.solver is None or solve.unlocked_average is not None or solve.sized_info is not None:
+        return solve
+    try:
+        payload = _pack(solve)
+        path.parent.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        return solve
     with current_solve_cache(path, revision) as current:
         if current:
-            _write(path, key, solve)
+            _write(path, key, solve, payload)
     return solve
 
 
@@ -162,18 +165,22 @@ def load_preflop_policy(path, exact_key, tree, classes, compute, *, revision=Non
         pass
 
     policy = compute()
+    try:
+        data = BytesIO()
+        np.savez(data, **{f"policy_{node}": values for node, values in policy.items()})
+        payload = data.getvalue()
+        path.parent.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        return policy
     with current_solve_cache(path, revision) as current:
         if not current:
             return policy
-        data = BytesIO()
-        np.savez(data, **{f"policy_{node}": values for node, values in policy.items()})
         try:
-            path.parent.mkdir(parents=True, exist_ok=True)
             with closing(sqlite3.connect(path, timeout=0.05)) as connection, connection:
                 connection.execute("CREATE TABLE IF NOT EXISTS preflop_policies "
                                    "(ordinal INTEGER PRIMARY KEY, cache_key TEXT UNIQUE, payload BLOB NOT NULL)")
                 connection.execute("INSERT OR REPLACE INTO preflop_policies (cache_key, payload) VALUES (?, ?)",
-                                   (key, data.getvalue()))
+                                   (key, payload))
                 connection.execute("DELETE FROM preflop_policies WHERE ordinal IN "
                                    "(SELECT ordinal FROM preflop_policies ORDER BY ordinal DESC LIMIT -1 OFFSET ?)",
                                    (_PREFLOP_LIMIT,))

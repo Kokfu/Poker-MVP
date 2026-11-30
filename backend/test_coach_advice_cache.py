@@ -367,7 +367,8 @@ def test_delete_all_also_removes_the_solve_cache(tmp_path):
 
 
 @pytest.mark.parametrize("street", ["preflop", "flop"])
-def test_delete_all_invalidates_a_pending_disk_cache_write(monkeypatch, tmp_path, street):
+@pytest.mark.parametrize("stage", ["solve", "pack"])
+def test_delete_all_invalidates_a_pending_disk_cache_write(monkeypatch, tmp_path, street, stage):
     from coach.store import solve_cache_path
 
     store = HandStore(tmp_path / "pending.sqlite")
@@ -375,17 +376,34 @@ def test_delete_all_invalidates_a_pending_disk_cache_write(monkeypatch, tmp_path
     cache = solve_cache_path(store.path)
     ready = Event()
     release = Event()
+
+    def pause(at):
+        if stage == at:
+            ready.set()
+            assert release.wait(timeout=5)
+
     if street == "preflop":
         value = {0: np.full((2, 3), .5)}
         tree = SimpleNamespace(nodes=[SimpleNamespace(kind="decision", index=0, actions=("fold", "call"))])
+        original_savez = np.savez
+
+        def pack(*args, **kwargs):
+            pause("pack")
+            return original_savez(*args, **kwargs)
+
+        monkeypatch.setattr(solve_disk.np, "savez", pack)
     else:
         value = SimpleNamespace(solver=object(), unlocked_average=None, sized_info=None,
                                 locked_nodes=1, candidate_locks=1, seconds=0.)
-        monkeypatch.setattr(solve_disk, "_pack", lambda solve: b"synthetic disk cache payload")
+
+        def pack(solve):
+            pause("pack")
+            return b"synthetic disk cache payload"
+
+        monkeypatch.setattr(solve_disk, "_pack", pack)
 
     def compute():
-        ready.set()
-        assert release.wait(timeout=5)
+        pause("solve")
         return value
 
     def load():
@@ -393,11 +411,12 @@ def test_delete_all_invalidates_a_pending_disk_cache_write(monkeypatch, tmp_path
             return solve_disk.load_preflop_policy(cache, ("test",), tree, 3, compute)
         return solve_disk.load_or_compute(cache, ("test",), None, None, None, compute)
 
-    with ThreadPoolExecutor(max_workers=1) as worker:
+    with ThreadPoolExecutor(max_workers=2) as worker:
         pending = worker.submit(load)
         try:
             assert ready.wait(timeout=5)
-            assert store.delete_all() == 1
+            # The deletion must finish before either the solve or payload is released.
+            assert worker.submit(store.delete_all).result(timeout=3) == 1
         finally:
             release.set()
         assert pending.result(timeout=5) is value

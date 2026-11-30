@@ -265,3 +265,41 @@ jobs active. It disagreed with the isolated solver trial, so the
 next repeat will include 24 spots per street and a cache-ordering
 control to measure the solver change separately.
 [Paired observations](jobs/dec01-coach-final-speed.summary.json)
+
+### Larger repeat and retained code
+
+The next quiet comparison used 24 spots per street and ran all three
+arms in randomized order on each spot. All 288 fingerprints matched.
+With cache ordering held fixed, skipping lock-reach work changed the
+median paired time by +2.23% on the flop, −1.95% on the turn, and
++0.99% on the river. It missed the 5% threshold and was removed.
+The cache-ordering change stays for the measured write-lock behavior
+and Delete-all race guarantee.
+
+| Street | Old p95 | Retained cache-ordering p95 | Median paired speed-up |
+| --- | ---: | ---: | ---: |
+| Preflop | 0.521 s | 0.543 s | −0.35% |
+| Flop | 1.160 s | 1.144 s | +1.78% |
+| Turn | 1.901 s | 1.795 s | +0.78% |
+| River | 2.354 s | 2.276 s | +0.04% |
+
+The large repeat shows little change in typical single-request
+latency with the retained code. These measurements include disk
+serialization and writes to a cold scratch cache. The separate
+contention follow-up measures the time other cache operations spend
+waiting for the lock.
+[Paired observations](jobs/dec01-coach-speed-repeat.summary.json)
+
+To rerun the all-street comparison from the repository root in PowerShell:
+
+```powershell
+$timingScratch = Join-Path $env:TEMP 'poker-overnight-1201'
+New-Item -ItemType Directory -Force $timingScratch | Out-Null
+git show '1930e89:backend/solver/cfr.py' > (Join-Path $timingScratch 'cfr-before.py')
+git show '1930e89:backend/coach/solve_disk.py' > (Join-Path $timingScratch 'solve-disk-before.py')
+Set-Location backend
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+& ./.venv/Scripts/python.exe -m coach.profile_cold --scratch $timingScratch --before (Join-Path $timingScratch 'cfr-before.py') (Join-Path $timingScratch 'solve-disk-before.py') --per-street 24
+```

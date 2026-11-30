@@ -2,14 +2,18 @@
 
 from argparse import ArgumentParser
 from collections import defaultdict
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager, nullcontext
 import cProfile
 from functools import wraps
+from importlib.util import module_from_spec, spec_from_file_location
 import json
+from math import ceil
 import os
 from pathlib import Path
 import pstats
 from random import Random
+from statistics import median
+import sys
 from tempfile import TemporaryDirectory
 from time import perf_counter
 from unittest.mock import patch
@@ -126,13 +130,124 @@ def profile_cold(fixture, directory, *, per_street=12):
     }
 
 
+def summarize_timings(rows, arms, streets):
+    result = {}
+    for street in streets:
+        group = [row["milliseconds"] for row in rows if row["street"] == street]
+        result[street] = {}
+        for arm in arms:
+            durations = sorted(row[arm] for row in group)
+            result[street][arm] = {
+                "median_ms": median(durations),
+                "p95_ms": durations[ceil(.95 * len(durations)) - 1],
+                "median_speedup_percent": 100 * (1 - median(row[arm] / row["before"] for row in group)),
+            }
+    return result
+
+
+def benchmark_cold(fixture, directory, variants, *, per_street=12, streets=("turn", "river"), use_disk=True):
+    """Time paired requests with a random order of variants on each spot."""
+    from main import CoachAdviseRequest, coach_advise
+    from solver import preflop
+    from .store import solve_cache_path
+
+    preflop.load_charts()
+    preflop.load_class_equity()
+    if use_disk:
+        from .solve_disk import _runtime_revision, _solver_revision
+
+        _runtime_revision()
+        _solver_revision()
+    rng = Random(91002)
+    spots = sampled_spots(fixture, streets, per_street)
+    rng.shuffle(spots)
+    rows = []
+    with ExitStack() as stack:
+        database = scratch_coach(stack, fixture, directory, use_disk=use_disk)
+        for street, spot in spots:
+            request = CoachAdviseRequest(**spot["request"])
+            order = list(variants)
+            rng.shuffle(order)
+            durations = {}
+            for name in order:
+                clear_cold_caches()
+                if use_disk:
+                    solve_cache_path(database).unlink(missing_ok=True)
+                with variants[name]():
+                    start = perf_counter()
+                    result = coach_advise(request)
+                    durations[name] = 1_000 * (perf_counter() - start)
+                if fingerprint(result) != spot["expected"]:
+                    raise ValueError(f"{name} fingerprint differs for {spot['id']}")
+            rows.append({"id": spot["id"], "street": street, "milliseconds": durations, "order": order})
+    return {"rows": rows, "by_street": summarize_timings(rows, variants, streets), "disk_cache": use_disk}
+
+
+def _baseline_module(name, path):
+    spec = spec_from_file_location(name, path)
+    module = module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def benchmark_baseline(fixture, directory, cfr_path, disk_path, *, per_street=12, cache_control=False):
+    """Compare current advice with the previous solver and disk write routines."""
+    from solver.cfr import RangeSolver
+    from . import solve_disk
+
+    baseline_cfr = _baseline_module("solver._timing_baseline", cfr_path)
+    baseline_disk = _baseline_module("coach._timing_baseline", disk_path)
+    baseline_disk._solver_revision()
+    baseline_disk._runtime_revision()
+
+    def old_solver():
+        return patch.multiple(
+            RangeSolver, __init__=baseline_cfr.RangeSolver.__init__, policy=baseline_cfr.RangeSolver.policy,
+        )
+
+    @contextmanager
+    def before():
+        with ExitStack() as stack:
+            stack.enter_context(old_solver())
+            stack.enter_context(patch.multiple(
+                solve_disk, load_or_compute=baseline_disk.load_or_compute,
+                load_preflop_policy=baseline_disk.load_preflop_policy,
+            ))
+            yield
+
+    streets = ("turn", "river", "preflop", "flop")
+    variants = {"before": before, "after": nullcontext}
+    if cache_control:
+        variants["cache_order_only"] = old_solver
+    result = benchmark_cold(fixture, directory, variants, per_street=per_street, streets=streets)
+    if cache_control:
+        result["solver_only_speedup_percent"] = {
+            street: 100 * (1 - median(row["milliseconds"]["after"] / row["milliseconds"]["cache_order_only"]
+                                      for row in result["rows"] if row["street"] == street))
+            for street in streets
+        }
+    return result
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--scratch", type=Path, required=True)
     parser.add_argument("--per-street", type=int, default=12, choices=range(1, 49), metavar="1..48")
+    parser.add_argument("--before", nargs=2, type=Path, metavar=("CFR_PY", "SOLVE_DISK_PY"),
+                        help="compare all streets with these local baseline source snapshots")
+    parser.add_argument("--cache-control", action="store_true",
+                        help="also time the old solver with the current cache write order")
     args = parser.parse_args()
+    if args.cache_control and not args.before:
+        parser.error("--cache-control requires --before")
     fixture = json.loads(REFERENCE.read_text(encoding="utf-8"))
-    print(json.dumps(profile_cold(fixture, args.scratch, per_street=args.per_street), indent=2))
+    if args.before:
+        report = benchmark_baseline(fixture, args.scratch, *args.before,
+                                    per_street=args.per_street, cache_control=args.cache_control)
+    else:
+        report = profile_cold(fixture, args.scratch, per_street=args.per_street)
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":

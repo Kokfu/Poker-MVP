@@ -20,3 +20,13 @@ def test_profile_sample_is_repeatable_and_balanced_by_street():
     assert sample == profile_cold.sampled_spots(fixture, streets, 12)
     assert len({spot["id"] for _, spot in sample}) == 24
     assert [street for street, _ in sample] == ["turn"] * 12 + ["river"] * 12
+
+
+def test_timing_speedup_uses_paired_ratios():
+    rows = [{"street": "river", "milliseconds": {"before": a, "candidate": b}}
+            for a, b in ((10, 5), (20, 30), (100, 60))]
+    summary = profile_cold.summarize_timings(rows, ("before", "candidate"), ("river",))
+
+    assert summary["river"]["candidate"] == {
+        "median_ms": 30, "p95_ms": 60, "median_speedup_percent": 40,
+    }
