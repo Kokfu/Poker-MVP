@@ -1,0 +1,455 @@
+{
+  "seed": 20261201,
+  "scenarios": [
+    {
+      "hands": 60,
+      "chance_per_hand": 0.3,
+      "old_rate": 0.25,
+      "new_rate": 0.25,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 54.89000000000001,
+      "flagged_percent": 0.034999999999999996
+    },
+    {
+      "hands": 60,
+      "chance_per_hand": 0.3,
+      "old_rate": 0.5,
+      "new_rate": 0.5,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 55.155,
+      "flagged_percent": 0.125
+    },
+    {
+      "hands": 60,
+      "chance_per_hand": 0.3,
+      "old_rate": 0.8,
+      "new_rate": 0.8,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 55.415000000000006,
+      "flagged_percent": 0.02
+    },
+    {
+      "hands": 60,
+      "chance_per_hand": 0.3,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 25,
+      "histories": 20000,
+      "eligible_percent": 55.565,
+      "flagged_percent": 0.27
+    },
+    {
+      "hands": 60,
+      "chance_per_hand": 0.3,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 50,
+      "histories": 20000,
+      "eligible_percent": 54.625,
+      "flagged_percent": 2.52
+    },
+    {
+      "hands": 60,
+      "chance_per_hand": 0.5,
+      "old_rate": 0.25,
+      "new_rate": 0.25,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 99.91499999999999,
+      "flagged_percent": 0.05
+    },
+    {
+      "hands": 60,
+      "chance_per_hand": 0.5,
+      "old_rate": 0.5,
+      "new_rate": 0.5,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 99.905,
+      "flagged_percent": 0.055
+    },
+    {
+      "hands": 60,
+      "chance_per_hand": 0.5,
+      "old_rate": 0.8,
+      "new_rate": 0.8,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 99.86,
+      "flagged_percent": 0.02
+    },
+    {
+      "hands": 60,
+      "chance_per_hand": 0.5,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 25,
+      "histories": 20000,
+      "eligible_percent": 99.88,
+      "flagged_percent": 0.265
+    },
+    {
+      "hands": 60,
+      "chance_per_hand": 0.5,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 50,
+      "histories": 20000,
+      "eligible_percent": 99.89,
+      "flagged_percent": 4.085
+    },
+    {
+      "hands": 60,
+      "chance_per_hand": 0.8,
+      "old_rate": 0.25,
+      "new_rate": 0.25,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 100.0,
+      "flagged_percent": 0.0
+    },
+    {
+      "hands": 60,
+      "chance_per_hand": 0.8,
+      "old_rate": 0.5,
+      "new_rate": 0.5,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 100.0,
+      "flagged_percent": 0.0
+    },
+    {
+      "hands": 60,
+      "chance_per_hand": 0.8,
+      "old_rate": 0.8,
+      "new_rate": 0.8,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 100.0,
+      "flagged_percent": 0.0
+    },
+    {
+      "hands": 60,
+      "chance_per_hand": 0.8,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 25,
+      "histories": 20000,
+      "eligible_percent": 100.0,
+      "flagged_percent": 0.0
+    },
+    {
+      "hands": 60,
+      "chance_per_hand": 0.8,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 50,
+      "histories": 20000,
+      "eligible_percent": 100.0,
+      "flagged_percent": 0.52
+    },
+    {
+      "hands": 180,
+      "chance_per_hand": 0.3,
+      "old_rate": 0.25,
+      "new_rate": 0.25,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 54.620000000000005,
+      "flagged_percent": 4.725
+    },
+    {
+      "hands": 180,
+      "chance_per_hand": 0.3,
+      "old_rate": 0.5,
+      "new_rate": 0.5,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 55.31,
+      "flagged_percent": 7.315
+    },
+    {
+      "hands": 180,
+      "chance_per_hand": 0.3,
+      "old_rate": 0.8,
+      "new_rate": 0.8,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 54.769999999999996,
+      "flagged_percent": 3.29
+    },
+    {
+      "hands": 180,
+      "chance_per_hand": 0.3,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 25,
+      "histories": 20000,
+      "eligible_percent": 55.04,
+      "flagged_percent": 28.610000000000003
+    },
+    {
+      "hands": 180,
+      "chance_per_hand": 0.3,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 50,
+      "histories": 20000,
+      "eligible_percent": 54.769999999999996,
+      "flagged_percent": 52.515
+    },
+    {
+      "hands": 180,
+      "chance_per_hand": 0.5,
+      "old_rate": 0.25,
+      "new_rate": 0.25,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 99.9,
+      "flagged_percent": 4.5249999999999995
+    },
+    {
+      "hands": 180,
+      "chance_per_hand": 0.5,
+      "old_rate": 0.5,
+      "new_rate": 0.5,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 99.875,
+      "flagged_percent": 8.28
+    },
+    {
+      "hands": 180,
+      "chance_per_hand": 0.5,
+      "old_rate": 0.8,
+      "new_rate": 0.8,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 99.86500000000001,
+      "flagged_percent": 2.9850000000000003
+    },
+    {
+      "hands": 180,
+      "chance_per_hand": 0.5,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 25,
+      "histories": 20000,
+      "eligible_percent": 99.86,
+      "flagged_percent": 56.45
+    },
+    {
+      "hands": 180,
+      "chance_per_hand": 0.5,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 50,
+      "histories": 20000,
+      "eligible_percent": 99.89,
+      "flagged_percent": 98.6
+    },
+    {
+      "hands": 180,
+      "chance_per_hand": 0.8,
+      "old_rate": 0.25,
+      "new_rate": 0.25,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 100.0,
+      "flagged_percent": 1.09
+    },
+    {
+      "hands": 180,
+      "chance_per_hand": 0.8,
+      "old_rate": 0.5,
+      "new_rate": 0.5,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 100.0,
+      "flagged_percent": 2.82
+    },
+    {
+      "hands": 180,
+      "chance_per_hand": 0.8,
+      "old_rate": 0.8,
+      "new_rate": 0.8,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 100.0,
+      "flagged_percent": 0.49
+    },
+    {
+      "hands": 180,
+      "chance_per_hand": 0.8,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 25,
+      "histories": 20000,
+      "eligible_percent": 100.0,
+      "flagged_percent": 57.8
+    },
+    {
+      "hands": 180,
+      "chance_per_hand": 0.8,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 50,
+      "histories": 20000,
+      "eligible_percent": 100.0,
+      "flagged_percent": 99.63499999999999
+    },
+    {
+      "hands": 600,
+      "chance_per_hand": 0.3,
+      "old_rate": 0.25,
+      "new_rate": 0.25,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 55.155,
+      "flagged_percent": 7.145
+    },
+    {
+      "hands": 600,
+      "chance_per_hand": 0.3,
+      "old_rate": 0.5,
+      "new_rate": 0.5,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 55.325,
+      "flagged_percent": 10.854999999999999
+    },
+    {
+      "hands": 600,
+      "chance_per_hand": 0.3,
+      "old_rate": 0.8,
+      "new_rate": 0.8,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 55.964999999999996,
+      "flagged_percent": 5.635
+    },
+    {
+      "hands": 600,
+      "chance_per_hand": 0.3,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 25,
+      "histories": 20000,
+      "eligible_percent": 55.71,
+      "flagged_percent": 38.025
+    },
+    {
+      "hands": 600,
+      "chance_per_hand": 0.3,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 50,
+      "histories": 20000,
+      "eligible_percent": 55.25,
+      "flagged_percent": 54.605000000000004
+    },
+    {
+      "hands": 600,
+      "chance_per_hand": 0.5,
+      "old_rate": 0.25,
+      "new_rate": 0.25,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 99.89,
+      "flagged_percent": 7.105
+    },
+    {
+      "hands": 600,
+      "chance_per_hand": 0.5,
+      "old_rate": 0.5,
+      "new_rate": 0.5,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 99.86500000000001,
+      "flagged_percent": 12.24
+    },
+    {
+      "hands": 600,
+      "chance_per_hand": 0.5,
+      "old_rate": 0.8,
+      "new_rate": 0.8,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 99.83999999999999,
+      "flagged_percent": 4.91
+    },
+    {
+      "hands": 600,
+      "chance_per_hand": 0.5,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 25,
+      "histories": 20000,
+      "eligible_percent": 99.85000000000001,
+      "flagged_percent": 72.98
+    },
+    {
+      "hands": 600,
+      "chance_per_hand": 0.5,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 50,
+      "histories": 20000,
+      "eligible_percent": 99.895,
+      "flagged_percent": 99.655
+    },
+    {
+      "hands": 600,
+      "chance_per_hand": 0.8,
+      "old_rate": 0.25,
+      "new_rate": 0.25,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 100.0,
+      "flagged_percent": 2.3
+    },
+    {
+      "hands": 600,
+      "chance_per_hand": 0.8,
+      "old_rate": 0.5,
+      "new_rate": 0.5,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 100.0,
+      "flagged_percent": 4.635
+    },
+    {
+      "hands": 600,
+      "chance_per_hand": 0.8,
+      "old_rate": 0.8,
+      "new_rate": 0.8,
+      "shifted_hands": 0,
+      "histories": 20000,
+      "eligible_percent": 100.0,
+      "flagged_percent": 1.32
+    },
+    {
+      "hands": 600,
+      "chance_per_hand": 0.8,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 25,
+      "histories": 20000,
+      "eligible_percent": 100.0,
+      "flagged_percent": 79.135
+    },
+    {
+      "hands": 600,
+      "chance_per_hand": 0.8,
+      "old_rate": 0.25,
+      "new_rate": 0.7,
+      "shifted_hands": 50,
+      "histories": 20000,
+      "eligible_percent": 100.0,
+      "flagged_percent": 99.99
+    }
+  ]
+}
