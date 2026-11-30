@@ -3,6 +3,7 @@ from dataclasses import asdict, dataclass, field
 
 from solver.showdown import ShowdownModel
 
+from .carryover import DecayedActionModel
 from .opponent_model import OpponentModel, OpponentStats, SizedStats, SizingProfile
 
 
@@ -12,8 +13,8 @@ class OrientationProfile:
     showdowns: dict[str, ShowdownModel] = field(default_factory=dict)
 
 
-def _restore_model(data):
-    return OpponentModel(
+def _restore_model(data, model_type):
+    return model_type(
         player=data["player"],
         hands_observed=data["hands_observed"],
         decisions_observed=data["decisions_observed"],
@@ -26,14 +27,20 @@ def _restore_model(data):
     )
 
 
-def restore_profiles(data) -> dict[str, OrientationProfile]:
-    if data is None:
-        return {seat: OrientationProfile() for seat in ("a", "b")}
+def restore_profiles(data, *, decay=False) -> dict[str, OrientationProfile]:
     profiles = {}
-    for orientation in ("a", "b"):
+    for orientation, opponent in (("a", "b"), ("b", "a")):
+        model_types = {seat: DecayedActionModel if decay and seat == opponent else OpponentModel
+                       for seat in ("a", "b")}
+        if data is None:
+            profiles[orientation] = OrientationProfile(
+                models={seat: model_type(seat) for seat, model_type in model_types.items()}
+            )
+            continue
         record = data[orientation]
         profiles[orientation] = OrientationProfile(
-            models={seat: _restore_model(record["models"][seat]) for seat in ("a", "b")},
+            models={seat: _restore_model(record["models"][seat], model_type)
+                    for seat, model_type in model_types.items()},
             showdowns={seat: ShowdownModel(**value) for seat, value in record["showdowns"].items()},
         )
     return profiles
