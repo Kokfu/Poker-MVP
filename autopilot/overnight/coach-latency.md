@@ -394,3 +394,7 @@ left the cache empty.
 The timings used the direct handler with disk caching enabled and
 a fresh scratch cache per request. No learning jobs ran during the
 timings. [Full profile and paired measurements](postflop-speed-options.md)
+
+In 24 randomized synthetic contention pairs, reading the cache
+revision during packing went from a p95 of 55.83 ms to 0.053 ms.
+Median packing time stayed around 10 ms. [Contention measurements](postflop-speed-options.md#cache-lock-contention-follow-up)

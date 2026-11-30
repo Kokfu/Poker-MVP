@@ -303,3 +303,20 @@ $env:OMP_NUM_THREADS = '1'
 $env:MKL_NUM_THREADS = '1'
 & ./.venv/Scripts/python.exe -m coach.profile_cold --scratch $timingScratch --before (Join-Path $timingScratch 'cfr-before.py') (Join-Path $timingScratch 'solve-disk-before.py') --per-street 24
 ```
+
+### Cache lock contention follow-up
+
+A second thread tried to read the cache revision as a worker began
+serializing the same synthetic postflop solve in 24 randomized
+before/after pairs. Each request used a fresh scratch cache file.
+No learning job ran. Median packing time was 9.95 ms before and
+9.56 ms after. The revision read took a median of 39.16 ms before
+and 0.029 ms after. Its p95 fell from **55.83 ms to 0.053 ms**.
+The effect measures lock contention during a write.
+[Paired observations](jobs/dec01-coach-cache-contention.summary.json)
+
+From `backend`, rerun the contention probe with:
+
+```powershell
+& ./.venv/Scripts/python.exe -m coach.cache_contention --scratch $timingScratch --before (Join-Path $timingScratch 'solve-disk-before.py') --trials 24
+```

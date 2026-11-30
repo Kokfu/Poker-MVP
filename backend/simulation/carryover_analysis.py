@@ -86,18 +86,46 @@ def compare(candidate, control, original=None):
     return results
 
 
+def compare_public_read(enabled, disabled):
+    """Pair the difference in carryover effects across expert read settings."""
+    for arms, read_disabled in ((enabled, False), (disabled, True)):
+        for arm, saved in zip(arms, (True, False), strict=True):
+            research = arm.get("research", {})
+            if (arm["opponent"] != "expert" or research.get("disable_opponent_read", False) != read_disabled
+                    or research.get("decay") or research.get("cap")
+                    or arm.get("persistent_learning", False) != saved):
+                raise ValueError("expected the saved and fresh expert arms for each public-read setting")
+    on, on_config = _paired_deltas(*enabled)
+    off, off_config = _paired_deltas(*disabled)
+    if on_config != off_config:
+        raise ValueError("public-read settings must use exactly the same development schedule")
+    interaction = [with_read - without_read for with_read, without_read in zip(on, off, strict=True)]
+    return {
+        "enabled": _sections([on], on_config),
+        "disabled": _sections([off], off_config),
+        "enabled_minus_disabled": _sections([interaction], on_config),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("control", type=Path)
-    parser.add_argument("--original", nargs=2, type=Path, metavar=("CANDIDATE", "CONTROL"))
+    comparison = parser.add_mutually_exclusive_group()
+    comparison.add_argument("--original", nargs=2, type=Path, metavar=("CANDIDATE", "CONTROL"))
+    comparison.add_argument("--read-off", nargs=2, type=Path, metavar=("SAVED", "FRESH"))
     args = parser.parse_args()
 
     def read(path):
         return json.loads(path.read_text(encoding="utf-8"))
 
-    original = tuple(map(read, args.original)) if args.original else None
-    print(json.dumps(compare(read(args.candidate), read(args.control), original), indent=2))
+    arms = (read(args.candidate), read(args.control))
+    if args.read_off:
+        result = compare_public_read(arms, tuple(map(read, args.read_off)))
+    else:
+        original = tuple(map(read, args.original)) if args.original else None
+        result = compare(*arms, original=original)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

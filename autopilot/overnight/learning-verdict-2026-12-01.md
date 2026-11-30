@@ -82,6 +82,17 @@ jointly changed estimates and confidence, so its result leaves the
 role of stale reads open. A read-enabled replay on offset 161000
 would isolate how much the expert's public read contributes.
 
+### Same-deal read-enabled follow-up
+
+The read-enabled replay at 161000 reproduced the read-off runs'
+per-seat chip totals and diagnostics in every session, for both the
+saved and fresh arms. Each public-read setting gave the same
+saved-minus-fresh estimate of −85.36 [−154.96, −22.70] bb/100.
+The paired interaction was 0.00 [0.00, 0.00] bb/100 in the full
+sample and in each half. The expert's public read contributed no
+observed difference on these deals. Together with the cap trials,
+this favors excessive solver lock weight as a contributor.
+
 ## Owner decision
 
 The cumulative comparisons qualify the cap for a formal strength

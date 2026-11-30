@@ -7,7 +7,7 @@ from simulation import agent_cli
 from simulation.actions import Action
 from simulation.agent_profiles import encode_profiles, restore_profiles
 from simulation.carryover import CarryoverResearch, DECAY_HALF_LIFE_HANDS, DecayedActionModel
-from simulation.carryover_analysis import compare
+from simulation.carryover_analysis import compare, compare_public_read
 from simulation.duplicate_evaluation import DuplicateConfig, DuplicatePair
 from solver.showdown import ShowdownModel
 
@@ -86,6 +86,13 @@ def test_carryover_analysis_pools_disjoint_schedules_and_rejects_invalid_evidenc
         compare({**saved, "illegal_actions": 1}, fresh)
     with pytest.raises(ValueError, match="different configuration"):
         compare(saved, prior[1])
+    read_off = {"research": {"disable_opponent_read": True}}
+    off_saved = {**arm(100, (0, 4, -2, -6), True), **read_off}
+    off_fresh = {**fresh, **read_off}
+    interaction = compare_public_read((saved, fresh), (off_saved, off_fresh))
+    assert interaction["enabled_minus_disabled"]["all"]["bb_per_100"] == -4
+    with pytest.raises(ValueError, match="same development schedule"):
+        compare_public_read(prior, (off_saved, off_fresh))
 
 
 def test_resume_replays_only_an_uncommitted_session(monkeypatch, tmp_path, capsys):
