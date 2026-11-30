@@ -1,0 +1,255 @@
+{
+  "spots": [
+    {
+      "id": "turn-1-10",
+      "street": "turn",
+      "seconds": 0.520553500042297
+    },
+    {
+      "id": "turn-2-04",
+      "street": "turn",
+      "seconds": 1.6058295000111684
+    },
+    {
+      "id": "turn-4-12",
+      "street": "turn",
+      "seconds": 1.9573653999832459
+    },
+    {
+      "id": "turn-2-03",
+      "street": "turn",
+      "seconds": 0.3888522999477573
+    },
+    {
+      "id": "turn-2-01",
+      "street": "turn",
+      "seconds": 1.3070295000215992
+    },
+    {
+      "id": "turn-1-11",
+      "street": "turn",
+      "seconds": 1.7146913000033237
+    },
+    {
+      "id": "turn-1-05",
+      "street": "turn",
+      "seconds": 1.5490882000303827
+    },
+    {
+      "id": "turn-1-06",
+      "street": "turn",
+      "seconds": 1.6664965999661945
+    },
+    {
+      "id": "turn-4-09",
+      "street": "turn",
+      "seconds": 0.6283286999678239
+    },
+    {
+      "id": "turn-1-09",
+      "street": "turn",
+      "seconds": 1.552385100047104
+    },
+    {
+      "id": "turn-2-09",
+      "street": "turn",
+      "seconds": 0.5111497000325471
+    },
+    {
+      "id": "turn-1-03",
+      "street": "turn",
+      "seconds": 1.3892677000258118
+    },
+    {
+      "id": "river-3-06",
+      "street": "river",
+      "seconds": 1.612931999959983
+    },
+    {
+      "id": "river-1-12",
+      "street": "river",
+      "seconds": 2.447775400010869
+    },
+    {
+      "id": "river-4-04",
+      "street": "river",
+      "seconds": 0.5728772000293247
+    },
+    {
+      "id": "river-4-07",
+      "street": "river",
+      "seconds": 0.6678733000298962
+    },
+    {
+      "id": "river-1-07",
+      "street": "river",
+      "seconds": 0.6674543999833986
+    },
+    {
+      "id": "river-2-08",
+      "street": "river",
+      "seconds": 2.0128570000524633
+    },
+    {
+      "id": "river-1-11",
+      "street": "river",
+      "seconds": 1.8572836999665014
+    },
+    {
+      "id": "river-3-11",
+      "street": "river",
+      "seconds": 0.3951459000236355
+    },
+    {
+      "id": "river-4-03",
+      "street": "river",
+      "seconds": 0.5226196000003256
+    },
+    {
+      "id": "river-3-12",
+      "street": "river",
+      "seconds": 1.7680665000225417
+    },
+    {
+      "id": "river-2-10",
+      "street": "river",
+      "seconds": 2.090002999990247
+    },
+    {
+      "id": "river-4-10",
+      "street": "river",
+      "seconds": 0.5932928000111133
+    }
+  ],
+  "wall_seconds": 29.999218300159555,
+  "share_percent": {
+    "equity": 17.092865382928,
+    "CFR": 46.79761539081944,
+    "locks": 30.10368373429483,
+    "replay": 2.920344090795237,
+    "explanation": 0.16254790192705013,
+    "other": 2.922943499235453
+  },
+  "top_cumulative": [
+    {
+      "file": "main.py",
+      "line": 265,
+      "function": "coach_advise",
+      "cumulative_seconds": 29.9986281,
+      "self_seconds": 0.00024410000000000002,
+      "calls": 24
+    },
+    {
+      "file": "main.py",
+      "line": 258,
+      "function": "_coach_call",
+      "cumulative_seconds": 29.9980167,
+      "self_seconds": 0.0002547,
+      "calls": 24
+    },
+    {
+      "file": "service.py",
+      "line": 289,
+      "function": "advise",
+      "cumulative_seconds": 29.997762,
+      "self_seconds": 0.0010151000000000001,
+      "calls": 24
+    },
+    {
+      "file": "bot.py",
+      "line": 281,
+      "function": "decide_decision",
+      "cumulative_seconds": 28.505405900000003,
+      "self_seconds": 0.0003773,
+      "calls": 24
+    },
+    {
+      "file": "bot.py",
+      "line": 299,
+      "function": "_decide",
+      "cumulative_seconds": 28.504944400000003,
+      "self_seconds": 0.0028744,
+      "calls": 24
+    },
+    {
+      "file": "cfr.py",
+      "line": 299,
+      "function": "solve",
+      "cumulative_seconds": 22.7935877,
+      "self_seconds": 0.027074300000000003,
+      "calls": 83
+    },
+    {
+      "file": "cfr.py",
+      "line": 218,
+      "function": "iterate",
+      "cumulative_seconds": 22.6504568,
+      "self_seconds": 2.4007412,
+      "calls": 8260
+    },
+    {
+      "file": "advisor.py",
+      "line": 54,
+      "function": "_solve",
+      "cumulative_seconds": 21.4211363,
+      "self_seconds": 0.0012285,
+      "calls": 69
+    },
+    {
+      "file": "exact_cache.py",
+      "line": 19,
+      "function": "get_or_compute",
+      "cumulative_seconds": 21.4168589,
+      "self_seconds": 0.033465100000000005,
+      "calls": 162
+    },
+    {
+      "file": "advisor.py",
+      "line": 72,
+      "function": "compute",
+      "cumulative_seconds": 21.4102843,
+      "self_seconds": 0.010965,
+      "calls": 69
+    },
+    {
+      "file": "bot.py",
+      "line": 452,
+      "function": "_solve",
+      "cumulative_seconds": 21.399319300000002,
+      "self_seconds": 0.1544588,
+      "calls": 69
+    },
+    {
+      "file": "bot.py",
+      "line": 444,
+      "function": "_street_solve",
+      "cumulative_seconds": 20.5992956,
+      "self_seconds": 0.0003131,
+      "calls": 60
+    },
+    {
+      "file": "cfr.py",
+      "line": 251,
+      "function": "policy",
+      "cumulative_seconds": 11.654395000000001,
+      "self_seconds": 1.0158989,
+      "calls": 16603
+    },
+    {
+      "file": "cfr.py",
+      "line": 27,
+      "function": "fit_frequencies",
+      "cumulative_seconds": 7.605420400000001,
+      "self_seconds": 4.8190738,
+      "calls": 50988
+    },
+    {
+      "file": "cfr.py",
+      "line": 186,
+      "function": "_terminal_values",
+      "cumulative_seconds": 7.409485600000001,
+      "self_seconds": 7.1155495,
+      "calls": 16544
+    }
+  ]
+}

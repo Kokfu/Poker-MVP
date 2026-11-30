@@ -142,3 +142,48 @@ was 616.32 ms and the incremental median encode cost was 269.07 ms.
 Timing varied between the two runs. Compression lifts modeled uniform
 coverage of the 12 entries to about 0.0000462% for the fixed line.
 That coverage still weighs against shipping a bundled exact cache.
+
+## December 1 direct cold-advice profile
+
+The direct advice handler matched every fingerprint in a fixed
+12-turn and 12-river sample. Each request started with empty solve,
+equity, locked-preflop and profile caches. Static preflop chart assets
+were already loaded. The scratch database held the synthetic reference
+histories. Disk caching was disabled for the profile. No learning job
+was running.
+
+The 24 calls took 30.00 seconds under `cProfile`. The component timers
+charge nested work once. Locks include both building reads and fitting
+the locked frequencies inside CFR. Explanation includes the action
+EVs and equity information shown with the recommendation.
+
+| Component | Share of wall time |
+| --- | ---: |
+| Equity matrices | 17.09% |
+| CFR excluding measured lock work | 46.80% |
+| Locks | 30.10% |
+| Replay | 2.92% |
+| Explanation | 0.16% |
+| Other | 2.92% |
+
+| Function | Cumulative seconds | Self seconds |
+| --- | ---: | ---: |
+| `main.coach_advise` | 30.00 | 0.00 |
+| `main._coach_call` | 30.00 | 0.00 |
+| `service.advise` | 30.00 | 0.00 |
+| `bot.decide_decision` | 28.51 | 0.00 |
+| `bot._decide` | 28.50 | 0.00 |
+| `cfr.solve` | 22.79 | 0.03 |
+| `cfr.iterate` | 22.65 | 2.40 |
+| `advisor._solve` | 21.42 | 0.00 |
+| `exact_cache.get_or_compute` | 21.42 | 0.03 |
+| `advisor.compute` | 21.41 | 0.01 |
+| `bot._solve` | 21.40 | 0.15 |
+| `bot._street_solve` | 20.60 | 0.00 |
+| `cfr.policy` | 11.65 | 1.02 |
+| `cfr.fit_frequencies` | 7.61 | 4.82 |
+| `cfr._terminal_values` | 7.41 | 7.12 |
+
+The largest self times in the table are terminal values and the
+frequency-fitting loop. These are the first targets for quiet paired
+timing. [Machine-readable measurements](jobs/dec01-coach-direct-profile.summary.json)
