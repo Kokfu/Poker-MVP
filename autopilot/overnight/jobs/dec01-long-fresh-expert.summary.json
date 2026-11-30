@@ -1,0 +1,108 @@
+{
+  "agent": "solver_adaptive",
+  "bb_per_100": 103.74965277777778,
+  "by_session": [
+    {
+      "bb_per_100": 107.10416666666667,
+      "hands": 240,
+      "session": 1
+    },
+    {
+      "bb_per_100": 78.21666666666667,
+      "hands": 240,
+      "session": 2
+    },
+    {
+      "bb_per_100": 134.03333333333333,
+      "hands": 240,
+      "session": 3
+    },
+    {
+      "bb_per_100": -27.708333333333332,
+      "hands": 240,
+      "session": 4
+    },
+    {
+      "bb_per_100": 52.43333333333333,
+      "hands": 240,
+      "session": 5
+    },
+    {
+      "bb_per_100": 86.6375,
+      "hands": 240,
+      "session": 6
+    },
+    {
+      "bb_per_100": -96.96666666666667,
+      "hands": 240,
+      "session": 7
+    },
+    {
+      "bb_per_100": 109.75,
+      "hands": 240,
+      "session": 8
+    },
+    {
+      "bb_per_100": 267.20416666666665,
+      "hands": 240,
+      "session": 9
+    },
+    {
+      "bb_per_100": 121.61666666666666,
+      "hands": 240,
+      "session": 10
+    },
+    {
+      "bb_per_100": 266.29583333333335,
+      "hands": 240,
+      "session": 11
+    },
+    {
+      "bb_per_100": 146.37916666666666,
+      "hands": 240,
+      "session": 12
+    }
+  ],
+  "confidence_interval": {
+    "confidence_level": 0.95,
+    "lower": 47.55328993055558,
+    "upper": 160.74934895833331
+  },
+  "configuration": {
+    "big_blind": 100,
+    "bootstrap_resamples": 2000,
+    "confidence_level": 0.95,
+    "equity_iterations": 100,
+    "pairs": 12,
+    "seed_offset": 164000,
+    "seed_set": "development",
+    "session_hands": 120,
+    "small_blind": 50,
+    "starting_stack": 10000,
+    "statistics_seed": 91002,
+    "workers": 1
+  },
+  "deal_mismatches": 0,
+  "early_vs_late": {
+    "early_bb_per_100": 71.78611111111111,
+    "early_sessions": 6,
+    "late_bb_per_100": 135.71319444444444,
+    "late_sessions": 6
+  },
+  "fallback_actions": 0,
+  "format_version": 1,
+  "hands": 2880,
+  "illegal_actions": 0,
+  "interpretation": "positive_estimate_supported",
+  "ledger": "dec01-long-fresh-expert.jsonl",
+  "opponent": "expert",
+  "pairs": 12,
+  "seat_a_bb_per_100": 58.579166666666666,
+  "seat_b_bb_per_100": 148.92013888888889,
+  "sessions": 12,
+  "solver_fallback_actions": 0,
+  "solver_fallback_coverage_sessions": 12,
+  "standard_error_bb_per_100": 29.820913649708853,
+  "unpaired_standard_error_bb_per_100": 41.197570824718305,
+  "variance_reduction": 0.47603934990705843
+}

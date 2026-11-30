@@ -1,0 +1,110 @@
+{
+  "agent": "solver_adaptive",
+  "bb_per_100": -2.904861111111111,
+  "by_session": [
+    {
+      "bb_per_100": 107.10416666666667,
+      "hands": 240,
+      "session": 1
+    },
+    {
+      "bb_per_100": 125.74583333333334,
+      "hands": 240,
+      "session": 2
+    },
+    {
+      "bb_per_100": -34.0625,
+      "hands": 240,
+      "session": 3
+    },
+    {
+      "bb_per_100": -149.61666666666667,
+      "hands": 240,
+      "session": 4
+    },
+    {
+      "bb_per_100": -2.6416666666666666,
+      "hands": 240,
+      "session": 5
+    },
+    {
+      "bb_per_100": -0.20833333333333334,
+      "hands": 240,
+      "session": 6
+    },
+    {
+      "bb_per_100": -41.75,
+      "hands": 240,
+      "session": 7
+    },
+    {
+      "bb_per_100": -53.125,
+      "hands": 240,
+      "session": 8
+    },
+    {
+      "bb_per_100": 37.1375,
+      "hands": 240,
+      "session": 9
+    },
+    {
+      "bb_per_100": -128.54583333333332,
+      "hands": 240,
+      "session": 10
+    },
+    {
+      "bb_per_100": 40.78333333333333,
+      "hands": 240,
+      "session": 11
+    },
+    {
+      "bb_per_100": 64.32083333333334,
+      "hands": 240,
+      "session": 12
+    }
+  ],
+  "configuration": {
+    "big_blind": 100,
+    "bootstrap_resamples": 2000,
+    "confidence_level": 0.95,
+    "equity_iterations": 100,
+    "pairs": 12,
+    "seed_offset": 164000,
+    "seed_set": "development",
+    "session_hands": 120,
+    "small_blind": 50,
+    "starting_stack": 10000,
+    "statistics_seed": 91002,
+    "workers": 1
+  },
+  "deal_mismatches": 0,
+  "early_vs_late": {
+    "early_bb_per_100": 7.720138888888889,
+    "early_sessions": 6,
+    "late_bb_per_100": -13.529861111111112,
+    "late_sessions": 6
+  },
+  "fallback_actions": 0,
+  "format_version": 1,
+  "hands": 2880,
+  "illegal_actions": 0,
+  "ledger": "expert.profile.json",
+  "opponent": "expert",
+  "pairs": 12,
+  "persistent_learning": true,
+  "profile_hands": {
+    "final": {
+      "a": 1440,
+      "b": 1440
+    },
+    "initial": {
+      "a": 0,
+      "b": 0
+    }
+  },
+  "seat_a_bb_per_100": -60.763194444444444,
+  "seat_b_bb_per_100": 54.953472222222224,
+  "sessions": 12,
+  "solver_fallback_actions": 0,
+  "solver_fallback_coverage_sessions": 12
+}

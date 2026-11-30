@@ -70,3 +70,21 @@ against expert. Range expert's interval still includes zero.
 Fresh remains inconclusive against the cap for both opponents.
 [Expert pooled summary](jobs/dec01-cap-pooled-expert.summary.json)
 [Range-expert pooled summary](jobs/dec01-cap-pooled-range_expert.summary.json)
+
+## Sessions of 120 hands
+
+The longer-session follow-up used 12 sessions of 120 hands per
+orientation on new development schedules. Each arm played
+2,880 hands per opponent. The earlier 60-hand studies used
+different deals, so this compares the arms on the longer schedule.
+
+### Expert, offset 164000
+
+All three arms verified their deals with zero diagnostic failures.
+The table shows bb/100 and 95% paired session intervals.
+
+| Contrast | All 12 | First six | Last six |
+| --- | ---: | ---: | ---: |
+| Cumulative minus fresh | −106.65 [−162.03, −50.53] | −64.07 [−118.84, −1.22] | −149.24 [−224.81, −51.56] |
+| Cap minus cumulative | +81.64 [+29.23, +128.84] | +76.34 [−6.84, +152.04] | +86.94 [+15.80, +139.92] |
+| Cap minus fresh | −25.01 [−74.17, +24.44] | +12.28 [−32.03, +70.25] | −62.30 [−129.38, +18.13] |
