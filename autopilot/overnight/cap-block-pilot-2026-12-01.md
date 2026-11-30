@@ -91,16 +91,19 @@ The table shows bb/100 and 95% paired session intervals.
 
 ### Range expert, offset 169000
 
-The cumulative and fresh arms each completed 12 paired sessions,
-for 5,760 individual hands combined, with zero diagnostic failures.
-The fresh arm resumed from session four after the scheduled
-checkpoint and finished at 06:29 MYT. The range-expert capped
-arm was still queued when final regression began.
+All three arms completed 12 paired sessions, for 8,640 individual
+hands combined, with zero diagnostic failures. The fresh arm
+resumed from session four and finished at 06:29 MYT. The capped
+arm ran after final verification and finished at 06:59 MYT.
 
 | Contrast | All 12 | First six | Last six |
 | --- | ---: | ---: | ---: |
 | Cumulative minus fresh | −57.91 [−133.10, +4.37] | −82.45 [−195.11, +17.58] | −33.37 [−130.86, +39.44] |
+| Cap minus cumulative | +68.80 [+33.34, +103.03] | +69.88 [+34.62, +111.27] | +67.72 [+5.22, +124.15] |
+| Cap minus fresh | +10.89 [−55.66, +68.79] | −12.57 [−131.19, +90.82] | +34.36 [−25.01, +89.63] |
 
-The cumulative point estimate was negative in both halves. The
-intervals include zero. [Cumulative summary](jobs/dec01-long-saved-range_expert.summary.json)
+The cap recovered chips against cumulative in both halves. Both
+fresh comparisons have intervals that include zero.
+[Cumulative summary](jobs/dec01-long-saved-range_expert.summary.json)
 [Fresh summary](jobs/dec01-long-fresh-range_expert.summary.json)
+[Capped summary](jobs/dec01-long-cap-range_expert.summary.json)
