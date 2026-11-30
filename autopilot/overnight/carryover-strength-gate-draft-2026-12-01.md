@@ -62,3 +62,11 @@ Allow approximately 7–19 hours at one worker or 3.5–9.5 hours at two,
 using one BLAS thread per worker and starting a second worker only
 with at least 4 GiB of free physical memory. The owner decides
 whether to run the gate. This draft uses only development evidence.
+
+The four-block development prototype took 6 hours 27 minutes for
+192 paired sessions on one worker. Extrapolating that pace gives
+19 hours 20 minutes serially for the draft gate. The post-first-
+session standard deviation against cumulative was 65.39 bb/100
+on expert and 63.30 on range expert. Against fresh it was 117.26
+and 64.77. Four blocks per opponent give a rough planning estimate.
+[Development pilot](cap-block-pilot-2026-12-01.md)

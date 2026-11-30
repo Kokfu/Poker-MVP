@@ -31,4 +31,22 @@ hands in total, and the serial pilot took 3 hours 9 minutes.
 
 ## Range expert
 
-The corresponding range-expert pilot is in progress.
+All four blocks completed with verified deals and zero diagnostic
+failures. Saved and fresh first-session rates matched in each block.
+The arms played 11,520 hands in total, and the serial pilot took
+3 hours 17 minutes.
+
+| Contrast | Sessions | Mean bb/100 [95% interval] | Block standard deviation |
+| --- | --- | ---: | ---: |
+| Cap minus cumulative | 2–8 | +12.58 [−41.15, +66.32] | 63.30 |
+| Cap minus fresh | 2–8 | −43.23 [−97.12, +20.04] | 64.77 |
+| Cap minus cumulative | All | +8.94 [−26.07, +43.96] | 42.58 |
+| Cap minus fresh | All | −39.89 [−72.58, +5.60] | 48.38 |
+
+The estimated gain over cumulative profiles was smaller against
+range expert, and the interval crossed zero. Both comparisons with
+fresh profiles crossed zero. The eight pilot blocks took 6 hours
+27 minutes on one worker. At the pilot's average pace, the draft
+gate's 576 paired sessions would take about 19 hours 20 minutes
+serially or about 9 hours 40 minutes at two equally paced workers.
+[Range-expert pilot summary](jobs/dec01-cap-pilot-range_expert.summary.json)
