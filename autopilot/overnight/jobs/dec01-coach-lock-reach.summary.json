@@ -1,0 +1,319 @@
+{
+  "rows": [
+    {
+      "id": "turn-2-01",
+      "street": "turn",
+      "milliseconds": {
+        "before": 2864.0781000140123,
+        "lock_reach": 1541.368899983354
+      },
+      "order": [
+        "before",
+        "lock_reach"
+      ]
+    },
+    {
+      "id": "river-4-03",
+      "street": "river",
+      "milliseconds": {
+        "lock_reach": 554.4933999772184,
+        "before": 604.0011000004597
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    },
+    {
+      "id": "turn-1-11",
+      "street": "turn",
+      "milliseconds": {
+        "before": 1811.6861999733374,
+        "lock_reach": 1691.4375000051223
+      },
+      "order": [
+        "before",
+        "lock_reach"
+      ]
+    },
+    {
+      "id": "river-3-12",
+      "street": "river",
+      "milliseconds": {
+        "lock_reach": 1557.0437000133097,
+        "before": 1938.9923999551684
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    },
+    {
+      "id": "river-2-08",
+      "street": "river",
+      "milliseconds": {
+        "before": 2023.1966999708675,
+        "lock_reach": 2190.3542000218295
+      },
+      "order": [
+        "before",
+        "lock_reach"
+      ]
+    },
+    {
+      "id": "river-1-07",
+      "street": "river",
+      "milliseconds": {
+        "before": 725.1967000192963,
+        "lock_reach": 782.5203000102192
+      },
+      "order": [
+        "before",
+        "lock_reach"
+      ]
+    },
+    {
+      "id": "turn-1-03",
+      "street": "turn",
+      "milliseconds": {
+        "lock_reach": 1493.0583000532351,
+        "before": 2114.7605999722145
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    },
+    {
+      "id": "river-1-12",
+      "street": "river",
+      "milliseconds": {
+        "lock_reach": 2403.431200014893,
+        "before": 2498.7447999883443
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    },
+    {
+      "id": "turn-1-05",
+      "street": "turn",
+      "milliseconds": {
+        "lock_reach": 2026.0474000242539,
+        "before": 1577.7262999908999
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    },
+    {
+      "id": "river-2-10",
+      "street": "river",
+      "milliseconds": {
+        "before": 2917.750199965667,
+        "lock_reach": 2317.8916000179015
+      },
+      "order": [
+        "before",
+        "lock_reach"
+      ]
+    },
+    {
+      "id": "turn-2-03",
+      "street": "turn",
+      "milliseconds": {
+        "lock_reach": 500.2111999783665,
+        "before": 551.8544999649748
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    },
+    {
+      "id": "turn-1-09",
+      "street": "turn",
+      "milliseconds": {
+        "before": 1510.118699981831,
+        "lock_reach": 1448.5260000219569
+      },
+      "order": [
+        "before",
+        "lock_reach"
+      ]
+    },
+    {
+      "id": "turn-1-10",
+      "street": "turn",
+      "milliseconds": {
+        "lock_reach": 594.8342999909073,
+        "before": 630.4792999872006
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    },
+    {
+      "id": "river-1-11",
+      "street": "river",
+      "milliseconds": {
+        "before": 2350.1554999966174,
+        "lock_reach": 1797.95620002551
+      },
+      "order": [
+        "before",
+        "lock_reach"
+      ]
+    },
+    {
+      "id": "river-4-10",
+      "street": "river",
+      "milliseconds": {
+        "before": 674.3203999940306,
+        "lock_reach": 667.4207999603823
+      },
+      "order": [
+        "before",
+        "lock_reach"
+      ]
+    },
+    {
+      "id": "turn-4-09",
+      "street": "turn",
+      "milliseconds": {
+        "lock_reach": 633.7674999958836,
+        "before": 724.277000001166
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    },
+    {
+      "id": "river-4-07",
+      "street": "river",
+      "milliseconds": {
+        "lock_reach": 815.4341999907047,
+        "before": 814.2616000259295
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    },
+    {
+      "id": "river-4-04",
+      "street": "river",
+      "milliseconds": {
+        "lock_reach": 691.27530005062,
+        "before": 637.8179999883287
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    },
+    {
+      "id": "turn-2-04",
+      "street": "turn",
+      "milliseconds": {
+        "lock_reach": 1774.4756999891251,
+        "before": 2261.193899961654
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    },
+    {
+      "id": "river-3-06",
+      "street": "river",
+      "milliseconds": {
+        "lock_reach": 2103.040099958889,
+        "before": 2850.70569999516
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    },
+    {
+      "id": "turn-4-12",
+      "street": "turn",
+      "milliseconds": {
+        "lock_reach": 2756.411799986381,
+        "before": 2519.9086000211537
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    },
+    {
+      "id": "turn-2-09",
+      "street": "turn",
+      "milliseconds": {
+        "lock_reach": 555.5561000364833,
+        "before": 584.6587999840267
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    },
+    {
+      "id": "river-3-11",
+      "street": "river",
+      "milliseconds": {
+        "lock_reach": 425.117600010708,
+        "before": 467.8369000321254
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    },
+    {
+      "id": "turn-1-06",
+      "street": "turn",
+      "milliseconds": {
+        "lock_reach": 2567.983099957928,
+        "before": 2917.2127000056207
+      },
+      "order": [
+        "lock_reach",
+        "before"
+      ]
+    }
+  ],
+  "by_street": {
+    "turn": {
+      "before": {
+        "median_ms": 1694.7062499821186,
+        "p95_ms": 2917.2127000056207,
+        "median_speedup_percent": 0.0
+      },
+      "lock_reach": {
+        "median_ms": 1517.2136000182945,
+        "p95_ms": 2756.411799986381,
+        "median_speedup_percent": 7.997764073277613
+      }
+    },
+    "river": {
+      "before": {
+        "median_ms": 1376.626999990549,
+        "p95_ms": 2917.750199965667,
+        "median_speedup_percent": 0.0
+      },
+      "lock_reach": {
+        "median_ms": 1186.2389500020072,
+        "p95_ms": 2403.431200014893,
+        "median_speedup_percent": 6.005541655837399
+      }
+    }
+  },
+  "disk_cache": true
+}

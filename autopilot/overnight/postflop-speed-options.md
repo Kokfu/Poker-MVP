@@ -207,3 +207,20 @@ Both candidates missed the 5% paired median threshold. The next
 trial removes reach propagation that cannot feed a lock fit.
 No learning jobs ran during these timings.
 [Paired observations](jobs/dec01-coach-exact-speed.summary.json)
+
+### Skip reach work that cannot feed a lock
+
+CFR built reach probabilities for every stale player and wrote
+probabilities at terminal children even when the only reader was a
+future locked decision. The candidate tracks stale players with a
+lock and propagates their reaches only to decision children. The
+fits retain the original multiplication and reduction order.
+
+On the same 12 turn and 12 river spots, the seeded before/after trial
+matched all 48 fingerprints. Median paired time improved **8.00%**
+on the turn and **6.01%** on the river. Turn p95 fell from 2.917 to
+2.756 seconds and river p95 from 2.918 to 2.403 seconds. The cache
+lock-ordering change was present in both arms. The trial ran with
+no learning job. The speed threshold passed. The full reference
+suite will check the production change after the learning arms finish.
+[Paired observations](jobs/dec01-coach-lock-reach.summary.json)
