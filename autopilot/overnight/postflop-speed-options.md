@@ -253,3 +253,15 @@ individual requests.
 
 The solver's lock-reach candidate was outside this comparison.
 [Paired observations](jobs/dec01-coach-cache-order.summary.json)
+
+### First combined cold repeat
+
+The working cache and solver changes matched all 96 fingerprints
+across 12 spots per street. Compared with the previous version, the
+median paired margin was +1.67% preflop, −9.89% on the flop, −7.78%
+on the turn and −18.99% on the river. The corresponding p95 values
+were 0.968, 2.912, 3.460 and 6.072 seconds. The run had no learning
+jobs active. It disagreed with the isolated solver trial, so the
+next repeat will include 24 spots per street and a cache-ordering
+control to measure the solver change separately.
+[Paired observations](jobs/dec01-coach-final-speed.summary.json)
