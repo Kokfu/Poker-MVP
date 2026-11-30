@@ -56,3 +56,23 @@ $env:OPENBLAS_NUM_THREADS = '1'
 & ./.venv/Scripts/python.exe -m simulation.carryover_prediction ../autopilot/overnight/jobs/nov28-repl-saved-range_expert.counts.jsonl
 & ./.venv/Scripts/python.exe -m coach.recent_badge_calibration --histories 20000
 ```
+
+### Confirmation on disjoint windows
+
+The follow-up applied a second check after the current badge rule.
+It required at least 15 chances in the older window and
+non-overlapping 95% Wilson intervals for the older and recent
+rates. The inputs and random seed were the same. Numbers show
+the percentage confirmed in the same nine scenarios above.
+
+| Saved hands | Steady 50% rate | 25 shifted hands | 50 shifted hands |
+| ---: | ---: | ---: | ---: |
+| 60 | 0.00% | 0.00% | 0.00% |
+| 180 | 0.77% | 24.92% | 89.48% |
+| 600 | 1.38% | 46.12% | 97.87% |
+
+The stricter check filtered most stationary flags and reduced
+detection of shifts beginning 25 hands ago. It also suppressed
+the flags in short histories with too few older chances. This
+comparison gives the owner a choice between the measured
+tradeoffs. [Confirmation scenarios](jobs/dec01-badge-confirmation.summary.json)

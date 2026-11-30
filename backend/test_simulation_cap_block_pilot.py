@@ -56,3 +56,20 @@ def test_pilot_pairs_arms_within_disjoint_blocks_and_respects_pause(monkeypatch,
     assert report["effects"]["effect"]["block_stdev"] == 0
     with pytest.raises(ValueError, match="different block plan"):
         cap_block_pilot.run_pilot(tmp_path, "expert", 187001, 2)
+
+
+def test_pool_pilots_uses_independent_complete_blocks_and_rejects_shared_seeds():
+    def report(offset, effect):
+        return {
+            "opponent": "expert", "sessions": 8, "session_hands": 60, "arms": ["saved", "fresh", "cap"],
+            "first_offset": offset, "blocks": 2,
+            "completed_blocks": [{"block": 1, "seed_offset": offset, "effects": {"effect": effect}}],
+        }
+
+    first, second = report(187000, 2), report(189000, 8)
+    pooled = cap_block_pilot.pool_pilots([second, first])
+    assert pooled["blocks"] == 2
+    assert pooled["schedule_offsets"] == [187000, 189000]
+    assert pooled["effects"]["effect"]["bb_per_100"] == 5
+    with pytest.raises(ValueError, match="share development seeds"):
+        cap_block_pilot.pool_pilots([first, report(187960 - 1, 8)])

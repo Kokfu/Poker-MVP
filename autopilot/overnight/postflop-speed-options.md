@@ -320,3 +320,20 @@ From `backend`, rerun the contention probe with:
 ```powershell
 & ./.venv/Scripts/python.exe -m coach.cache_contention --scratch $timingScratch --before (Join-Path $timingScratch 'solve-disk-before.py') --trials 24
 ```
+
+### Immediate disk-cached repeats
+
+Measured the same request twice for 12 turn spots and 12 river
+spots. Each pair started with a fresh scratch disk cache. The
+memory caches were cleared before both calls. All 24 repeat
+requests hit at least one stored postflop policy. All 48 response
+fingerprints matched.
+
+| Street | Cold p95 | Immediate repeat p95 | Repeats with a disk hit |
+| --- | ---: | ---: | ---: |
+| Turn | 1.791 s | 0.297 s | 12 of 12 |
+| River | 2.286 s | 0.189 s | 12 of 12 |
+
+No learning jobs ran during timing. This tests consecutive
+identical requests while their entries are still in the bounded
+disk cache. [Repeat observations](jobs/dec01-disk-repeat.summary.json)

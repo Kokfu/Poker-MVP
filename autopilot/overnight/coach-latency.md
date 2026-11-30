@@ -398,3 +398,8 @@ timings. [Full profile and paired measurements](postflop-speed-options.md)
 In 24 randomized synthetic contention pairs, reading the cache
 revision during packing went from a p95 of 55.83 ms to 0.053 ms.
 Median packing time stayed around 10 ms. [Contention measurements](postflop-speed-options.md#cache-lock-contention-follow-up)
+
+With the memory caches cleared before an immediate identical
+repeat, disk-cache p95 was 0.297 seconds on the turn and 0.189
+seconds on the river. Each of the 24 repeats hit the disk cache.
+[Repeat measurements](postflop-speed-options.md#immediate-disk-cached-repeats)

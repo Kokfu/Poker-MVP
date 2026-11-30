@@ -91,6 +91,35 @@ def summarize_blocks(rows):
     return result
 
 
+def pool_pilots(reports):
+    """Pool completed blocks from disjoint development schedules of one opponent."""
+    first, *additional = sorted(reports, key=lambda report: report["first_offset"])
+    matching = ("opponent", "sessions", "session_hands", "arms")
+    span = first["sessions"] * first["session_hands"]
+    previous_end = first["first_offset"]
+    rows = []
+    for report in (first, *additional):
+        if any(report[key] != first[key] for key in matching):
+            raise ValueError("pilot protocols must match")
+        offset = report["first_offset"]
+        if offset < previous_end:
+            raise ValueError("pilot schedules share development seeds")
+        previous_end = offset + report["blocks"] * span
+        seen = set()
+        for row in report["completed_blocks"]:
+            index = row["block"] - 1
+            if index in seen or not 0 <= index < report["blocks"] or row["seed_offset"] != offset + index * span:
+                raise ValueError("completed block has invalid schedule metadata")
+            seen.add(index)
+            rows.append(row)
+    rows.sort(key=lambda row: row["seed_offset"])
+    return {
+        "opponent": first["opponent"], "blocks": len(rows),
+        "schedule_offsets": [first["first_offset"], *[report["first_offset"] for report in additional]],
+        "effects": summarize_blocks(rows),
+    }
+
+
 def run_pilot(root, opponent, first_offset, blocks):
     plan = {"opponent": opponent, "first_offset": first_offset, "blocks": blocks, "sessions": SESSIONS,
             "session_hands": HANDS, "arms": list(ARMS)}
