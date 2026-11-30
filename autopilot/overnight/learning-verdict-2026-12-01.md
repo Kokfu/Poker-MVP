@@ -93,6 +93,35 @@ sample and in each half. The expert's public read contributed no
 observed difference on these deals. Together with the cap trials,
 this favors excessive solver lock weight as a contributor.
 
+## Results by seat
+
+Each replication starts the solver once on the button and once in
+the big blind for every deal. These are the mean changes in bb/100
+within each starting seat. The primary paired comparisons above
+average the two seats and retain their match-level intervals.
+
+| Opponent | Contrast | Button | Big blind |
+| --- | --- | ---: | ---: |
+| Expert | Cumulative minus fresh | −132.65 | −159.64 |
+| Expert | Cap minus cumulative | +136.76 | +70.80 |
+| Expert | Cap minus fresh | +4.11 | −88.84 |
+| Expert | Decay minus cumulative | −36.46 | +6.62 |
+| Expert | Decay minus fresh | −169.10 | −153.02 |
+| Range expert | Cumulative minus fresh | −173.89 | −67.78 |
+| Range expert | Cap minus cumulative | +67.32 | +69.35 |
+| Range expert | Cap minus fresh | −106.57 | +1.56 |
+| Range expert | Decay minus cumulative | −66.79 | +38.44 |
+| Range expert | Decay minus fresh | −240.67 | −29.35 |
+
+The cumulative penalty and the cap's recovery against cumulative
+both appear in each starting seat. Against fresh, the cap's deficit
+is concentrated in the big blind against expert and on the button
+against range expert. These descriptive slices warrant retaining
+both seats in the draft gate. The replication summaries expose
+`seat_a_bb_per_100` for the button and `seat_b_bb_per_100` for the big
+blind. The difference between the candidate and control gives each
+row above.
+
 ## Owner decision
 
 The cumulative comparisons qualify the cap for a formal strength
