@@ -70,3 +70,19 @@ session standard deviation against cumulative was 65.39 bb/100
 on expert and 63.30 on range expert. Against fresh it was 117.26
 and 64.77. Four blocks per opponent give a rough planning estimate.
 [Development pilot](cap-block-pilot-2026-12-01.md)
+
+The supplement brought the pilot to six blocks per opponent and
+288 paired sessions in about 8 hours 28 minutes. That full-pilot
+pace implies about 16 hours 56 minutes serially for the draft gate.
+The observed block standard deviations for cap minus cumulative were
+65.04 and 62.49 bb/100, respectively. For cap minus fresh they were
+95.42 and 53.58 bb/100.
+
+As a planning calculation for 12 blocks per opponent, the pooled
+normal-approximation 95% half-width is
+`1.96 * sqrt(sd_expert^2 + sd_range_expert^2) / (2 * sqrt(12))`.
+This gives 25.52 bb/100 versus cumulative and 30.96 versus fresh.
+Using the pilot effects as the centers would put the cap-versus-fresh
+lower bound near −59.38 bb/100, close to the draft's −60 margin.
+Six blocks per opponent give limited precision on both inputs. The
+formal gate still uses the prespecified paired-block bootstrap.
