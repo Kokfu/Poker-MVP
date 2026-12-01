@@ -17,8 +17,8 @@ BLOCKS = 8
 SPAN = SESSIONS * HANDS
 REGISTRATION = "autopilot/prereg-cap-locks.md"
 
-# The historical holdout reservations below 9M and the 48-session expert-family test.
-RESERVED = {"development": (), "holdout": ((0, 9_000_000), (9_010_000, 9_012_880))}
+# Reserve the historical development and holdout regions, plus the expert-family test.
+RESERVED = {"development": ((0, 200_000),), "holdout": ((0, 9_000_000), (9_010_000, 9_012_880))}
 
 
 @dataclass(frozen=True)

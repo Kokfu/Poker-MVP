@@ -88,3 +88,61 @@ def test_predeclared_rule_ignores_fresh_and_requires_both_margins():
     assert analyze(evidence((110, -60)), status)["verdict"] == "FAIL"
     status["opponents"]["expert"]["fresh"]["solver_fallback_actions"] = 1
     assert analyze(evidence((40, 20)), status)["verdict"] == "FAIL"
+
+def test_registration_binds_the_clean_worktree_to_the_manifest(monkeypatch, tmp_path):
+    from simulation import cap_gate_plan
+
+    registration = tmp_path / cap_gate_plan.REGISTRATION
+    monkeypatch.setattr(cap_gate_plan, "__file__", str(tmp_path / "backend/simulation/cap_gate_plan.py"))
+    manifest = {"source_revision": "source", "seed_set": "holdout", "blocks": 8,
+                "sessions": 8, "hands": 60, "offsets": {"expert": 9_000_000, "range_expert": 9_020_000}}
+    commands = {
+        ("rev-parse", "HEAD"): "registration",
+        ("rev-parse", "--absolute-git-dir"): "/git/worktrees/holdout",
+        ("rev-parse", "--path-format=absolute", "--git-common-dir"): "/git",
+        ("status", "--porcelain", "--untracked-files=all"): "",
+        ("log", "-1", "--format=%H", "--", cap_gate_plan.REGISTRATION): "registration",
+        ("show", f"registration:{cap_gate_plan.REGISTRATION}"): f"`\n```json\n{json.dumps(manifest)}\n```\n",
+        ("rev-parse", "HEAD^"): "source",
+        ("diff", "--name-only", "source", "registration"): cap_gate_plan.REGISTRATION,
+    }
+    monkeypatch.setattr(cap_gate_plan, "_git", lambda root, *args: commands[args])
+    commit, blocks = cap_gate_plan.load_registration(registration)
+    assert commit == "registration" and len(blocks) == 16
+    commands[("status", "--porcelain", "--untracked-files=all")] = "?? local.py"
+    with pytest.raises(ValueError, match="worktree must be clean"):
+        cap_gate_plan.load_registration(registration)
+
+
+def test_native_worker_failure_retries_one_block_without_stopping_the_other(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    blocks = schedule("development", DEV_STARTS, 1)
+    launched = []
+    closed = []
+
+    class Process:
+        def __init__(self, *, target, args):
+            assert target is cap_gate._run_block
+            self.block = args[1]
+            self.sentinel = len(launched) + 1
+            self.exitcode = 1 if self.block == blocks[0] else 0
+
+        def start(self):
+            launched.append(self.block)
+
+        def join(self):
+            pass
+
+        def close(self):
+            closed.append(self.block)
+
+    monkeypatch.setattr(cap_gate, "get_context", lambda method: SimpleNamespace(Process=Process))
+    monkeypatch.setattr(cap_gate, "wait", lambda sentinels, timeout: [sentinels[0]])
+    status = cap_gate._supervise(tmp_path, blocks, "development", None, None, 2, 0, tmp_path / "gate.log")
+    assert launched == [blocks[0], blocks[1], blocks[0]]
+    assert closed == launched
+    assert status["finished"]
+    assert status["integrity_errors"] == ["expert block 1: worker exited twice"]
+    assert status["opponents"]["expert"]["cap"]["failed"] == 1
+    assert status["opponents"]["range_expert"]["cap"]["failed"] == 0

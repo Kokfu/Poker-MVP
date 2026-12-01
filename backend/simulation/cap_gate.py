@@ -1,10 +1,11 @@
 """Run or resume registered capped-lock blocks without printing performance results."""
 
 from argparse import ArgumentParser
-from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from dataclasses import asdict
 from datetime import datetime
 import json
+from multiprocessing import get_context
+from multiprocessing.connection import wait
 import os
 from pathlib import Path
 from time import sleep, time
@@ -60,8 +61,12 @@ def _run_arm(directory, block, arm, seed_set, registration):
             break
 
 
+def _block_path(root, block):
+    return _arm_path(root, block, ARMS[0]).parent
+
+
 def _run_block(root, block, seed_set, registration):
-    directory = _arm_path(root, block, ARMS[0]).parent
+    directory = _block_path(root, block)
     directory.mkdir(parents=True, exist_ok=True)
     while True:
         try:
@@ -122,6 +127,10 @@ def _status(root, blocks, seed_set, commit, pending, elapsed):
     errors = []
     complete = 0
     for block in blocks:
+        crashes = _block_path(root, block) / "worker-crashes.json"
+        block_failed = crashes.exists() and len(_read(crashes)) >= 2
+        if block_failed:
+            errors.append(f"{block.opponent} block {block.index}: worker exited twice")
         for arm in ARMS:
             directory = _arm_path(root, block, arm)
             summary = directory / f"{arm}.summary.json"
@@ -133,8 +142,10 @@ def _status(root, blocks, seed_set, commit, pending, elapsed):
                 totals["hands"] += report["hands"]
                 for field in DIAGNOSTICS:
                     totals[field] += report[field]
-            elif failures.exists() and len(_read(failures)) == 2:
+            elif block_failed or failures.exists() and len(_read(failures)) == 2:
                 totals["failed"] += 1
+                if failures.exists() and any("deal mismatch" in error for error in _read(failures)):
+                    totals["deal_mismatches"] += 1
         try:
             complete += block_evidence(root, block, seed_set, commit) is not None
         except (OSError, ValueError, KeyError, IndexError, StopIteration) as error:
@@ -166,22 +177,46 @@ def run_gate(root, blocks, seed_set, registration, commit, workers):
         started = _read(started_path)
         log = root / "gate.log"
         _say(f"gate start PID {os.getpid()} seed set {seed_set} registration {commit} workers {workers}", log)
-        with ProcessPoolExecutor(max_workers=workers) as pool:
-            # Interleave opponents for comparable observation windows in progress updates.
-            ordered = sorted(blocks, key=lambda block: (block.index, block.opponent))
-            pending = {pool.submit(_run_block, root, block, seed_set, registration) for block in ordered}
-            last_arms = -1
-            while pending:
-                done, pending = wait(pending, timeout=60, return_when=FIRST_COMPLETED)
-                for job in done:
-                    job.result()
-                status = _status(root, blocks, seed_set, commit, pending, time() - started)
-                arms = sum(row["blocks"] for group in status["opponents"].values() for row in group.values())
-                if done or arms != last_arms:
-                    last_arms = arms
-                    _say(f"gate progress {status['complete_blocks']}/{len(blocks)} matched blocks, {arms}/{len(blocks) * len(ARMS)} arms "
-                         f"and {len(status['integrity_errors'])} integrity errors", log)
-        return status
+        return _supervise(root, blocks, seed_set, registration, commit, workers, started, log)
+
+
+def _supervise(root, blocks, seed_set, registration, commit, workers, started, log):
+    context = get_context("spawn")
+    # Interleave opponents for comparable observation windows in progress updates.
+    pending = sorted(blocks, key=lambda block: (block.index, block.opponent))
+    active = {}
+    last_arms = -1
+    while pending or active:
+        while pending and len(active) < workers:
+            block = pending.pop(0)
+            directory = _block_path(root, block)
+            directory.mkdir(parents=True, exist_ok=True)
+            crashes = directory / "worker-crashes.json"
+            if crashes.exists() and len(_read(crashes)) >= 2:
+                continue
+            process = context.Process(target=_run_block, args=(root, block, seed_set, registration))
+            process.start()
+            active[process.sentinel] = (process, block, crashes)
+        completed = wait(list(active), timeout=60) if active else []
+        for sentinel in completed:
+            process, block, crashes = active.pop(sentinel)
+            process.join()
+            if process.exitcode != 0:
+                attempts = _read(crashes) if crashes.exists() else []
+                attempts.append(process.exitcode)
+                _save_summary(crashes, attempts)
+                _say(f"{block.opponent} block {block.index:02d} worker exit {process.exitcode} "
+                     f"on attempt {len(attempts)}", log)
+                if len(attempts) < 2:
+                    pending.insert(0, block)
+            process.close()
+        status = _status(root, blocks, seed_set, commit, active or pending, time() - started)
+        arms = sum(row["blocks"] for group in status["opponents"].values() for row in group.values())
+        if completed or arms != last_arms:
+            last_arms = arms
+            _say(f"gate progress {status['complete_blocks']}/{len(blocks)} matched blocks, "
+                 f"{arms}/{len(blocks) * len(ARMS)} arms and {len(status['integrity_errors'])} integrity errors", log)
+    return status
 
 
 def main():
