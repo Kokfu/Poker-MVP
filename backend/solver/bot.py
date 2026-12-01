@@ -513,7 +513,8 @@ class SolverBot(PokerBot):
         if not locks:
             return lambda node: self.charts.strategy(depth, node)
         tree = self.charts.trees[depth]
-        key = (tree, opponent, self.exact_preflop_cache, locks_key(locks, exact=self.exact_preflop_cache),
+        key = (tree, opponent, self.exact_preflop_cache, self.lock_weighting if self.exact_preflop_cache else None,
+               locks_key(locks, exact=self.exact_preflop_cache),
                PREFLOP_LOCKED_ITERATIONS)
         leader = waiter = None
         with _PREFLOP_CACHE_LOCK:

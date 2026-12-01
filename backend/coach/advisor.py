@@ -39,7 +39,7 @@ class CoachAdvisor(AdaptiveSolverBot):
 
         nodes = tuple((node.index, node.kind, node.player, tuple(node.actions), tuple(node.children), node.contribution)
                       for node in tree.nodes)
-        key = (tree.root, nodes, opponent, iterations,
+        key = (tree.root, nodes, opponent, iterations, self.lock_weighting,
                locks_key(locks, exact=True),
                tuple((matrix.shape, matrix.dtype.str, matrix.tobytes()) for matrix in (class_d, class_w)))
         return load_preflop_policy(self.disk_path, key, tree, class_d.shape[0], compute,
@@ -65,7 +65,8 @@ class CoachAdvisor(AdaptiveSolverBot):
         )
         key = (root_state, tuple(board), hero_combo, hero, reads,
                tuple((weights.dtype.str, weights.tobytes()) for weights in ranges),
-               self.iterations[root_state.street], self.pool_streets, self.postflop_menu, self.flop_runouts, self.prune, self.explain_ev)
+               self.iterations[root_state.street], self.pool_streets, self.lock_weighting,
+               self.postflop_menu, self.flop_runouts, self.prune, self.explain_ev)
         solve_street = super()._solve
         # StreetSolve's policy and EV data are read-only after solving. Compute
         # misses outside the lock so one hand cannot stall unrelated cache hits.
