@@ -14,6 +14,7 @@ import sys
 from tempfile import NamedTemporaryFile
 
 from .bots import BOT_TYPES
+from .carryover import CarryoverResearch
 from .duplicate_evaluation import DuplicateConfig, DuplicatePair, play_duplicate_pair, summarize_pairs
 
 
@@ -155,7 +156,7 @@ def inspect_ledger(ledger: Path) -> dict:
     return report
 
 
-def _learning_run(profile_dir, output, name, opponent, config, *, resume, progress):
+def _learning_run(profile_dir, output, name, opponent, config, *, resume, progress, research):
     from .agent_profiles import encode_profiles, opponent_hands, restore_profiles
 
     profile_dir.mkdir(parents=True, exist_ok=True)
@@ -163,6 +164,8 @@ def _learning_run(profile_dir, output, name, opponent, config, *, resume, progre
     header = {"format_version": 1, "agent": AGENT, "opponent": opponent,
               "configuration": config.as_dict(), "persistent_learning": True}
     identity = {"profile_version": 1, "agent": AGENT, "opponent": opponent}
+    if research:
+        identity["research"] = header["research"] = asdict(research)
     seeds = config.seeds()
     with _exclusive_run(ledger.with_suffix(".lock")), _exclusive_run(output / f"{name}.lock"):
         if (output / f"{name}.jsonl").exists():
@@ -175,6 +178,8 @@ def _learning_run(profile_dir, output, name, opponent, config, *, resume, progre
         }
         if any(data.get(key) != value for key, value in identity.items()):
             raise ValueError("profile version, agent, or opponent does not match")
+        if data.get("research") != header.get("research"):
+            raise ValueError("research settings do not match the profile ledger")
         runs = data["runs"]
         summary = output / f"{name}.summary.json"
         if resume:
@@ -205,10 +210,12 @@ def _learning_run(profile_dir, output, name, opponent, config, *, resume, progre
         if len(sessions) < len(seeds):
             if data["active_run"] != name:
                 raise ValueError("another run owns the learning checkpoint")
-            profiles = restore_profiles(data["profiles"])
+            profiles = restore_profiles(data["profiles"], decay=research.decay)
+            options = {"research": research} if research else {}
             for index, seed in enumerate(seeds[len(sessions):], start=len(sessions) + 1):
                 diagnostics = {}
-                pair = play_duplicate_pair(config, AGENT, opponent, seed, learning=profiles, diagnostics=diagnostics)
+                pair = play_duplicate_pair(config, AGENT, opponent, seed, learning=profiles,
+                                           diagnostics=diagnostics, **options)
                 if not pair.deal_verified:
                     raise ValueError(f"deal mismatch in session {index}")
                 sessions.append((pair, diagnostics["solver_fallback_actions"]))
@@ -227,17 +234,30 @@ def _learning_run(profile_dir, output, name, opponent, config, *, resume, progre
 
 
 def run_sessions(output: Path, name: str, opponent: str, config: DuplicateConfig, *, resume: bool,
-                 profile_dir: Path | None = None, progress: bool = False):
+                 profile_dir: Path | None = None, progress: bool = False, research=CarryoverResearch()):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", name):
         raise ValueError("run name must start with a letter or digit and contain up to 64 letters, digits, underscores or hyphens")
+    if research and config.seed_set != "development":
+        raise ValueError("carryover research requires development deals")
+    if research.decay and profile_dir is None:
+        raise ValueError("--decay requires --profile-dir")
+    if research and config.session_hands < 2:
+        raise ValueError("carryover research requires at least two hands per session")
+    if research.disable_opponent_read and opponent != "expert":
+        raise ValueError("--disable-opponent-read requires expert")
     output.mkdir(parents=True, exist_ok=True)
     if profile_dir is not None:
         if opponent not in BOT_TYPES:
             raise ValueError(f"unknown opponent: {opponent}")
-        return _learning_run(profile_dir, output, name, opponent, config, resume=resume, progress=progress)
+        return _learning_run(profile_dir, output, name, opponent, config, resume=resume, progress=progress,
+                             research=research)
     ledger = output / f"{name}.jsonl"
     summary = output / f"{name}.summary.json"
     header = {"format_version": 1, "agent": AGENT, "opponent": opponent, "configuration": config.as_dict()}
+    options = {}
+    if research:
+        header["research"] = asdict(research)
+        options["research"] = research
     seeds = config.seeds()
     with _exclusive_run(output / f"{name}.lock"):
         if not resume and summary.exists():
@@ -248,7 +268,7 @@ def run_sessions(output: Path, name: str, opponent: str, config: DuplicateConfig
             sessions = _read_sessions(handle, header, seeds)
             for index, seed in enumerate(seeds[len(sessions):], start=len(sessions) + 1):
                 diagnostics = {}
-                pair = play_duplicate_pair(config, AGENT, opponent, seed, diagnostics=diagnostics)
+                pair = play_duplicate_pair(config, AGENT, opponent, seed, diagnostics=diagnostics, **options)
                 if not pair.deal_verified:
                     raise ValueError(f"deal mismatch in session {index}")
                 _append(handle, {"session": index, **asdict(pair), **diagnostics})
@@ -273,16 +293,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--profile-dir", type=Path, help="carry one opponent profile across sessions and runs")
     parser.add_argument("--resume", action="store_true", help="continue the same run with identical parameters")
     parser.add_argument("--progress", action="store_true", help="log durable session checkpoints to stderr")
+    parser.add_argument("--decay", action="store_true", help="decay the solver's opponent action counts by hand age")
+    parser.add_argument("--cap", action="store_true", help="cap the solver's confidence weights at 0.40")
+    parser.add_argument("--disable-opponent-read", action="store_true", help="hide the solver's public profile from expert")
     args = parser.parse_args(argv)
+    research = CarryoverResearch(args.decay, args.cap, args.disable_opponent_read)
     try:
         if args.inspect is not None:
-            if args.resume or args.profile_dir is not None:
+            if args.resume or args.profile_dir is not None or research:
                 parser.error("--inspect reads an independent ledger and cannot resume a run")
             report = inspect_ledger(args.inspect)
         else:
             config = DuplicateConfig(pairs=args.sessions, session_hands=args.session_hands, seed_offset=args.seed_offset)
             report = run_sessions(args.output_dir, args.run, args.opponent, config, resume=args.resume,
-                                  profile_dir=args.profile_dir, progress=args.progress)
+                                  profile_dir=args.profile_dir, progress=args.progress, research=research)
     except (OSError, ValueError, TypeError, KeyError) as error:
         parser.error(str(error))
     print(json.dumps(report, sort_keys=True, indent=2))

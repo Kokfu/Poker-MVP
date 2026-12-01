@@ -31,7 +31,7 @@ def size_bucket(ratio: float) -> str:
     return SIZE_BUCKETS[1] if ratio <= 1.0 else SIZE_BUCKETS[2]
 
 
-def confidence_for(opportunities: int) -> Confidence:
+def confidence_for(opportunities: int | float) -> Confidence:
     for limit, label in CONFIDENCE_THRESHOLDS:
         if opportunities < limit:
             return label  # type: ignore[return-value]
@@ -40,8 +40,8 @@ def confidence_for(opportunities: int) -> Confidence:
 
 @dataclass
 class OpponentStats:
-    opportunities: int = 0
-    occurrences: int = 0
+    opportunities: int | float = 0
+    occurrences: int | float = 0
 
     def observe(self, occurred: bool) -> None:
         self.opportunities += 1
@@ -69,8 +69,8 @@ class SizedStats:
 
 @dataclass(frozen=True)
 class StatEstimate:
-    opportunities: int
-    occurrences: int
+    opportunities: int | float
+    occurrences: int | float
     raw_frequency: float
     smoothed_frequency: float
     confidence: Confidence

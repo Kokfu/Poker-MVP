@@ -1,0 +1,170 @@
+{
+  "agent": "solver_adaptive",
+  "bb_per_100": 18.233680555555555,
+  "by_session": [
+    {
+      "bb_per_100": 105.05,
+      "hands": 120,
+      "session": 1
+    },
+    {
+      "bb_per_100": -121.9,
+      "hands": 120,
+      "session": 2
+    },
+    {
+      "bb_per_100": 659.6666666666666,
+      "hands": 120,
+      "session": 3
+    },
+    {
+      "bb_per_100": 193.04166666666666,
+      "hands": 120,
+      "session": 4
+    },
+    {
+      "bb_per_100": -20.991666666666667,
+      "hands": 120,
+      "session": 5
+    },
+    {
+      "bb_per_100": -235.45,
+      "hands": 120,
+      "session": 6
+    },
+    {
+      "bb_per_100": -266.7583333333333,
+      "hands": 120,
+      "session": 7
+    },
+    {
+      "bb_per_100": -205.06666666666666,
+      "hands": 120,
+      "session": 8
+    },
+    {
+      "bb_per_100": -34.84166666666667,
+      "hands": 120,
+      "session": 9
+    },
+    {
+      "bb_per_100": -152.2,
+      "hands": 120,
+      "session": 10
+    },
+    {
+      "bb_per_100": 79.25,
+      "hands": 120,
+      "session": 11
+    },
+    {
+      "bb_per_100": -102.25,
+      "hands": 120,
+      "session": 12
+    },
+    {
+      "bb_per_100": 109.96666666666667,
+      "hands": 120,
+      "session": 13
+    },
+    {
+      "bb_per_100": 404.2,
+      "hands": 120,
+      "session": 14
+    },
+    {
+      "bb_per_100": 7.066666666666666,
+      "hands": 120,
+      "session": 15
+    },
+    {
+      "bb_per_100": -120.1,
+      "hands": 120,
+      "session": 16
+    },
+    {
+      "bb_per_100": 118.45,
+      "hands": 120,
+      "session": 17
+    },
+    {
+      "bb_per_100": 376.23333333333335,
+      "hands": 120,
+      "session": 18
+    },
+    {
+      "bb_per_100": -138.8,
+      "hands": 120,
+      "session": 19
+    },
+    {
+      "bb_per_100": -19.108333333333334,
+      "hands": 120,
+      "session": 20
+    },
+    {
+      "bb_per_100": -356.775,
+      "hands": 120,
+      "session": 21
+    },
+    {
+      "bb_per_100": 358.1666666666667,
+      "hands": 120,
+      "session": 22
+    },
+    {
+      "bb_per_100": -77.64166666666667,
+      "hands": 120,
+      "session": 23
+    },
+    {
+      "bb_per_100": -121.6,
+      "hands": 120,
+      "session": 24
+    }
+  ],
+  "configuration": {
+    "big_blind": 100,
+    "bootstrap_resamples": 2000,
+    "confidence_level": 0.95,
+    "equity_iterations": 100,
+    "pairs": 24,
+    "seed_offset": 153800,
+    "seed_set": "development",
+    "session_hands": 60,
+    "small_blind": 50,
+    "starting_stack": 10000,
+    "statistics_seed": 91002,
+    "workers": 1
+  },
+  "deal_mismatches": 0,
+  "early_vs_late": {
+    "early_bb_per_100": -8.5375,
+    "early_sessions": 12,
+    "late_bb_per_100": 45.00486111111111,
+    "late_sessions": 12
+  },
+  "fallback_actions": 0,
+  "format_version": 1,
+  "hands": 2880,
+  "illegal_actions": 0,
+  "ledger": "range_expert.profile.json",
+  "opponent": "range_expert",
+  "pairs": 24,
+  "persistent_learning": true,
+  "profile_hands": {
+    "final": {
+      "a": 1440,
+      "b": 1440
+    },
+    "initial": {
+      "a": 0,
+      "b": 0
+    }
+  },
+  "seat_a_bb_per_100": 47.87152777777778,
+  "seat_b_bb_per_100": -11.404166666666667,
+  "sessions": 24,
+  "solver_fallback_actions": 0,
+  "solver_fallback_coverage_sessions": 24
+}

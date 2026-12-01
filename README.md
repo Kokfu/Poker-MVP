@@ -41,19 +41,24 @@ the actions you saw, such as how often that opponent bets when checked to
 or folds when facing a bet. It keeps those counts across visits and gives
 more weight to a read when it has seen more chances for that action.
 Showdown cards you enter help it estimate how closely bets and calls
-track hand strength. You can see the sample size and confidence for each
-read in the profile.
+track hand strength. The opponent profile shows each observed rate and
+its sample size over the last 50 hands and over all saved hands. It says
+**Changed recently** when each column has at least 15 chances and the
+rates differ by more than 15 percentage points. Advice uses all saved
+hands.
 
-In the overnight development study, the agent's cumulative profiles
-scored 126 bb/100 lower than fresh profiles across 48 matched expert
-sessions. The range-expert pool also favored fresh profiles and
-includes a partial replication. [Opponent learning results](autopilot/overnight/learning-verdict-2026-11-28.md)
+In offline development games with the same deals, carrying profiles
+between sessions cost 126 bb/100 against expert and 100 bb/100 against
+range expert across 48 matched sessions each. A lower cap on how much
+the solver acts on those reads recovered much of that loss. Comparisons
+with fresh profiles remain inconclusive for the cap.
+[Opponent learning results](autopilot/overnight/learning-verdict-2026-12-01.md)
 
-The full solver remains the default. In the overnight 192-spot comparison,
-16 iterations reached a 0.68-second flop p95 and matched 115 of 144
-postflop actions. The turn and river remained above one second. The
-48-iteration arm matched 134 of 144 actions. Timing varied as the machine
-load changed. [Overnight speed measurements](autopilot/overnight/postflop-speed-options.md)
+In the 24-per-street cold-advice repeat, 95% of flop, turn and river
+requests finished within 1.14, 1.80 and 2.28 seconds, respectively.
+The Coach now prepares disk-cache entries before taking the write
+lock, so another cache operation can proceed while an entry is packed.
+[Overnight speed measurements](autopilot/overnight/postflop-speed-options.md)
 
 ## Analyzer
 

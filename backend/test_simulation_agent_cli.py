@@ -1,11 +1,98 @@
 import json
+from types import SimpleNamespace
 
 import pytest
 
 from simulation import agent_cli
 from simulation.actions import Action
+from simulation.agent_profiles import encode_profiles, restore_profiles
+from simulation.carryover import CarryoverResearch, DECAY_HALF_LIFE_HANDS, DecayedActionModel
+from simulation.carryover_analysis import compare, compare_public_read
 from simulation.duplicate_evaluation import DuplicateConfig, DuplicatePair
 from solver.showdown import ShowdownModel
+
+
+def test_action_decay_halves_counts_after_300_hands_and_resumes():
+    profiles = restore_profiles(None, decay=True)
+    model = profiles["a"].models["b"]
+    model.stats["vpip"].observe(True)
+    model.street_stats["turn"]["bet"].observe(False)
+    empty_hand = SimpleNamespace(events=[])
+    for _ in range(DECAY_HALF_LIFE_HANDS // 2):
+        model.update(empty_hand)
+
+    restored = restore_profiles(json.loads(json.dumps(encode_profiles(profiles))), decay=True)
+    resumed = restored["a"].models["b"]
+    assert isinstance(resumed, DecayedActionModel)
+    assert not isinstance(restored["a"].models["a"], DecayedActionModel)
+    assert isinstance(restored["b"].models["a"], DecayedActionModel)
+    for _ in range(DECAY_HALF_LIFE_HANDS // 2):
+        resumed.update(empty_hand)
+
+    assert resumed.hands_observed == DECAY_HALF_LIFE_HANDS
+    read = resumed.snapshot().statistics["vpip"]
+    assert read.opportunities == pytest.approx(0.5)
+    assert read.occurrences == pytest.approx(0.5)
+    assert resumed.snapshot().street_statistics["turn"]["bet"].opportunities == pytest.approx(0.5)
+
+
+def test_public_read_switch_only_hides_the_strategy_profile(monkeypatch, tmp_path):
+    observations = {"strategy": [], "opponent": []}
+
+    class SpyBot:
+        def __init__(self, role):
+            self.role = role
+
+        def decide_decision(self, observation):
+            observations[self.role].append(observation.opponent_profile)
+            legal = observation.decision_state.legal_actions
+            return Action("check" if "check" in legal else "fold")
+
+    monkeypatch.setattr("simulation.duplicate_evaluation._bot",
+                        lambda name, seed, role, iterations: SpyBot(role))
+    config = DuplicateConfig(pairs=2, session_hands=2)
+    research = CarryoverResearch(disable_opponent_read=True)
+    report = agent_cli.run_sessions(tmp_path, "masked", "expert", config, resume=False, research=research)
+    assert report["research"]["disable_opponent_read"] is True
+    assert report["deal_mismatches"] == report["illegal_actions"] == 0
+    assert observations["strategy"] and all(profile is not None for profile in observations["strategy"])
+    assert observations["opponent"] and all(profile is None for profile in observations["opponent"])
+    with pytest.raises(ValueError, match="resume parameters"):
+        agent_cli.run_sessions(tmp_path, "masked", "expert", config, resume=True)
+
+
+def test_carryover_analysis_pools_disjoint_schedules_and_rejects_invalid_evidence():
+    def arm(offset, rates, saved):
+        return {
+            "agent": agent_cli.AGENT, "opponent": "expert",
+            "configuration": DuplicateConfig(pairs=4, session_hands=3, seed_offset=offset).as_dict(),
+            "by_session": [{"session": i, "hands": 6, "bb_per_100": rate}
+                           for i, rate in enumerate(rates, start=1)],
+            "sessions": 4, "hands": 24, "solver_fallback_coverage_sessions": 4,
+            "deal_mismatches": 0, "illegal_actions": 0, "fallback_actions": 0,
+            "solver_fallback_actions": 0, **({"persistent_learning": True} if saved else {}),
+        }
+
+    saved, fresh = arm(100, (0, 10, -10, -20), True), arm(100, (0, 0, 0, 0), False)
+    prior = (arm(10, (0, 0, 10, 20), True), arm(10, (0, 0, 0, 0), False))
+    result = compare(saved, fresh, prior)
+    assert result["schedule"]["all"]["bb_per_100"] == -5
+    assert result["pooled"]["all"]["pairs"] == 8
+    assert result["pooled"]["early"]["bb_per_100"] == 2.5
+    assert result["pooled"]["late"]["bb_per_100"] == 0
+    with pytest.raises(ValueError, match="share deal seeds"):
+        compare(saved, fresh, (saved, fresh))
+    with pytest.raises(ValueError, match="nonzero illegal_actions"):
+        compare({**saved, "illegal_actions": 1}, fresh)
+    with pytest.raises(ValueError, match="different configuration"):
+        compare(saved, prior[1])
+    read_off = {"research": {"disable_opponent_read": True}}
+    off_saved = {**arm(100, (0, 4, -2, -6), True), **read_off}
+    off_fresh = {**fresh, **read_off}
+    interaction = compare_public_read((saved, fresh), (off_saved, off_fresh))
+    assert interaction["enabled_minus_disabled"]["all"]["bb_per_100"] == -4
+    with pytest.raises(ValueError, match="same development schedule"):
+        compare_public_read(prior, (off_saved, off_fresh))
 
 
 def test_resume_replays_only_an_uncommitted_session(monkeypatch, tmp_path, capsys):

@@ -66,6 +66,15 @@ type Profile = {
   preflop: Record<string, StatRead>;
   postflop: Record<string, Record<string, StatRead>>;
 };
+type ObservedRate = Pick<StatRead, "frequency" | "opportunities">;
+type ComparedRead = { all_time: ObservedRate; recent: ObservedRate; changed: boolean };
+type DisplayProfile = Profile & {
+  recent_play: {
+    hands_observed: number;
+    preflop: Record<string, ComparedRead>;
+    postflop: Record<string, Record<string, ComparedRead>>;
+  };
+};
 
 type CoachResponse =
   | { status: "hero_to_act"; advice: { action: ActionKind; amount: number | null }; explanation: Explanation; explain: Explain | null; state: SpotState; exploiting: boolean; adjusted?: boolean; opponent_profile: Profile | null }
@@ -121,6 +130,41 @@ const STAT_TEXT: Record<string, string> = {
 
 const OPPONENT_COUNTS = [1, 2, 3, 4, 5, 6, 7, 8];
 const POSTFLOP_STREETS = ["flop", "turn", "river"] as const;
+
+function ProfileReads({ profile }: { profile: DisplayProfile }) {
+  const { preflop, postflop, hands_observed } = profile.recent_play;
+  const rows = [
+    ...Object.entries(preflop).map(([name, read]) => [name, STAT_TEXT[name] ?? name, read] as const),
+    ...POSTFLOP_STREETS.flatMap((street) => Object.entries(postflop[street] ?? {}).map(([name, read]) => (
+      [`${street}-${name}`, `${street[0].toUpperCase() + street.slice(1)} · ${STAT_TEXT[name] ?? name}`, read] as const
+    ))),
+  ];
+  const visible = rows.filter(([, , read]) => read.all_time.opportunities > 0);
+  if (visible.length === 0) return null;
+
+  function rate({ frequency, opportunities }: ObservedRate) {
+    if (opportunities === 0) return <span aria-label="No chances">—</span>;
+    return <><strong>{Math.round(frequency * 100)}%</strong><small>{opportunities} {opportunities === 1 ? "chance" : "chances"}</small></>;
+  }
+
+  return (
+    <table className="coach-profile-reads">
+      <thead><tr>
+        <th scope="col">Read</th>
+        <th scope="col" title={`Based on ${hands_observed} saved hands`}>Last 50 hands</th>
+        <th scope="col">All time</th>
+      </tr></thead>
+      <tbody>{visible.map(([key, label, read]) => (
+        <tr key={key}>
+          <th scope="row">{label}{read.changed && <small className="coach-profile-changed">Changed recently</small>}</th>
+          <td>{rate(read.recent)}</td>
+          <td>{rate(read.all_time)}</td>
+        </tr>
+      ))}</tbody>
+    </table>
+  );
+}
+
 const ACTION_KEYS: Record<string, ActionKind[]> = { F: ["fold"], C: ["check", "call"], B: ["bet", "raise"], A: ["all_in"] };
 const KEY_FOR_ACTION: Record<ActionKind, string> = { fold: "F", check: "C", call: "C", bet: "B", raise: "B", all_in: "A" };
 const FIELD_LABELS: Record<string, string> = {
@@ -281,7 +325,7 @@ export default function Coach() {
   const [reviewMode, setReviewMode] = useState(false);
   const [view, setView] = useState<"play" | "review" | "data">("play");
   const [players, setPlayers] = useState(prefs.players ?? 1);
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const [profile, setProfile] = useState<DisplayProfile | null>(null);
   const [opponents, setOpponents] = useState<{ name: string; hands: number }[]>([]);
   const [loadedHistory, setHistory] = useState<{ name: string; hands: HandRecord[] }>();
   const historyRequest = useRef(0);
@@ -985,17 +1029,8 @@ export default function Coach() {
               <>
                 <p><strong>{profile.classification.replace(/_/g, " ")}</strong> · {profile.hands_observed} {profile.hands_observed === 1 ? "hand" : "hands"}
                   {profile.label && <small className="muted"> · {profile.label.assigned ? `${profile.label.confidence.replace("_", " ")} confidence, based on ${profile.label.decisions} decisions` : "no label yet (needs 20+ hands)"}</small>}</p>
-                <ul>
-                  {Object.entries(profile.preflop).filter(([, read]) => read.opportunities > 0).map(([name, read]) => (
-                    <li key={name}><span>{STAT_TEXT[name] ?? name}</span><b>{Math.round(read.frequency * 100)}%</b><small>{read.confidence.replace("_", " ")} ({read.opportunities})</small></li>
-                  ))}
-                  {POSTFLOP_STREETS.flatMap((street) => Object.entries(profile.postflop[street] ?? {})
-                    .filter(([, read]) => read.opportunities > 0)
-                    .map(([name, read]) => (
-                      <li key={`${street}-${name}`}><span>{street[0].toUpperCase() + street.slice(1)}: {STAT_TEXT[name] ?? name}</span><b>{Math.round(read.frequency * 100)}%</b><small>{read.confidence.replace("_", " ")} ({read.opportunities})</small></li>
-                    )))}
-                </ul>
-                <p className="muted">Reads need roughly 20+ opportunities before they carry weight.</p>
+                <ProfileReads profile={profile} />
+                <p className="muted">Advice uses all saved hands.</p>
               </>
             ) : opponent.trim() ? <p className="muted">No logged hands yet. Log finished hands to build a profile.</p> : <p className="muted">Enter an opponent's name to track them.</p>}
 

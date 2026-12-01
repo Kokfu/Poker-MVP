@@ -1,0 +1,79 @@
+{
+  "sessions": 24,
+  "session_hands": 60,
+  "half_life": 300,
+  "results": [
+    {
+      "street": "flop",
+      "read": "bet",
+      "chances": 205,
+      "cumulative_bits_per_chance": 1.0247293676788338,
+      "decayed_bits_per_chance": 1.0279557005426188,
+      "decay_minus_cumulative": 0.00322633286378488
+    },
+    {
+      "street": "flop",
+      "read": "fold_to_bet",
+      "chances": 440,
+      "cumulative_bits_per_chance": 0.9855178766943439,
+      "decayed_bits_per_chance": 0.9902827621344856,
+      "decay_minus_cumulative": 0.004764885440141727
+    },
+    {
+      "street": "flop",
+      "read": "raise_vs_bet",
+      "chances": 440,
+      "cumulative_bits_per_chance": 0.5830616645025767,
+      "decayed_bits_per_chance": 0.5852670038288981,
+      "decay_minus_cumulative": 0.0022053393263214297
+    },
+    {
+      "street": "river",
+      "read": "bet",
+      "chances": 107,
+      "cumulative_bits_per_chance": 1.0160224906847246,
+      "decayed_bits_per_chance": 1.0107295948036779,
+      "decay_minus_cumulative": -0.005292895881046649
+    },
+    {
+      "street": "river",
+      "read": "fold_to_bet",
+      "chances": 56,
+      "cumulative_bits_per_chance": 0.6512381178929403,
+      "decayed_bits_per_chance": 0.6755916746437745,
+      "decay_minus_cumulative": 0.02435355675083414
+    },
+    {
+      "street": "river",
+      "read": "raise_vs_bet",
+      "chances": 56,
+      "cumulative_bits_per_chance": 0.6587896102353356,
+      "decayed_bits_per_chance": 0.6386777207586366,
+      "decay_minus_cumulative": -0.02011188947669889
+    },
+    {
+      "street": "turn",
+      "read": "bet",
+      "chances": 196,
+      "cumulative_bits_per_chance": 0.9468491917059797,
+      "decayed_bits_per_chance": 0.9385868647560512,
+      "decay_minus_cumulative": -0.008262326949928461
+    },
+    {
+      "street": "turn",
+      "read": "fold_to_bet",
+      "chances": 106,
+      "cumulative_bits_per_chance": 0.7759986701202252,
+      "decayed_bits_per_chance": 0.7848181136626582,
+      "decay_minus_cumulative": 0.008819443542433032
+    },
+    {
+      "street": "turn",
+      "read": "raise_vs_bet",
+      "chances": 106,
+      "cumulative_bits_per_chance": 0.8388979444594361,
+      "decayed_bits_per_chance": 0.8410789474927721,
+      "decay_minus_cumulative": 0.0021810030333359732
+    }
+  ]
+}

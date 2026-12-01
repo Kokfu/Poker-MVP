@@ -1,0 +1,94 @@
+{
+  "arms": [
+    "saved",
+    "fresh",
+    "cap"
+  ],
+  "blocks": 4,
+  "completed_blocks": [
+    {
+      "block": 1,
+      "effects": {
+        "cap_minus_fresh_after_first": -30.18333333333333,
+        "cap_minus_fresh_all": 0.5625000000000018,
+        "cap_minus_saved_after_first": 11.425000000000002,
+        "cap_minus_saved_all": 36.969791666666666
+      },
+      "seed_offset": 187000
+    },
+    {
+      "block": 2,
+      "effects": {
+        "cap_minus_fresh_after_first": -148.60595238095237,
+        "cap_minus_fresh_all": -159.77708333333334,
+        "cap_minus_saved_after_first": 7.989285714285714,
+        "cap_minus_saved_all": -22.75625
+      },
+      "seed_offset": 187480
+    },
+    {
+      "block": 3,
+      "effects": {
+        "cap_minus_fresh_after_first": -22.591666666666672,
+        "cap_minus_fresh_all": -6.245833333333337,
+        "cap_minus_saved_after_first": 119.77380952380952,
+        "cap_minus_saved_all": 118.32395833333334
+      },
+      "seed_offset": 187960
+    },
+    {
+      "block": 4,
+      "effects": {
+        "cap_minus_fresh_after_first": 137.05,
+        "cap_minus_fresh_all": 128.48958333333334,
+        "cap_minus_saved_after_first": 125.94642857142858,
+        "cap_minus_saved_all": 118.77395833333334
+      },
+      "seed_offset": 188440
+    }
+  ],
+  "effects": {
+    "cap_minus_fresh_after_first": {
+      "bb_per_100": -16.082738095238092,
+      "block_stdev": 117.26498587725534,
+      "interval": {
+        "confidence_level": 0.95,
+        "lower": -117.10238095238095,
+        "upper": 95.24166666666667
+      }
+    },
+    "cap_minus_fresh_all": {
+      "bb_per_100": -9.242708333333333,
+      "block_stdev": 117.94900818378828,
+      "interval": {
+        "confidence_level": 0.95,
+        "lower": -119.6921875,
+        "upper": 94.80572916666668
+      }
+    },
+    "cap_minus_saved_after_first": {
+      "bb_per_100": 66.28363095238096,
+      "block_stdev": 65.39252938994005,
+      "interval": {
+        "confidence_level": 0.95,
+        "lower": 9.707142857142859,
+        "upper": 122.86011904761905
+      }
+    },
+    "cap_minus_saved_all": {
+      "bb_per_100": 62.82786458333334,
+      "block_stdev": 68.80664316612014,
+      "interval": {
+        "confidence_level": 0.95,
+        "lower": 7.106770833333332,
+        "upper": 118.54895833333333
+      }
+    }
+  },
+  "failed_arms": [],
+  "first_offset": 187000,
+  "opponent": "expert",
+  "paused": false,
+  "session_hands": 60,
+  "sessions": 8
+}

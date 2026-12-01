@@ -372,3 +372,34 @@ the separate exact cache reduced p95 from 938.90 to 380.33 ms. Its
 file used 28.52 MiB. An 8 MiB payload budget fit three sampled entries
 and covered about 0.0000115% of uniform fresh board-and-hand draws for
 one fixed line. [Full measurements and method](postflop-speed-options.md)
+
+### December 1 cold advice and cache writes
+
+The direct profile of 24 cold turn and river requests attributed
+46.80% of observed time to CFR outside lock work, 30.10% to locks
+and 17.09% to equity matrices. In the larger 24-per-street paired
+repeat, the exact solver candidates fell short of the 5% rule. The
+retained change packs the disk payload before checking the cache
+revision under the write lock. In the ordering test, Delete all
+finished while serialization was paused and the stale write
+left the cache empty.
+
+| Street | Retained cold p95 | Median paired speed-up |
+| --- | ---: | ---: |
+| Preflop | 0.543 s | −0.35% |
+| Flop | 1.144 s | +1.78% |
+| Turn | 1.795 s | +0.78% |
+| River | 2.276 s | +0.04% |
+
+The timings used the direct handler with disk caching enabled and
+a fresh scratch cache per request. No learning jobs ran during the
+timings. [Full profile and paired measurements](postflop-speed-options.md)
+
+In 24 randomized synthetic contention pairs, reading the cache
+revision during packing went from a p95 of 55.83 ms to 0.053 ms.
+Median packing time stayed around 10 ms. [Contention measurements](postflop-speed-options.md#cache-lock-contention-follow-up)
+
+With the memory caches cleared before an immediate identical
+repeat, disk-cache p95 was 0.297 seconds on the turn and 0.189
+seconds on the river. Each of the 24 repeats hit the disk cache.
+[Repeat measurements](postflop-speed-options.md#immediate-disk-cached-repeats)

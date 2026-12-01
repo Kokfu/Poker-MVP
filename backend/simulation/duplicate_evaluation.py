@@ -29,6 +29,7 @@ from itertools import combinations
 from typing import Any, Literal, Sequence
 
 from .bots import BOT_TYPES, OPT_IN_BOTS
+from .carryover import CarryoverResearch
 from .engine import HandEngine
 from .evaluation import _bot, _json_safe, _percentile_interval, _validate_history_and_conservation, interpret_interval
 from .opponent_model import OpponentModel
@@ -140,7 +141,8 @@ def _same_deal(first, second) -> bool:
     return holes_a == holes_b and board_a[:shared] == board_b[:shared]
 
 
-def _play_sessions(config: DuplicateConfig, strategy: str, opponent: str, start: int, learning=None):
+def _play_sessions(config: DuplicateConfig, strategy: str, opponent: str, start: int, learning=None,
+                   research=CarryoverResearch()):
     """Both seat orientations of one session, interleaved hand by hand.
 
     Each orientation keeps its own persistent bot instances and opponent
@@ -150,6 +152,8 @@ def _play_sessions(config: DuplicateConfig, strategy: str, opponent: str, start:
     for strategy_seat in ("a", "b"):
         strategy_bot = _bot(strategy, start, "strategy", config.equity_iterations)
         opponent_bot = _bot(opponent, start, "opponent", config.equity_iterations)
+        if research.cap:
+            strategy_bot.lock_weighting = "capped"
         seats = (strategy_bot, opponent_bot) if strategy_seat == "a" else (opponent_bot, strategy_bot)
         if learning is None:
             models = {seat: OpponentModel(seat) for seat in ("a", "b")}
@@ -175,7 +179,10 @@ def _play_sessions(config: DuplicateConfig, strategy: str, opponent: str, start:
                 seed=seed, simulation_seed=start, button="a" if index % 2 == 0 else "b",
                 hand_id=f"session-{start}-{index}", hand_number=index + 1, match_id=f"session-{start}",
                 # Each player sees the profile of the *other* seat built from completed hands.
-                opponent_profile_provider=lambda player, models=models: models["b" if player == "a" else "a"].snapshot(),
+                opponent_profile_provider=lambda player, models=models, strategy_seat=strategy_seat: (
+                    None if research.disable_opponent_read and player != strategy_seat
+                    else models["b" if player == "a" else "a"].snapshot()
+                ),
             )
             holes = (tuple(engine.holes["a"]), tuple(engine.holes["b"]))
             result = engine.play()
@@ -193,11 +200,11 @@ def _play_sessions(config: DuplicateConfig, strategy: str, opponent: str, start:
 
 
 def play_duplicate_pair(config: DuplicateConfig, strategy: str, opponent: str, seed: int, *,
-                        learning=None, diagnostics=None) -> DuplicatePair:
+                        learning=None, diagnostics=None, research=CarryoverResearch()) -> DuplicatePair:
     if diagnostics is not None:
         diagnostics["solver_fallback_actions"] = 0
-    if config.session_hands > 1 or learning is not None:
-        side_a, side_b = _play_sessions(config, strategy, opponent, seed, learning)
+    if config.session_hands > 1 or learning is not None or research:
+        side_a, side_b = _play_sessions(config, strategy, opponent, seed, learning, research)
         if diagnostics is not None:
             diagnostics["solver_fallback_actions"] = sum(
                 getattr(bot, "fallback_count", 0) for side in (side_a, side_b) for bot in side["seats"]

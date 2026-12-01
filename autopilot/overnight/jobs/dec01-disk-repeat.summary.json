@@ -1,0 +1,198 @@
+{
+  "rows": [
+    {
+      "street": "turn",
+      "id": "turn-2-01",
+      "disk_hits": 2,
+      "cold_ms": 1149.6994000626728,
+      "repeat_ms": 164.95030000805855
+    },
+    {
+      "street": "river",
+      "id": "river-4-03",
+      "disk_hits": 3,
+      "cold_ms": 504.06930001918226,
+      "repeat_ms": 82.9088999889791
+    },
+    {
+      "street": "turn",
+      "id": "turn-1-11",
+      "disk_hits": 3,
+      "cold_ms": 1520.9695999510586,
+      "repeat_ms": 168.36999997030944
+    },
+    {
+      "street": "river",
+      "id": "river-3-12",
+      "disk_hits": 4,
+      "cold_ms": 1478.3684000140056,
+      "repeat_ms": 63.69180011097342
+    },
+    {
+      "street": "river",
+      "id": "river-2-08",
+      "disk_hits": 3,
+      "cold_ms": 1860.547500080429,
+      "repeat_ms": 159.7951001022011
+    },
+    {
+      "street": "river",
+      "id": "river-1-07",
+      "disk_hits": 3,
+      "cold_ms": 716.7934000026435,
+      "repeat_ms": 51.911900052800775
+    },
+    {
+      "street": "turn",
+      "id": "turn-1-03",
+      "disk_hits": 2,
+      "cold_ms": 1224.3917000014335,
+      "repeat_ms": 218.15980004612356
+    },
+    {
+      "street": "river",
+      "id": "river-1-12",
+      "disk_hits": 4,
+      "cold_ms": 2285.839100019075,
+      "repeat_ms": 188.99210006929934
+    },
+    {
+      "street": "turn",
+      "id": "turn-1-05",
+      "disk_hits": 3,
+      "cold_ms": 1391.9932000571862,
+      "repeat_ms": 205.43770003132522
+    },
+    {
+      "street": "river",
+      "id": "river-2-10",
+      "disk_hits": 3,
+      "cold_ms": 1968.930899980478,
+      "repeat_ms": 90.63370001967996
+    },
+    {
+      "street": "turn",
+      "id": "turn-2-03",
+      "disk_hits": 2,
+      "cold_ms": 381.84319995343685,
+      "repeat_ms": 113.6988999787718
+    },
+    {
+      "street": "turn",
+      "id": "turn-1-09",
+      "disk_hits": 2,
+      "cold_ms": 1342.3513999441639,
+      "repeat_ms": 222.14809991419315
+    },
+    {
+      "street": "turn",
+      "id": "turn-1-10",
+      "disk_hits": 2,
+      "cold_ms": 585.1208000676706,
+      "repeat_ms": 123.25109995435923
+    },
+    {
+      "street": "river",
+      "id": "river-1-11",
+      "disk_hits": 4,
+      "cold_ms": 1725.5486999638379,
+      "repeat_ms": 74.03330004308373
+    },
+    {
+      "street": "river",
+      "id": "river-4-10",
+      "disk_hits": 3,
+      "cold_ms": 612.9742000484839,
+      "repeat_ms": 41.22010001447052
+    },
+    {
+      "street": "turn",
+      "id": "turn-4-09",
+      "disk_hits": 2,
+      "cold_ms": 589.0674999682233,
+      "repeat_ms": 167.3499000025913
+    },
+    {
+      "street": "river",
+      "id": "river-4-07",
+      "disk_hits": 3,
+      "cold_ms": 698.4446999849752,
+      "repeat_ms": 48.27630007639527
+    },
+    {
+      "street": "river",
+      "id": "river-4-04",
+      "disk_hits": 3,
+      "cold_ms": 578.6933000199497,
+      "repeat_ms": 42.134599993005395
+    },
+    {
+      "street": "turn",
+      "id": "turn-2-04",
+      "disk_hits": 2,
+      "cold_ms": 1509.1573999961838,
+      "repeat_ms": 167.00040001887828
+    },
+    {
+      "street": "river",
+      "id": "river-3-06",
+      "disk_hits": 4,
+      "cold_ms": 1440.606299904175,
+      "repeat_ms": 79.31060006376356
+    },
+    {
+      "street": "turn",
+      "id": "turn-4-12",
+      "disk_hits": 3,
+      "cold_ms": 1790.9879999933764,
+      "repeat_ms": 296.7983999988064
+    },
+    {
+      "street": "turn",
+      "id": "turn-2-09",
+      "disk_hits": 2,
+      "cold_ms": 515.3597000753507,
+      "repeat_ms": 126.62510003428906
+    },
+    {
+      "street": "river",
+      "id": "river-3-11",
+      "disk_hits": 4,
+      "cold_ms": 443.99390008766204,
+      "repeat_ms": 31.053499900735915
+    },
+    {
+      "street": "turn",
+      "id": "turn-1-06",
+      "disk_hits": 3,
+      "cold_ms": 1518.2812000857666,
+      "repeat_ms": 244.1601000027731
+    }
+  ],
+  "by_street": {
+    "turn": {
+      "spots": 12,
+      "repeats_with_disk_hits": 12,
+      "cold_ms": {
+        "median": 1283.3715499727987,
+        "p95": 1790.9879999933764
+      },
+      "repeat_ms": {
+        "median": 167.85994998645037,
+        "p95": 296.7983999988064
+      }
+    },
+    "river": {
+      "spots": 12,
+      "repeats_with_disk_hits": 12,
+      "cold_ms": {
+        "median": 1078.6998499534093,
+        "p95": 2285.839100019075
+      },
+      "repeat_ms": {
+        "median": 68.86255007702857,
+        "p95": 188.99210006929934
+      }
+    }
+  }
+}
