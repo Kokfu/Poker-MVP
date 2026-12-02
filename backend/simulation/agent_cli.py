@@ -22,6 +22,10 @@ AGENT = "solver_adaptive"
 OUTPUT = Path(__file__).resolve().parents[2] / "benchmark-results" / "agent"
 
 
+class RunAlreadyOpen(ValueError):
+    """An earlier process still owns the checkpoint."""
+
+
 @contextmanager
 def _exclusive_run(path: Path):
     # An OS lock is released even when the process is interrupted. Keep the
@@ -36,7 +40,7 @@ def _exclusive_run(path: Path):
                 import fcntl
                 fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as error:
-            raise ValueError("this agent run is already open") from error
+            raise RunAlreadyOpen("this agent run is already open") from error
         yield
 
 
@@ -156,13 +160,17 @@ def inspect_ledger(ledger: Path) -> dict:
     return report
 
 
-def _learning_run(profile_dir, output, name, opponent, config, *, resume, progress, research):
+def _learning_run(profile_dir, output, name, opponent, config, *, resume, progress, research, registration_commit, common_opening):
     from .agent_profiles import encode_profiles, opponent_hands, restore_profiles
 
     profile_dir.mkdir(parents=True, exist_ok=True)
     ledger = profile_dir / f"{opponent}.profile.json"
     header = {"format_version": 1, "agent": AGENT, "opponent": opponent,
               "configuration": config.as_dict(), "persistent_learning": True}
+    if registration_commit:
+        header["registration_commit"] = registration_commit
+    if common_opening:
+        header["common_opening"] = True
     identity = {"profile_version": 1, "agent": AGENT, "opponent": opponent}
     if research:
         identity["research"] = header["research"] = asdict(research)
@@ -211,9 +219,10 @@ def _learning_run(profile_dir, output, name, opponent, config, *, resume, progre
             if data["active_run"] != name:
                 raise ValueError("another run owns the learning checkpoint")
             profiles = restore_profiles(data["profiles"], decay=research.decay)
-            options = {"research": research} if research else {}
             for index, seed in enumerate(seeds[len(sessions):], start=len(sessions) + 1):
                 diagnostics = {}
+                session_research = CarryoverResearch() if common_opening and index == 1 else research
+                options = {"research": session_research} if session_research else {}
                 pair = play_duplicate_pair(config, AGENT, opponent, seed, learning=profiles,
                                            diagnostics=diagnostics, **options)
                 if not pair.deal_verified:
@@ -234,11 +243,22 @@ def _learning_run(profile_dir, output, name, opponent, config, *, resume, progre
 
 
 def run_sessions(output: Path, name: str, opponent: str, config: DuplicateConfig, *, resume: bool,
-                 profile_dir: Path | None = None, progress: bool = False, research=CarryoverResearch()):
+                 profile_dir: Path | None = None, progress: bool = False, research=CarryoverResearch(),
+                 registration: Path | None = None, common_opening: bool = False):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", name):
         raise ValueError("run name must start with a letter or digit and contain up to 64 letters, digits, underscores or hyphens")
-    if research and config.seed_set != "development":
-        raise ValueError("carryover research requires development deals")
+    registration_commit = None
+    if config.seed_set == "holdout":
+        from .cap_gate_plan import authorize_arm
+
+        registration_commit = authorize_arm(registration, config, opponent, name, profile_dir, research)
+        common_opening = name == "cap"
+    elif registration is not None:
+        raise ValueError("--registration requires holdout deals")
+    if common_opening and research != CarryoverResearch(cap=True):
+        raise ValueError("a common opening is only supported with capped cumulative profiles")
+    if common_opening and profile_dir is None:
+        raise ValueError("a common opening requires cumulative profiles")
     if research.decay and profile_dir is None:
         raise ValueError("--decay requires --profile-dir")
     if research and config.session_hands < 2:
@@ -250,10 +270,13 @@ def run_sessions(output: Path, name: str, opponent: str, config: DuplicateConfig
         if opponent not in BOT_TYPES:
             raise ValueError(f"unknown opponent: {opponent}")
         return _learning_run(profile_dir, output, name, opponent, config, resume=resume, progress=progress,
-                             research=research)
+                             research=research, registration_commit=registration_commit,
+                             common_opening=common_opening)
     ledger = output / f"{name}.jsonl"
     summary = output / f"{name}.summary.json"
     header = {"format_version": 1, "agent": AGENT, "opponent": opponent, "configuration": config.as_dict()}
+    if registration_commit:
+        header["registration_commit"] = registration_commit
     options = {}
     if research:
         header["research"] = asdict(research)

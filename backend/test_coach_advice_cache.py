@@ -90,6 +90,55 @@ def test_cached_advice_matches_uncached_across_requests_and_profile_mutations(mo
     assert comparable(advise(turn, opponent=opponent, store=store)) == comparable(after_delete)
 
 
+def test_capped_coach_changes_saved_profile_advice_and_uses_separate_caches(monkeypatch, tmp_path):
+    from test_coach_learning import FACING_BET, simulated_spots
+
+    store = HandStore(tmp_path / "weighting.sqlite")
+    opponent = "Synthetic Aggressive"
+    for hand in simulated_spots("aggressive", 120):
+        store.add(opponent, spot_to_dict(hand))
+
+    solve = SolverBot._solve
+    weighting_calls = []
+
+    def counted(self, *args, **kwargs):
+        weighting_calls.append(self.lock_weighting)
+        return solve(self, *args, **kwargs)
+
+    memory = ExactCache(4)
+    monkeypatch.setattr("coach.advisor._SOLVES", memory)
+    monkeypatch.setattr(SolverBot, "_solve", counted)
+    monkeypatch.setenv("POKER_COACH_SOLVE_CACHE", "1")
+    monkeypatch.setenv("POKER_COACH_SOLVE_DISK_CACHE", "1")
+    monkeypatch.delenv("POKER_COACH_LOCK_WEIGHTING", raising=False)
+
+    def advice():
+        result = advise(FACING_BET, opponent, store=store, seed=1403)
+        assert result["adjusted"]
+        return result["advice"], result["explanation"]["probabilities"]
+
+    default = advice()
+    assert set(weighting_calls) == {"confidence"}
+    default_solves = len(weighting_calls)
+    monkeypatch.setenv("POKER_COACH_LOCK_WEIGHTING", "capped")
+    capped = advice()
+    assert capped[0] != default[0]
+    assert capped[1] != default[1]
+    assert set(weighting_calls[default_solves:]) == {"capped"}
+    cold_solves = weighting_calls.copy()
+
+    assert advice() == capped
+    monkeypatch.delenv("POKER_COACH_LOCK_WEIGHTING")
+    assert advice() == default
+    assert weighting_calls == cold_solves
+
+    memory.clear()
+    assert advice() == default
+    monkeypatch.setenv("POKER_COACH_LOCK_WEIGHTING", "capped")
+    assert advice() == capped
+    assert weighting_calls == cold_solves
+
+
 def test_disk_advice_survives_memory_eviction_and_disposable_cache_damage(monkeypatch, tmp_path):
     store = HandStore(tmp_path / "reference.sqlite")
     cache = tmp_path / "reference.exact-solves.sqlite"
@@ -130,7 +179,7 @@ def test_locked_preflop_disk_policy_matches_after_memory_eviction(monkeypatch, t
     calls = []
 
     def counted(self, *args):
-        calls.append(args[2])
+        calls.append((self.lock_weighting, args[2]))
         return solve(self, *args)
 
     monkeypatch.setattr("solver.bot.PREFLOP_LOCKED_ITERATIONS", 3)
@@ -143,9 +192,16 @@ def test_locked_preflop_disk_policy_matches_after_memory_eviction(monkeypatch, t
         assert advisor.disk_path.is_file()
         _PREFLOP_CACHE.clear()
         np.testing.assert_array_equal(advisor._preflop_policy(100, 0, initial)(root), expected)
-        assert calls == [initial]
+        assert calls == [("confidence", initial)]
         advisor._preflop_policy(100, 0, changed)(root)
-        assert calls == [initial, changed]
+
+        advisor.lock_weighting = "capped"
+        np.testing.assert_array_equal(advisor._preflop_policy(100, 0, initial)(root), expected)
+        _PREFLOP_CACHE.clear()
+        np.testing.assert_array_equal(advisor._preflop_policy(100, 0, initial)(root), expected)
+        advisor.lock_weighting = "confidence"
+        np.testing.assert_array_equal(advisor._preflop_policy(100, 0, initial)(root), expected)
+        assert calls == [("confidence", initial), ("confidence", changed), ("capped", initial)]
     finally:
         _PREFLOP_CACHE.clear()
 
