@@ -54,10 +54,11 @@ the solver acts on those reads recovered much of that loss. Comparisons
 with fresh profiles remain inconclusive for the cap.
 [Opponent learning results](autopilot/overnight/learning-verdict-2026-12-01.md)
 
-A registered holdout is testing the lower cap on fresh simulator deals
-against expert and range expert. Coach still uses today's weights by
-default.
-[Capped-lock test protocol](autopilot/prereg-cap-locks.md)
+On fresh simulator deals, capped weighting passed the registered test
+against the current cumulative weighting. The pooled gain was 63.44 bb/100
+with a 95% interval of +30.11 to +97.33. The secondary comparison favored
+fresh profiles in the pool. Coach still uses the current weights by default.
+[Capped-lock holdout results](autopilot/overnight/cap-gate-result-2026-12-02.md)
 
 In the 24-per-street cold-advice repeat, 95% of flop, turn and river
 requests finished within 1.14, 1.80 and 2.28 seconds, respectively.
