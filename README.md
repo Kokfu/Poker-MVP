@@ -44,8 +44,8 @@ Showdown cards you enter help it estimate how closely bets and calls
 track hand strength. The opponent profile shows each observed rate and
 its sample size over the last 50 hands and over all saved hands. It says
 **Changed recently** when each column has at least 15 chances and the
-rates differ by more than 15 percentage points. Advice uses all saved
-hands.
+rates differ by more than 15 percentage points. By default, advice uses
+all saved hands.
 
 In offline development games with the same deals, carrying profiles
 between sessions cost 126 bb/100 against expert and 100 bb/100 against
@@ -55,8 +55,8 @@ with fresh profiles remain inconclusive for the cap.
 [Opponent learning results](autopilot/overnight/learning-verdict-2026-12-01.md)
 
 On fresh simulator deals, capped weighting passed the registered test
-against the current cumulative weighting. The pooled gain was 63.44 bb/100
-with a 95% interval of +30.11 to +97.33. The secondary comparison favored
+against the earlier uncapped weighting on cumulative profiles. The pooled
+gain was 63.44 bb/100 with a 95% interval of +30.11 to +97.33. The secondary comparison favored
 fresh profiles in the pool. Since 2026-12-03 the Coach uses capped weighting
 by default. Set `POKER_COACH_LOCK_WEIGHTING=confidence` before starting the
 API to restore the earlier, uncapped weights.
@@ -65,7 +65,8 @@ API to restore the earlier, uncapped weights.
 The December 4 development study is running on matched simulator deals.
 It compares using all saved hands, starting each session with a fresh
 profile, keeping only the last 120 or 240 hands, and giving saved reads
-less weight. The results will guide the next holdout test.
+less weight. At the morning handoff, six of eight blocks had been
+verified. The results will guide the next holdout test.
 [Study plan](autopilot/memory-study-plan-2026-12-04.md) ·
 [Study status](autopilot/overnight/progress-2026-12-04.md)
 
