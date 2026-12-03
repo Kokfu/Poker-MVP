@@ -57,7 +57,9 @@ with fresh profiles remain inconclusive for the cap.
 On fresh simulator deals, capped weighting passed the registered test
 against the current cumulative weighting. The pooled gain was 63.44 bb/100
 with a 95% interval of +30.11 to +97.33. The secondary comparison favored
-fresh profiles in the pool. Coach still uses the current weights by default.
+fresh profiles in the pool. Since 2026-12-03 the Coach uses capped weighting
+by default. Set `POKER_COACH_LOCK_WEIGHTING=confidence` before starting the
+API to restore the earlier, uncapped weights.
 [Capped-lock holdout results](autopilot/overnight/cap-gate-result-2026-12-02.md)
 
 In the 24-per-street cold-advice repeat, 95% of flop, turn and river

@@ -112,7 +112,7 @@ def _probs(result):
 
 
 @pytest.mark.slow
-def test_warm_profile_changes_advice_in_expected_direction(db, corpus):
+def test_warm_profile_changes_advice_in_expected_direction(db, corpus, monkeypatch):
     store = HandStore(db)
     for villain, spots in corpus.items():
         for spot in spots:
@@ -131,8 +131,14 @@ def test_warm_profile_changes_advice_in_expected_direction(db, corpus):
     # trash hand on the button (it can limp for free).
     cold_trash = advise(BTN_TRASH, store=store)
     assert _probs(cold_trash)["fold"] > 0.9
+    # The capped default (POKER_COACH_LOCK_WEIGHTING unset) acts on this read too weakly to flip the
+    # fold, so check only its direction here and the full swing with the earlier uncapped weights.
     warm_equity = advise(BTN_TRASH, opponent="equity", store=store)
-    assert warm_equity["adjusted"] and _probs(warm_equity)["fold"] < _probs(cold_trash)["fold"] - 0.5
+    assert warm_equity["adjusted"] and _probs(warm_equity)["fold"] <= _probs(cold_trash)["fold"]
+    monkeypatch.setenv("POKER_COACH_LOCK_WEIGHTING", "confidence")
+    uncapped_equity = advise(BTN_TRASH, opponent="equity", store=store)
+    assert uncapped_equity["adjusted"] and _probs(uncapped_equity)["fold"] < _probs(cold_trash)["fold"] - 0.5
+    monkeypatch.delenv("POKER_COACH_LOCK_WEIGHTING")
 
     # The adjustment is villain-specific: different opponents produce different advice somewhere.
     vectors = {v: [advise(spot, opponent=v, store=store)["explanation"]["probabilities"] for spot in (BTN_KQO, FACING_BET)]

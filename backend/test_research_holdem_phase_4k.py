@@ -11,7 +11,9 @@ from simulation.evaluation import _derived_seed
 from solver.bot import AdaptiveSolverBot
 
 
-def test_frozen_history_path_matches_logged_coach(tmp_path):
+def test_frozen_history_path_matches_logged_coach(tmp_path, monkeypatch):
+    # The frozen research path uses the earlier uncapped lock weights.
+    monkeypatch.setenv("POKER_COACH_LOCK_WEIGHTING", "confidence")
     name = "loose_passive"
     profile = study.train(name, 0, (3, 12))[12]
     store = HandStore(tmp_path / "coach.sqlite")

@@ -209,7 +209,9 @@ def with_depth(spot, depth):
     return replace(spot, hero_stack=100 * depth, villain_stack=100 * depth)
 
 
-def test_corrected_tight_open_changes_range_with_same_concrete_call(tmp_path):
+def test_corrected_tight_open_changes_range_with_same_concrete_call(tmp_path, monkeypatch):
+    # Measured with the earlier uncapped lock weights; the capped Coach default is covered by the reference spots.
+    monkeypatch.setenv("POKER_COACH_LOCK_WEIGHTING", "confidence")
     store = HandStore(tmp_path / "coach.sqlite")
     seed_store(store, {"tight": HISTORIES["tight"]})
     spot = with_depth(replace(FACING_BET, board=[], actions=FACING_BET.actions[:1]), 30)
@@ -223,7 +225,9 @@ def test_corrected_tight_open_changes_range_with_same_concrete_call(tmp_path):
     assert corrected["recommendation"] == control["recommendation"] == "call"
 
 
-def test_passive_big_blind_read_changes_button_policy_without_equity_change(tmp_path):
+def test_passive_big_blind_read_changes_button_policy_without_equity_change(tmp_path, monkeypatch):
+    # Measured with the earlier uncapped lock weights; the capped Coach default is covered by the reference spots.
+    monkeypatch.setenv("POKER_COACH_LOCK_WEIGHTING", "confidence")
     store = HandStore(tmp_path / "coach.sqlite")
     seed_store(store, {"equity": HISTORIES["equity"]})
     spot = Spot(hero_cards=["7c", "2d"])

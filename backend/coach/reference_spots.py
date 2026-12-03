@@ -54,6 +54,7 @@ def run(fixture, *, progress=False, prefetch_ms=0, use_disk=True, cache_dir=None
             "POKER_COACH_WARMUP": "0",
             "POKER_COACH_RIVER_SHADOW": "0",
             "POKER_COACH_PERSISTENT_RANGES": "0",
+            "POKER_COACH_LOCK_WEIGHTING": "capped",
             "POKER_COACH_SOLVE_CACHE": "1",
             "POKER_COACH_SOLVE_DISK_CACHE": "1" if use_disk else "0",
         }):

@@ -322,8 +322,9 @@ def advise(spot: Spot, opponent: str | None = None, exploit: bool = True, store:
     if advisor.exploit and profile_snapshot is None:
         advisor = (CoachAdvisor(seed=seed, exploit=False, cache_solves=True, disk_path=disk_path, cancelled=cancelled)
                    if cache_solves else SolverBot(seed=seed))
-    if getenv("POKER_COACH_LOCK_WEIGHTING") == "capped":
-        advisor.lock_weighting = "capped"
+    # Capped locks passed the registered holdout gate (autopilot/prereg-cap-locks.md).
+    # POKER_COACH_LOCK_WEIGHTING=confidence restores the earlier, uncapped weights.
+    advisor.lock_weighting = "confidence" if getenv("POKER_COACH_LOCK_WEIGHTING") == "confidence" else "capped"
     advisor.persistent_ranges = getenv("POKER_COACH_PERSISTENT_RANGES") == "1"
     postflop_iterations = getenv("POKER_COACH_POSTFLOP_ITERATIONS")
     if postflop_iterations in {"8", "16", "32", "48"}:

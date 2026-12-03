@@ -90,7 +90,7 @@ def test_cached_advice_matches_uncached_across_requests_and_profile_mutations(mo
     assert comparable(advise(turn, opponent=opponent, store=store)) == comparable(after_delete)
 
 
-def test_capped_coach_changes_saved_profile_advice_and_uses_separate_caches(monkeypatch, tmp_path):
+def test_capped_coach_default_differs_from_confidence_opt_out_and_uses_separate_caches(monkeypatch, tmp_path):
     from test_coach_learning import FACING_BET, simulated_spots
 
     store = HandStore(tmp_path / "weighting.sqlite")
@@ -117,25 +117,25 @@ def test_capped_coach_changes_saved_profile_advice_and_uses_separate_caches(monk
         assert result["adjusted"]
         return result["advice"], result["explanation"]["probabilities"]
 
-    default = advice()
-    assert set(weighting_calls) == {"confidence"}
-    default_solves = len(weighting_calls)
-    monkeypatch.setenv("POKER_COACH_LOCK_WEIGHTING", "capped")
     capped = advice()
-    assert capped[0] != default[0]
-    assert capped[1] != default[1]
-    assert set(weighting_calls[default_solves:]) == {"capped"}
+    assert set(weighting_calls) == {"capped"}
+    capped_solves = len(weighting_calls)
+    monkeypatch.setenv("POKER_COACH_LOCK_WEIGHTING", "confidence")
+    uncapped = advice()
+    assert uncapped[0] != capped[0]
+    assert uncapped[1] != capped[1]
+    assert set(weighting_calls[capped_solves:]) == {"confidence"}
     cold_solves = weighting_calls.copy()
 
-    assert advice() == capped
+    assert advice() == uncapped
     monkeypatch.delenv("POKER_COACH_LOCK_WEIGHTING")
-    assert advice() == default
+    assert advice() == capped
     assert weighting_calls == cold_solves
 
     memory.clear()
-    assert advice() == default
-    monkeypatch.setenv("POKER_COACH_LOCK_WEIGHTING", "capped")
     assert advice() == capped
+    monkeypatch.setenv("POKER_COACH_LOCK_WEIGHTING", "confidence")
+    assert advice() == uncapped
     assert weighting_calls == cold_solves
 
 
