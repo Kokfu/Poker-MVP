@@ -7,7 +7,8 @@ import pytest
 
 @pytest.mark.slow
 @pytest.mark.machine_exact
-def test_heads_up_advice_matches_reference_spots():
+def test_heads_up_advice_matches_reference_spots(monkeypatch):
+    monkeypatch.delenv("POKER_COACH_PROFILE_WINDOW", raising=False)
     result = subprocess.run(
         [sys.executable, "-m", "coach.reference_spots"],
         cwd=Path(__file__).parent,

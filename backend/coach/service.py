@@ -206,11 +206,21 @@ def hand_result(spot: Spot) -> dict[str, Any] | None:
     return {"showdown": summary["showdown"], "hero_net": summary.get("hero_net")}
 
 
-def profile_for(store: HandStore, opponent: str, observer=None, *, through_id: int | None = None):
+def advice_profile_window() -> int | None:
+    try:
+        return max(0, int(getenv("POKER_COACH_PROFILE_WINDOW", ""))) or None
+    except ValueError:
+        return None
+
+
+def profile_for(store: HandStore, opponent: str, observer=None, *, through_id: int | None = None,
+                window: int | None = None):
     """Rebuild the opponent model; ``observer`` (a bot) also sees each history."""
     profile_key = None
     if observer is not None and getattr(observer, "cache_solves", False):
         rows = store.hand_payloads(opponent, through_id=through_id) if through_id is not None else store.hand_payloads(opponent)
+        if window is not None:
+            rows = rows[-window:]
         digest = sha256()
         for row in rows:
             encoded = row.encode("utf-8")
@@ -218,7 +228,7 @@ def profile_for(store: HandStore, opponent: str, observer=None, *, through_id: i
             digest.update(encoded)
         # A fresh query catches inserts, deletes and direct database edits. The
         # cache retains derived statistics without storing the original rows.
-        profile_key = digest.digest()
+        profile_key = (window, digest.digest())
         with _PROFILES_LOCK:
             cached = _PROFILES.get(profile_key)
             if cached is not None:
@@ -228,6 +238,8 @@ def profile_for(store: HandStore, opponent: str, observer=None, *, through_id: i
         hands = map(json.loads, rows)
     else:
         hands = store.hands(opponent, through_id=through_id) if through_id is not None else store.hands(opponent)
+        if window is not None:
+            hands = hands[-window:]
     model = _build_profile(hands, observer)
     if profile_key is not None:
         # Advice reads these models. Training only happens while building a miss.
@@ -315,9 +327,11 @@ def advise(spot: Spot, opponent: str | None = None, exploit: bool = True, store:
         advisor = CoachAdvisor(seed=seed, exploit=use_exploit, cache_solves=True, disk_path=disk_path, cancelled=cancelled)
     else:
         advisor = AdaptiveSolverBot(seed=seed) if use_exploit else SolverBot(seed=seed)
+    window = advice_profile_window()
     if opponent:
         history_options = {"through_id": through_id} if through_id is not None else {}
-        model = profile_for(store or HandStore(), opponent, advisor if advisor.exploit else None, **history_options)
+        model = profile_for(store or HandStore(), opponent, advisor if advisor.exploit else None,
+                            window=window, **history_options)
         profile_snapshot = model.snapshot() if model.hands_observed else None
     if advisor.exploit and profile_snapshot is None:
         advisor = (CoachAdvisor(seed=seed, exploit=False, cache_solves=True, disk_path=disk_path, cancelled=cancelled)
@@ -325,6 +339,7 @@ def advise(spot: Spot, opponent: str | None = None, exploit: bool = True, store:
     # Capped locks passed the registered holdout gate (autopilot/prereg-cap-locks.md).
     # POKER_COACH_LOCK_WEIGHTING=confidence restores the earlier, uncapped weights.
     advisor.lock_weighting = "confidence" if getenv("POKER_COACH_LOCK_WEIGHTING") == "confidence" else "capped"
+    advisor.profile_window = window
     advisor.persistent_ranges = getenv("POKER_COACH_PERSISTENT_RANGES") == "1"
     postflop_iterations = getenv("POKER_COACH_POSTFLOP_ITERATIONS")
     if postflop_iterations in {"8", "16", "32", "48"}:
@@ -399,6 +414,9 @@ def profile_summary(snapshot, *, recent=None) -> dict[str, Any] | None:
     summary = {"hands_observed": snapshot.hands_observed, "classification": snapshot.classification,
                "label": type_label(snapshot), "preflop": stats, "postflop": streets}
     if recent is not None:
+        window = advice_profile_window()
+        if window is not None:
+            summary["advice_window"] = window
         summary["recent_play"] = {
             "hands_observed": recent.hands_observed,
             "preflop": {name: _compare_read(snapshot.statistics[name], recent.statistics[name]) for name in stats},

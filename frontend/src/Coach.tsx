@@ -69,6 +69,7 @@ type Profile = {
 type ObservedRate = Pick<StatRead, "frequency" | "opportunities">;
 type ComparedRead = { all_time: ObservedRate; recent: ObservedRate; changed: boolean };
 type DisplayProfile = Profile & {
+  advice_window?: number;
   recent_play: {
     hands_observed: number;
     preflop: Record<string, ComparedRead>;
@@ -1030,7 +1031,9 @@ export default function Coach() {
                 <p><strong>{profile.classification.replace(/_/g, " ")}</strong> · {profile.hands_observed} {profile.hands_observed === 1 ? "hand" : "hands"}
                   {profile.label && <small className="muted"> · {profile.label.assigned ? `${profile.label.confidence.replace("_", " ")} confidence, based on ${profile.label.decisions} decisions` : "no label yet (needs 20+ hands)"}</small>}</p>
                 <ProfileReads profile={profile} />
-                <p className="muted">Advice uses all saved hands.</p>
+                <p className="muted">{profile.advice_window === undefined
+                  ? "Advice uses all saved hands."
+                  : `Advice uses the last ${profile.advice_window} saved hands.`}</p>
               </>
             ) : opponent.trim() ? <p className="muted">No logged hands yet. Log finished hands to build a profile.</p> : <p className="muted">Enter an opponent's name to track them.</p>}
 
