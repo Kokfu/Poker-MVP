@@ -62,6 +62,19 @@ by default. Set `POKER_COACH_LOCK_WEIGHTING=confidence` before starting the
 API to restore the earlier, uncapped weights.
 [Capped-lock holdout results](autopilot/overnight/cap-gate-result-2026-12-02.md)
 
+The December 4 development study is running on matched simulator deals.
+It compares using all saved hands, starting each session with a fresh
+profile, keeping only the last 120 or 240 hands, and giving saved reads
+less weight. The results will guide the next holdout test.
+[Study plan](autopilot/memory-study-plan-2026-12-04.md) ·
+[Study status](autopilot/overnight/progress-2026-12-04.md)
+
+For local testing, set `POKER_COACH_PROFILE_WINDOW` to a positive number
+of hands before starting the API. Coach advice then uses that many of
+the opponent's most recent saved hands. Leave it unset to use all saved
+hands. The profile panel still shows the last 50 hands and the all-time
+rates.
+
 In the 24-per-street cold-advice repeat, 95% of flop, turn and river
 requests finished within 1.14, 1.80 and 2.28 seconds, respectively.
 The Coach now prepares disk-cache entries before taking the write
