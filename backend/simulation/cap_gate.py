@@ -1,7 +1,7 @@
 """Run or resume registered capped-lock blocks without printing performance results."""
 
 from argparse import ArgumentParser
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from datetime import datetime
 import json
 from multiprocessing import get_context
@@ -15,6 +15,19 @@ from .cap_gate_plan import ARMS, OPPONENTS, Block, load_registration, schedule
 from .carryover import CarryoverResearch
 
 DIAGNOSTICS = ("illegal_actions", "fallback_actions", "solver_fallback_actions", "deal_mismatches")
+
+
+@dataclass(frozen=True)
+class GateArm:
+    name: str
+    persistent: bool
+    research: CarryoverResearch = CarryoverResearch()
+    common_opening: bool = False
+    opening_weights: str | None = None
+
+
+CAP_ARMS = tuple(GateArm(name, name != "fresh", CarryoverResearch(cap=name == "cap"),
+                         common_opening=name == "cap") for name in ARMS)
 
 
 def _read(path):
@@ -31,16 +44,17 @@ def _say(message, log_path=None):
 
 
 def _arm_path(root, block, arm):
-    return root / block.opponent / f"block-{block.index:02d}" / arm
+    return _block_path(root, block) / arm
 
 
-def _run_arm(directory, block, arm, seed_set, registration):
+def _run_arm(directory, block, spec, seed_set, registration):
+    arm = spec.name
     directory.mkdir(parents=True, exist_ok=True)
     summary = directory / f"{arm}.summary.json"
     failures = directory / "failures.json"
     if summary.exists():
         return
-    profile_dir = None if arm == "fresh" else directory / "profiles"
+    profile_dir = directory / "profiles" if spec.persistent else None
     checkpoint = (profile_dir / f"{block.opponent}.profile.json" if profile_dir
                   else directory / f"{arm}.jsonl")
     previous = _read(failures) if failures.exists() else []
@@ -50,8 +64,8 @@ def _run_arm(directory, block, arm, seed_set, registration):
         try:
             run_sessions(directory, arm, block.opponent, block.config(seed_set),
                          resume=checkpoint.exists(), progress=True, profile_dir=profile_dir,
-                         research=CarryoverResearch(cap=arm == "cap"), registration=registration,
-                         common_opening=arm == "cap")
+                         research=spec.research, registration=registration,
+                         common_opening=spec.common_opening, opening_weights=spec.opening_weights)
         except Exception as error:
             previous.append(f"{type(error).__name__}: {error}")
             _save_summary(failures, previous)
@@ -62,39 +76,40 @@ def _run_arm(directory, block, arm, seed_set, registration):
 
 
 def _block_path(root, block):
-    return _arm_path(root, block, ARMS[0]).parent
+    return root / block.opponent / f"block-{block.index:02d}"
 
 
-def _run_block(root, block, seed_set, registration):
+def _run_block(root, block, seed_set, registration, arms=CAP_ARMS):
     directory = _block_path(root, block)
     directory.mkdir(parents=True, exist_ok=True)
     while True:
         try:
             with _exclusive_run(directory / "block.lock"):
-                for arm in ARMS:
-                    _run_arm(_arm_path(root, block, arm), block, arm, seed_set, registration)
+                for spec in arms:
+                    _run_arm(_arm_path(root, block, spec.name), block, spec, seed_set, registration)
             return
         except RunAlreadyOpen:
             # A worker may outlive a terminated supervisor on Windows.
             sleep(2)
 
 
-def _first_pair(directory, block, arm):
-    if arm == "fresh":
-        with (directory / "fresh.jsonl").open(encoding="utf-8") as ledger:
+def _first_pair(directory, block, spec):
+    if not spec.persistent:
+        with (directory / f"{spec.name}.jsonl").open(encoding="utf-8") as ledger:
             next(ledger)
             pair = json.loads(next(ledger))
         pair.pop("session")
         return pair
-    return _read(directory / "profiles" / f"{block.opponent}.profile.json")["runs"][arm]["sessions"][0]
+    return _read(directory / "profiles" / f"{block.opponent}.profile.json")["runs"][spec.name]["sessions"][0]
 
 
-def block_evidence(root, block, seed_set, commit):
+def block_evidence(root, block, seed_set, commit, arms=CAP_ARMS):
     """Verify arm metadata and return its completed matched rows, if available."""
     reports = {}
     first = []
     config = block.config(seed_set)
-    for arm in ARMS:
+    for spec in arms:
+        arm = spec.name
         directory = _arm_path(root, block, arm)
         summary = directory / f"{arm}.summary.json"
         if not summary.exists():
@@ -102,27 +117,32 @@ def block_evidence(root, block, seed_set, commit):
         report = _read(summary)
         if (report["configuration"] != config.as_dict() or report.get("registration_commit") != commit
                 or report["opponent"] != block.opponent or report["agent"] != "solver_adaptive"
-                or bool(report.get("persistent_learning")) != (arm != "fresh")
-                or bool(report.get("common_opening")) != (arm == "cap")
-                or bool(report.get("research")) != (arm == "cap")):
+                or bool(report.get("persistent_learning")) != spec.persistent
+                or bool(report.get("common_opening")) != spec.common_opening
+                or report.get("opening_weights") != spec.opening_weights
+                or report.get("research") != (spec.research.checkpoint_settings() if spec.research else None)):
             raise ValueError("arm evidence does not match the frozen plan")
-        if arm != "fresh" and report["profile_hands"]["initial"] != {"a": 0, "b": 0}:
+        if spec.persistent and report["profile_hands"]["initial"] != {"a": 0, "b": 0}:
             raise ValueError("each block must start with empty profiles")
         if (report["sessions"] != config.pairs or report["hands"] != 2 * config.pairs * config.session_hands
                 or report["solver_fallback_coverage_sessions"] != config.pairs
                 or [(row["session"], row["hands"]) for row in report["by_session"]]
                 != [(i, 2 * config.session_hands) for i in range(1, config.pairs + 1)]):
             raise ValueError("arm evidence does not cover the full schedule")
-        first.append(_first_pair(directory, block, arm))
+        if spec.persistent:
+            retained = min(config.pairs * config.session_hands, spec.research.window or config.pairs * config.session_hands)
+            if report["profile_hands"]["final"] != dict.fromkeys(("a", "b"), retained):
+                raise ValueError("final counts do not match the arm's profile history")
+        first.append(_first_pair(directory, block, spec))
         reports[arm] = report
-    if first[0] != first[1] or first[0] != first[2]:
+    if any(record != first[0] for record in first[1:]):
         raise ValueError("first-session outcomes differ across arms")
     return reports
 
 
-def _status(root, blocks, seed_set, commit, pending, elapsed):
+def _status(root, blocks, seed_set, commit, pending, elapsed, arms=CAP_ARMS):
     opponents = {opponent: {arm: {"blocks": 0, "hands": 0, "failed": 0,
-                                **dict.fromkeys(DIAGNOSTICS, 0)} for arm in ARMS}
+                                **dict.fromkeys(DIAGNOSTICS, 0)} for arm in (spec.name for spec in arms)}
                  for opponent in OPPONENTS}
     errors = []
     complete = 0
@@ -131,7 +151,8 @@ def _status(root, blocks, seed_set, commit, pending, elapsed):
         block_failed = crashes.exists() and len(_read(crashes)) >= 2
         if block_failed:
             errors.append(f"{block.opponent} block {block.index}: worker exited twice")
-        for arm in ARMS:
+        for spec in arms:
+            arm = spec.name
             directory = _arm_path(root, block, arm)
             summary = directory / f"{arm}.summary.json"
             failures = directory / "failures.json"
@@ -147,7 +168,7 @@ def _status(root, blocks, seed_set, commit, pending, elapsed):
                 if failures.exists() and any("deal mismatch" in error for error in _read(failures)):
                     totals["deal_mismatches"] += 1
         try:
-            complete += block_evidence(root, block, seed_set, commit) is not None
+            complete += block_evidence(root, block, seed_set, commit, arms) is not None
         except (OSError, ValueError, KeyError, IndexError, StopIteration) as error:
             errors.append(f"{block.opponent} block {block.index}: {error}")
     report = {"registration_commit": commit, "seed_set": seed_set, "complete_blocks": complete,
@@ -157,11 +178,19 @@ def _status(root, blocks, seed_set, commit, pending, elapsed):
     return report
 
 
-def run_gate(root, blocks, seed_set, registration, commit, workers):
+def run_manifest(blocks, seed_set, commit, arms, plan_commit):
+    plan = {"registration_commit": commit, "seed_set": seed_set, "blocks": [asdict(block) for block in blocks]}
+    if plan_commit is not None:
+        plan.update(plan_commit=plan_commit, arms=[asdict(spec) for spec in arms])
+    return plan
+
+
+def run_gate(root, blocks, seed_set, registration, commit, workers, *, arms=CAP_ARMS, label="gate",
+             plan_commit=None, paired_rounds=False):
     root.mkdir(parents=True, exist_ok=True)
     manifest = root / "plan.json"
-    plan = {"registration_commit": commit, "seed_set": seed_set, "blocks": [asdict(block) for block in blocks]}
-    with _exclusive_run(root / "gate.lock"):
+    plan = run_manifest(blocks, seed_set, commit, arms, plan_commit)
+    with _exclusive_run(root / f"{label}.lock"):
         if manifest.exists() and _read(manifest) != plan:
             raise ValueError("scratch directory already belongs to a different plan")
         if (root / "status.json").exists() and _read(root / "status.json")["finished"]:
@@ -175,12 +204,13 @@ def run_gate(root, blocks, seed_set, registration, commit, workers):
             _save_summary(started_path, time())
         _save_summary(root / "pid.json", os.getpid())
         started = _read(started_path)
-        log = root / "gate.log"
-        _say(f"gate start PID {os.getpid()} seed set {seed_set} registration {commit} workers {workers}", log)
-        return _supervise(root, blocks, seed_set, registration, commit, workers, started, log)
+        log = root / f"{label}.log"
+        _say(f"{label} start PID {os.getpid()} seed set {seed_set} revision {plan_commit or commit} workers {workers}", log)
+        return _supervise(root, blocks, seed_set, registration, commit, workers, started, log, arms, label, paired_rounds)
 
 
-def _supervise(root, blocks, seed_set, registration, commit, workers, started, log):
+def _supervise(root, blocks, seed_set, registration, commit, workers, started, log, arms=CAP_ARMS,
+               label="gate", paired_rounds=False):
     context = get_context("spawn")
     # Interleave opponents for comparable observation windows in progress updates.
     pending = sorted(blocks, key=lambda block: (block.index, block.opponent))
@@ -188,13 +218,15 @@ def _supervise(root, blocks, seed_set, registration, commit, workers, started, l
     last_arms = -1
     while pending or active:
         while pending and len(active) < workers:
+            if paired_rounds and any(block.index < pending[0].index for _, block, _ in active.values()):
+                break
             block = pending.pop(0)
             directory = _block_path(root, block)
             directory.mkdir(parents=True, exist_ok=True)
             crashes = directory / "worker-crashes.json"
             if crashes.exists() and len(_read(crashes)) >= 2:
                 continue
-            process = context.Process(target=_run_block, args=(root, block, seed_set, registration))
+            process = context.Process(target=_run_block, args=(root, block, seed_set, registration, arms))
             process.start()
             active[process.sentinel] = (process, block, crashes)
         completed = wait(list(active), timeout=60) if active else []
@@ -210,12 +242,12 @@ def _supervise(root, blocks, seed_set, registration, commit, workers, started, l
                 if len(attempts) < 2:
                     pending.insert(0, block)
             process.close()
-        status = _status(root, blocks, seed_set, commit, active or pending, time() - started)
-        arms = sum(row["blocks"] for group in status["opponents"].values() for row in group.values())
-        if completed or arms != last_arms:
-            last_arms = arms
-            _say(f"gate progress {status['complete_blocks']}/{len(blocks)} matched blocks, "
-                 f"{arms}/{len(blocks) * len(ARMS)} arms and {len(status['integrity_errors'])} integrity errors", log)
+        status = _status(root, blocks, seed_set, commit, active or pending, time() - started, arms)
+        done = sum(row["blocks"] for group in status["opponents"].values() for row in group.values())
+        if completed or done != last_arms:
+            last_arms = done
+            _say(f"{label} progress {status['complete_blocks']}/{len(blocks)} matched blocks, "
+                 f"{done}/{len(blocks) * len(arms)} arms and {len(status['integrity_errors'])} integrity errors", log)
     return status
 
 
