@@ -65,8 +65,13 @@ API to restore the earlier, uncapped weights.
 The December 4 development study is running on matched simulator deals.
 It compares using all saved hands, starting each session with a fresh
 profile, keeping only the last 120 or 240 hands, and giving saved reads
-less weight. At the morning handoff, six of eight blocks had been
-verified. The results will guide the next holdout test.
+less weight. All eight blocks finished cleanly (46,080 hands). On
+these development deals, less memory did better: fresh profiles each
+session gained 66.10 bb/100 [+19.16, +117.67] over using all saved
+hands, and keeping only the last 120 hands gained 39.52 [+8.62, +75.21].
+This is not yet a strength claim; a registered holdout test would be
+needed before changing the Coach default.
+[Study results](autopilot/overnight/memory-study-result-2026-12-04.md)
 [Study plan](autopilot/memory-study-plan-2026-12-04.md) ·
 [Study status](autopilot/overnight/progress-2026-12-04.md)
 
