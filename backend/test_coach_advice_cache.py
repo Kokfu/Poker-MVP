@@ -11,7 +11,7 @@ import pytest
 
 from coach import solve_disk
 from coach.advisor import _SOLVES, CoachAdvisor
-from coach.service import _PROFILES, advise, log_hand, spot_to_dict
+from coach.service import _PROFILES, advise, display_profile_for, log_hand, spot_to_dict
 from coach.store import HandStore
 from main import app
 from solver.bot import _PREFLOP_CACHE, SolverBot
@@ -139,6 +139,57 @@ def test_capped_coach_default_differs_from_confidence_opt_out_and_uses_separate_
     assert weighting_calls == cold_solves
 
 
+def test_coach_profile_window_changes_style_reads_and_separates_solves(monkeypatch, tmp_path):
+    from test_coach_learning import FACING_BET, simulated_spots
+
+    store = HandStore(tmp_path / "window.sqlite")
+    opponent = "Changed style"
+    for style in ("aggressive", "tight"):
+        for hand in simulated_spots(style, 120):
+            store.add(opponent, spot_to_dict(hand))
+
+    solve = SolverBot._solve
+    calls = []
+
+    def counted(self, *args, **kwargs):
+        calls.append(self.profile_window)
+        return solve(self, *args, **kwargs)
+
+    memory = ExactCache(12)
+    monkeypatch.setattr("coach.advisor._SOLVES", memory)
+    monkeypatch.setattr(SolverBot, "_solve", counted)
+    monkeypatch.setenv("POKER_COACH_SOLVE_CACHE", "1")
+    monkeypatch.setenv("POKER_COACH_SOLVE_DISK_CACHE", "1")
+    monkeypatch.delenv("POKER_COACH_PROFILE_WINDOW", raising=False)
+
+    def advice(window):
+        if window is None:
+            monkeypatch.delenv("POKER_COACH_PROFILE_WINDOW", raising=False)
+        else:
+            monkeypatch.setenv("POKER_COACH_PROFILE_WINDOW", str(window))
+        result = advise(FACING_BET, opponent, store=store, seed=1)
+        return result["advice"], result["explanation"]["probabilities"], result["opponent_profile"]["hands_observed"]
+
+    display = display_profile_for(store, opponent)
+    full = advice(None)
+    recent = advice(120)
+    assert recent[0] != full[0]
+    assert recent[1] != full[1]
+    assert (full[2], recent[2]) == (240, 120)
+    assert display_profile_for(store, opponent) == {**display, "advice_window": 120}
+    assert display["recent_play"]["hands_observed"] == 50
+    assert advice(240) == full  # Identical profile evidence still uses its own cache entry.
+    assert set(calls) == {None, 120, 240}
+    cold_calls = calls.copy()
+
+    for _ in range(2):
+        assert advice(None) == full
+        assert advice(120) == recent
+        assert advice(240) == full
+        assert calls == cold_calls
+        memory.clear()  # The next requests must find the same distinct entries on disk.
+
+
 def test_disk_advice_survives_memory_eviction_and_disposable_cache_damage(monkeypatch, tmp_path):
     store = HandStore(tmp_path / "reference.sqlite")
     cache = tmp_path / "reference.exact-solves.sqlite"
@@ -202,6 +253,14 @@ def test_locked_preflop_disk_policy_matches_after_memory_eviction(monkeypatch, t
         advisor.lock_weighting = "confidence"
         np.testing.assert_array_equal(advisor._preflop_policy(100, 0, initial)(root), expected)
         assert calls == [("confidence", initial), ("confidence", changed), ("capped", initial)]
+
+        advisor.profile_window = 120
+        np.testing.assert_array_equal(advisor._preflop_policy(100, 0, initial)(root), expected)
+        assert len(calls) == 4
+        np.testing.assert_array_equal(advisor._preflop_policy(100, 0, initial)(root), expected)
+        _PREFLOP_CACHE.clear()
+        np.testing.assert_array_equal(advisor._preflop_policy(100, 0, initial)(root), expected)
+        assert len(calls) == 4
     finally:
         _PREFLOP_CACHE.clear()
 

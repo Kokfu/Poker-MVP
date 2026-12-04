@@ -152,13 +152,19 @@ def _play_sessions(config: DuplicateConfig, strategy: str, opponent: str, start:
     for strategy_seat in ("a", "b"):
         strategy_bot = _bot(strategy, start, "strategy", config.equity_iterations)
         opponent_bot = _bot(opponent, start, "opponent", config.equity_iterations)
-        if research.cap:
+        if research.weights is not None:
+            strategy_bot.lock_weighting = research.weights
+        elif research.cap:
             strategy_bot.lock_weighting = "capped"
         seats = (strategy_bot, opponent_bot) if strategy_seat == "a" else (opponent_bot, strategy_bot)
-        if learning is None:
+        profile = learning[strategy_seat] if learning is not None else None
+        if profile is None and research.window is not None:
+            from .agent_profiles import OrientationProfile
+
+            profile = OrientationProfile()
+        if profile is None:
             models = {seat: OpponentModel(seat) for seat in ("a", "b")}
         else:
-            profile = learning[strategy_seat]
             models = profile.models
             for seat, bot in zip(("a", "b"), seats):
                 if hasattr(bot, "showdown_model"):
@@ -166,7 +172,7 @@ def _play_sessions(config: DuplicateConfig, strategy: str, opponent: str, start:
                         bot.showdown_model = profile.showdowns[seat]
                     else:
                         profile.showdowns[seat] = bot.showdown_model
-        sides[strategy_seat] = {"seats": seats, "models": models,
+        sides[strategy_seat] = {"seats": seats, "models": models, "profile": profile,
                                 "net": 0, "illegal": 0, "fallback": 0, "deals": []}
     for index in range(config.session_hands):
         seed = start + index
@@ -189,9 +195,13 @@ def _play_sessions(config: DuplicateConfig, strategy: str, opponent: str, start:
             net_a = result["stacks"]["a"] - config.starting_stack
             net_b = result["stacks"]["b"] - config.starting_stack
             _validate_history_and_conservation(result["history"], net_a, net_b)
-            models["a"].update(result["history"])
-            models["b"].update(result["history"])
-            notify_completed_hand(side["seats"], result["history"])
+            if research.window is None:
+                for model in models.values():
+                    model.update(result["history"])
+                notify_completed_hand(side["seats"], result["history"])
+            else:
+                side["profile"].observe_window(result["history"], side["seats"], notify_completed_hand,
+                                               research.window, strategy_seat)
             side["net"] += net_a if strategy_seat == "a" else net_b
             side["illegal"] += result["illegal_actions"]
             side["fallback"] += len(result["illegal_diagnostics"])

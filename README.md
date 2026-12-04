@@ -44,8 +44,8 @@ Showdown cards you enter help it estimate how closely bets and calls
 track hand strength. The opponent profile shows each observed rate and
 its sample size over the last 50 hands and over all saved hands. It says
 **Changed recently** when each column has at least 15 chances and the
-rates differ by more than 15 percentage points. Advice uses all saved
-hands.
+rates differ by more than 15 percentage points. By default, advice uses
+all saved hands.
 
 In offline development games with the same deals, carrying profiles
 between sessions cost 126 bb/100 against expert and 100 bb/100 against
@@ -55,12 +55,31 @@ with fresh profiles remain inconclusive for the cap.
 [Opponent learning results](autopilot/overnight/learning-verdict-2026-12-01.md)
 
 On fresh simulator deals, capped weighting passed the registered test
-against the current cumulative weighting. The pooled gain was 63.44 bb/100
-with a 95% interval of +30.11 to +97.33. The secondary comparison favored
+against the earlier uncapped weighting on cumulative profiles. The pooled
+gain was 63.44 bb/100 with a 95% interval of +30.11 to +97.33. The secondary comparison favored
 fresh profiles in the pool. Since 2026-12-03 the Coach uses capped weighting
 by default. Set `POKER_COACH_LOCK_WEIGHTING=confidence` before starting the
 API to restore the earlier, uncapped weights.
 [Capped-lock holdout results](autopilot/overnight/cap-gate-result-2026-12-02.md)
+
+The December 4 development study is running on matched simulator deals.
+It compares using all saved hands, starting each session with a fresh
+profile, keeping only the last 120 or 240 hands, and giving saved reads
+less weight. All eight blocks finished cleanly (46,080 hands). On
+these development deals, less memory did better: fresh profiles each
+session gained 66.10 bb/100 [+19.16, +117.67] over using all saved
+hands, and keeping only the last 120 hands gained 39.52 [+8.62, +75.21].
+This is not yet a strength claim; a registered holdout test would be
+needed before changing the Coach default.
+[Study results](autopilot/overnight/memory-study-result-2026-12-04.md)
+[Study plan](autopilot/memory-study-plan-2026-12-04.md) ·
+[Study status](autopilot/overnight/progress-2026-12-04.md)
+
+For local testing, set `POKER_COACH_PROFILE_WINDOW` to a positive number
+of hands before starting the API. Coach advice then uses that many of
+the opponent's most recent saved hands. Leave it unset to use all saved
+hands. The profile panel still shows the last 50 hands and the all-time
+rates.
 
 In the 24-per-street cold-advice repeat, 95% of flop, turn and river
 requests finished within 1.14, 1.80 and 2.28 seconds, respectively.

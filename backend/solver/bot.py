@@ -233,6 +233,7 @@ class SolverBot(PokerBot):
     # the pot exploitable inside the abstraction, 100 iterations about 0.3%.
     exploit = False
     lock_weighting = "confidence"  # or "evidence" (see solver.exploit._weight)
+    profile_window: int | None = None
     pool_streets = False  # partial pooling of postflop reads across streets
     gated_locks = False  # deviation-gated locking (DESIGN_OPPONENT_MODEL.md, proposal A); off = today's behaviour
     sized_reads = False  # bet-size-conditioned reads (DESIGN_OPPONENT_MODEL.md, proposal B); off = today's behaviour
@@ -508,14 +509,20 @@ class SolverBot(PokerBot):
         solver = RangeSolver(tree, (counts, counts), class_d, class_w, locks=locks)
         return solver.solve(iterations).average
 
+    def _solve_cache_key(self, key: tuple) -> tuple:
+        if self.profile_window is not None:
+            return (*key, ("profile_window", self.profile_window))
+        return key
+
     def _preflop_policy(self, depth: int, opponent: int, locks: dict):
         """Node -> (actions, 1326) strategy: the chart, or a locked re-solve."""
         if not locks:
             return lambda node: self.charts.strategy(depth, node)
         tree = self.charts.trees[depth]
-        key = (tree, opponent, self.exact_preflop_cache, self.lock_weighting if self.exact_preflop_cache else None,
-               locks_key(locks, exact=self.exact_preflop_cache),
-               PREFLOP_LOCKED_ITERATIONS)
+        key = self._solve_cache_key((
+            tree, opponent, self.exact_preflop_cache, self.lock_weighting if self.exact_preflop_cache else None,
+            locks_key(locks, exact=self.exact_preflop_cache), PREFLOP_LOCKED_ITERATIONS,
+        ))
         leader = waiter = None
         with _PREFLOP_CACHE_LOCK:
             policy = _PREFLOP_CACHE.get(key)
