@@ -69,7 +69,7 @@ def test_coach_preflop_advice_is_legal_normalized_and_reproducible(depth, monkey
     reads = replace(snapshot, hands_observed=reads.hands_observed, classification=reads.classification,
                     statistics={**snapshot.statistics, **statistics})
     model = SimpleNamespace(hands_observed=reads.hands_observed, snapshot=lambda: reads)
-    monkeypatch.setattr("coach.service.profile_for", lambda *args: model)
+    monkeypatch.setattr("coach.service.profile_for", lambda *args, **kwargs: model)
     monkeypatch.setattr(AdaptiveSolverBot, "_strength_correlation", lambda self: correlation)
     button = Spot(hero_cards=["Jc", "9d"], hero_stack=100 * depth, villain_stack=100 * depth)
     big_blind = replace(button, hero_position="big_blind", actions=[SpotAction("villain", "raise", 250)])
