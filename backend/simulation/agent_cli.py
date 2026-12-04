@@ -266,10 +266,17 @@ def run_sessions(output: Path, name: str, opponent: str, config: DuplicateConfig
             raise ValueError("opening weights are only available for development runs without a common opening")
         CarryoverResearch(weights=opening_weights)
     if config.seed_set == "holdout":
-        from .cap_gate_plan import authorize_arm
+        from . import window_gate
 
-        registration_commit = authorize_arm(registration, config, opponent, name, profile_dir, research)
-        common_opening = name == "cap"
+        if registration is not None and Path(registration).name == Path(window_gate.REGISTRATION).name:
+            registration_commit = window_gate.authorize_arm(registration, config, opponent, name, profile_dir,
+                                                            research)
+            common_opening = False
+        else:
+            from .cap_gate_plan import authorize_arm
+
+            registration_commit = authorize_arm(registration, config, opponent, name, profile_dir, research)
+            common_opening = name == "cap"
     elif registration is not None:
         raise ValueError("--registration requires holdout deals")
     if common_opening and research != CarryoverResearch(cap=True):
