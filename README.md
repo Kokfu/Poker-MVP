@@ -91,6 +91,23 @@ advice uses all saved hands.
 [Gate registration](autopilot/prereg-window-120.md) ·
 [Gate status](autopilot/overnight/progress-2026-12-05.md)
 
+Most of the December 4 gap did not hold up on fresh deals, so a smaller
+follow-up started on December 5, on development deals only. "Fresh
+profiles each session" changes two things at once: the solver forgets
+what it learned about the opponent, and the simulated opponent forgets
+what it learned about the solver. Only the first is something the Coach
+could copy, because a real opponent's memory cannot be reset. The
+follow-up resets each side on its own, and also tries keeping only the
+last 60 hands. A further holdout test is worth running only if
+the solver forgetting its own read gains at least 30 bb/100 with a 95%
+lower bound above zero, and neither opponent loses more than 30 bb/100.
+The bar is high because the December 4 estimates roughly halved or
+vanished on fresh deals. Otherwise the plan is to stop tuning opponent
+memory. The study is still running, so there are no results yet. It
+makes no strength claim, and the Coach default is unchanged.
+[Follow-up plan](autopilot/memory-followup-plan-2026-12-06.md) ·
+[Follow-up status](autopilot/overnight/progress-2026-12-06.md)
+
 For local testing, set `POKER_COACH_PROFILE_WINDOW` to a positive number
 of hands before starting the API. Coach advice then uses that many of
 the opponent's most recent saved hands. Leave it unset to use all saved
