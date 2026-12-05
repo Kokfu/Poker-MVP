@@ -75,14 +75,19 @@ needed before changing the Coach default.
 [Study plan](autopilot/memory-study-plan-2026-12-04.md) ·
 [Study status](autopilot/overnight/progress-2026-12-04.md)
 
-That registered holdout test is now running. It compares keeping only
-each opponent's last 120 hands against using all saved hands, on fresh
+That registered holdout test then ran. It compared keeping only each
+opponent's last 120 hands against using all saved hands, on fresh
 simulator deals that no earlier test used, with fresh profiles each
 session as a side comparison. The rules for passing were written down
-and committed before it started. It plays 46,080 hands and needs about
-16 hours on one worker, so it ends on December 5. Whatever the result,
-the Coach default stays the same: advice uses all saved hands until the
-owner decides otherwise.
+and committed before it started. It finished on December 5: all 16
+blocks were clean (46,080 hands), and the result is a **FAIL** under
+the registered rule. Over sessions 2–8, keeping the last 120 hands
+scored +19.55 bb/100 against using all saved hands, with a 95% interval
+of [−8.83, +50.31] (expert +29.90 [−14.98, +79.53], range expert +9.19
+[−26.87, +43.05]). The interval includes zero, so this test does not
+show that a 120-hand window helps. The Coach default is unchanged:
+advice uses all saved hands.
+[Gate result](autopilot/overnight/window-gate-result-2026-12-05.md) ·
 [Gate registration](autopilot/prereg-window-120.md) ·
 [Gate status](autopilot/overnight/progress-2026-12-05.md)
 
