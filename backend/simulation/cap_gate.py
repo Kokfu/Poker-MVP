@@ -141,6 +141,8 @@ def block_evidence(root, block, seed_set, commit, arms=CAP_ARMS, parity=()):
             raise ValueError("arm evidence does not cover the full schedule")
         if spec.persistent:
             retained = min(config.pairs * config.session_hands, spec.research.window or config.pairs * config.session_hands)
+            if spec.research.agent_reset:
+                retained = config.session_hands
             if report["profile_hands"]["final"] != dict.fromkeys(("a", "b"), retained):
                 raise ValueError("final counts do not match the arm's profile history")
         first.append(_first_pair(directory, block, spec))

@@ -285,6 +285,8 @@ def run_sessions(output: Path, name: str, opponent: str, config: DuplicateConfig
         raise ValueError("a common opening requires cumulative profiles")
     if research.decay and profile_dir is None:
         raise ValueError("--decay requires --profile-dir")
+    if (research.agent_reset or research.opponent_reset) and profile_dir is None:
+        raise ValueError("session resets require a profile directory")
     if research and config.session_hands < 2:
         raise ValueError("carryover research requires at least two hands per session")
     if research.disable_opponent_read and opponent != "expert":

@@ -158,6 +158,16 @@ def _play_sessions(config: DuplicateConfig, strategy: str, opponent: str, start:
             strategy_bot.lock_weighting = "capped"
         seats = (strategy_bot, opponent_bot) if strategy_seat == "a" else (opponent_bot, strategy_bot)
         profile = learning[strategy_seat] if learning is not None else None
+        if profile is not None and (research.agent_reset or research.opponent_reset):
+            # Each session starts by forgetting one side's read. The agent's read is the model of
+            # the opponent seat plus the agent's showdown model; the opposing bot's read is the
+            # model of the agent's seat plus any showdown model the opposing bot keeps.
+            opponent_seat = "b" if strategy_seat == "a" else "a"
+            for reset, observed, observer in ((research.agent_reset, opponent_seat, strategy_seat),
+                                              (research.opponent_reset, strategy_seat, opponent_seat)):
+                if reset:
+                    profile.models[observed] = OpponentModel(observed)
+                    profile.showdowns.pop(observer, None)
         if profile is None and research.window is not None:
             from .agent_profiles import OrientationProfile
 
