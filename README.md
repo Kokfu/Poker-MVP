@@ -62,8 +62,8 @@ by default. Set `POKER_COACH_LOCK_WEIGHTING=confidence` before starting the
 API to restore the earlier, uncapped weights.
 [Capped-lock holdout results](autopilot/overnight/cap-gate-result-2026-12-02.md)
 
-The December 4 development study is running on matched simulator deals.
-It compares using all saved hands, starting each session with a fresh
+The December 4 development study ran on matched simulator deals.
+It compared using all saved hands, starting each session with a fresh
 profile, keeping only the last 120 or 240 hands, and giving saved reads
 less weight. All eight blocks finished cleanly (46,080 hands). On
 these development deals, less memory did better: fresh profiles each
@@ -74,6 +74,22 @@ needed before changing the Coach default.
 [Study results](autopilot/overnight/memory-study-result-2026-12-04.md)
 [Study plan](autopilot/memory-study-plan-2026-12-04.md) ·
 [Study status](autopilot/overnight/progress-2026-12-04.md)
+
+That registered holdout test then ran. It compared keeping only each
+opponent's last 120 hands against using all saved hands, on fresh
+simulator deals that no earlier test used, with fresh profiles each
+session as a side comparison. The rules for passing were written down
+and committed before it started. It finished on December 5: all 16
+blocks were clean (46,080 hands), and the result is a **FAIL** under
+the registered rule. Over sessions 2–8, keeping the last 120 hands
+scored +19.55 bb/100 against using all saved hands, with a 95% interval
+of [−8.83, +50.31] (expert +29.90 [−14.98, +79.53], range expert +9.19
+[−26.87, +43.05]). The interval includes zero, so this test does not
+show that a 120-hand window helps. The Coach default is unchanged:
+advice uses all saved hands.
+[Gate result](autopilot/overnight/window-gate-result-2026-12-05.md) ·
+[Gate registration](autopilot/prereg-window-120.md) ·
+[Gate status](autopilot/overnight/progress-2026-12-05.md)
 
 For local testing, set `POKER_COACH_PROFILE_WINDOW` to a positive number
 of hands before starting the API. Coach advice then uses that many of

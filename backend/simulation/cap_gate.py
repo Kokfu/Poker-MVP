@@ -93,18 +93,28 @@ def _run_block(root, block, seed_set, registration, arms=CAP_ARMS):
             sleep(2)
 
 
-def _first_pair(directory, block, spec):
+def _session_record(directory, block, spec, index=0):
+    """Return the saved record of the zero-based session `index` for one arm."""
     if not spec.persistent:
         with (directory / f"{spec.name}.jsonl").open(encoding="utf-8") as ledger:
             next(ledger)
+            for _ in range(index):
+                next(ledger)
             pair = json.loads(next(ledger))
         pair.pop("session")
         return pair
-    return _read(directory / "profiles" / f"{block.opponent}.profile.json")["runs"][spec.name]["sessions"][0]
+    return _read(directory / "profiles" / f"{block.opponent}.profile.json")["runs"][spec.name]["sessions"][index]
 
 
-def block_evidence(root, block, seed_set, commit, arms=CAP_ARMS):
-    """Verify arm metadata and return its completed matched rows, if available."""
+def _first_pair(directory, block, spec):
+    return _session_record(directory, block, spec)
+
+
+def block_evidence(root, block, seed_set, commit, arms=CAP_ARMS, parity=()):
+    """Verify arm metadata and return its completed matched rows, if available.
+
+    `parity` lists extra (sessions, arm names) requirements: those arms must have
+    identical records in each of the first `sessions` sessions."""
     reports = {}
     first = []
     config = block.config(seed_set)
@@ -137,10 +147,16 @@ def block_evidence(root, block, seed_set, commit, arms=CAP_ARMS):
         reports[arm] = report
     if any(record != first[0] for record in first[1:]):
         raise ValueError("first-session outcomes differ across arms")
+    specs = {spec.name: spec for spec in arms}
+    for sessions, names in parity:
+        for index in range(sessions):
+            records = [_session_record(_arm_path(root, block, name), block, specs[name], index) for name in names]
+            if any(record != records[0] for record in records[1:]):
+                raise ValueError(f"session-{index + 1} outcomes differ across {', '.join(names)}")
     return reports
 
 
-def _status(root, blocks, seed_set, commit, pending, elapsed, arms=CAP_ARMS):
+def _status(root, blocks, seed_set, commit, pending, elapsed, arms=CAP_ARMS, parity=()):
     opponents = {opponent: {arm: {"blocks": 0, "hands": 0, "failed": 0,
                                 **dict.fromkeys(DIAGNOSTICS, 0)} for arm in (spec.name for spec in arms)}
                  for opponent in OPPONENTS}
@@ -168,7 +184,7 @@ def _status(root, blocks, seed_set, commit, pending, elapsed, arms=CAP_ARMS):
                 if failures.exists() and any("deal mismatch" in error for error in _read(failures)):
                     totals["deal_mismatches"] += 1
         try:
-            complete += block_evidence(root, block, seed_set, commit, arms) is not None
+            complete += block_evidence(root, block, seed_set, commit, arms, parity) is not None
         except (OSError, ValueError, KeyError, IndexError, StopIteration) as error:
             errors.append(f"{block.opponent} block {block.index}: {error}")
     report = {"registration_commit": commit, "seed_set": seed_set, "complete_blocks": complete,
@@ -186,7 +202,7 @@ def run_manifest(blocks, seed_set, commit, arms, plan_commit):
 
 
 def run_gate(root, blocks, seed_set, registration, commit, workers, *, arms=CAP_ARMS, label="gate",
-             plan_commit=None, paired_rounds=False):
+             plan_commit=None, paired_rounds=False, parity=()):
     root.mkdir(parents=True, exist_ok=True)
     manifest = root / "plan.json"
     plan = run_manifest(blocks, seed_set, commit, arms, plan_commit)
@@ -206,11 +222,12 @@ def run_gate(root, blocks, seed_set, registration, commit, workers, *, arms=CAP_
         started = _read(started_path)
         log = root / f"{label}.log"
         _say(f"{label} start PID {os.getpid()} seed set {seed_set} revision {plan_commit or commit} workers {workers}", log)
-        return _supervise(root, blocks, seed_set, registration, commit, workers, started, log, arms, label, paired_rounds)
+        return _supervise(root, blocks, seed_set, registration, commit, workers, started, log, arms, label,
+                          paired_rounds, parity)
 
 
 def _supervise(root, blocks, seed_set, registration, commit, workers, started, log, arms=CAP_ARMS,
-               label="gate", paired_rounds=False):
+               label="gate", paired_rounds=False, parity=()):
     context = get_context("spawn")
     # Interleave opponents for comparable observation windows in progress updates.
     pending = sorted(blocks, key=lambda block: (block.index, block.opponent))
@@ -242,7 +259,7 @@ def _supervise(root, blocks, seed_set, registration, commit, workers, started, l
                 if len(attempts) < 2:
                     pending.insert(0, block)
             process.close()
-        status = _status(root, blocks, seed_set, commit, active or pending, time() - started, arms)
+        status = _status(root, blocks, seed_set, commit, active or pending, time() - started, arms, parity)
         done = sum(row["blocks"] for group in status["opponents"].values() for row in group.values())
         if completed or done != last_arms:
             last_arms = done
