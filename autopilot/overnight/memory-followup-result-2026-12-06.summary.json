@@ -1,0 +1,669 @@
+{
+  "complete_blocks": 8,
+  "contrasts": {
+    "agent_reset_minus_capped_all": {
+      "2\u20134": {
+        "expert": {
+          "bb_per_100": 71.62430555555555,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -47.487500000000004,
+            "upper": 229.74861111111113
+          }
+        },
+        "pooled": {
+          "bb_per_100": 50.50138888888888,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -22.65920138888887,
+            "upper": 134.984375
+          }
+        },
+        "range_expert": {
+          "bb_per_100": 29.378472222222218,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -31.447916666666668,
+            "upper": 125.69166666666666
+          }
+        }
+      },
+      "2\u20138": {
+        "expert": {
+          "bb_per_100": 27.885119047619053,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -1.8839285714285632,
+            "upper": 66.50565476190478
+          }
+        },
+        "pooled": {
+          "bb_per_100": 10.910714285714286,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -19.34925595238095,
+            "upper": 37.19328124999993
+          }
+        },
+        "range_expert": {
+          "bb_per_100": -6.063690476190479,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -57.58095238095239,
+            "upper": 32.51904761904762
+          }
+        }
+      },
+      "5\u20138": {
+        "expert": {
+          "bb_per_100": -4.919270833333326,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -55.926562499999996,
+            "upper": 42.65000000000001
+          }
+        },
+        "pooled": {
+          "bb_per_100": -18.782291666666666,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -67.59756510416666,
+            "upper": 35.38802083333334
+          }
+        },
+        "range_expert": {
+          "bb_per_100": -32.6453125,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -112.50625,
+            "upper": 57.17552083333334
+          }
+        }
+      }
+    },
+    "agent_side": {
+      "2\u20134": {
+        "expert": {
+          "bb_per_100": 64.96805555555555,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -47.487500000000004,
+            "upper": 223.09236111111113
+          }
+        },
+        "pooled": {
+          "bb_per_100": 44.85972222222222,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -29.4359375,
+            "upper": 132.27447916666665
+          }
+        },
+        "range_expert": {
+          "bb_per_100": 24.75138888888889,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -57.79895833333333,
+            "upper": 130.3190972222222
+          }
+        }
+      },
+      "2\u20138": {
+        "expert": {
+          "bb_per_100": 28.33839285714286,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -1.571428571428564,
+            "upper": 66.80267857142857
+          }
+        },
+        "pooled": {
+          "bb_per_100": 11.285863095238097,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -13.69654017857142,
+            "upper": 34.25299107142853
+          }
+        },
+        "range_expert": {
+          "bb_per_100": -5.766666666666666,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -42.21339285714285,
+            "upper": 25.21428571428571
+          }
+        }
+      },
+      "5\u20138": {
+        "expert": {
+          "bb_per_100": 0.8661458333333405,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -50.41458333333333,
+            "upper": 52.40468750000002
+          }
+        },
+        "pooled": {
+          "bb_per_100": -13.894531249999996,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -59.13758789062499,
+            "upper": 36.001432291666674
+          }
+        },
+        "range_expert": {
+          "bb_per_100": -28.655208333333334,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -96.18385416666666,
+            "upper": 53.14140625
+          }
+        }
+      }
+    },
+    "fresh_capped_minus_capped_all": {
+      "2\u20134": {
+        "expert": {
+          "bb_per_100": 59.65069444444445,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -47.487500000000004,
+            "upper": 217.775
+          }
+        },
+        "pooled": {
+          "bb_per_100": 48.52881944444444,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -20.29709201388889,
+            "upper": 129.12075520833332
+          }
+        },
+        "range_expert": {
+          "bb_per_100": 37.406944444444434,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -14.777083333333339,
+            "upper": 129.1048611111111
+          }
+        }
+      },
+      "2\u20138": {
+        "expert": {
+          "bb_per_100": 24.33601190476191,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -6.418154761904761,
+            "upper": 63.68988095238096
+          }
+        },
+        "pooled": {
+          "bb_per_100": 8.582440476190477,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -22.05978794642856,
+            "upper": 36.588735119047584
+          }
+        },
+        "range_expert": {
+          "bb_per_100": -7.171130952380954,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -55.976488095238096,
+            "upper": 36.175
+          }
+        }
+      },
+      "5\u20138": {
+        "expert": {
+          "bb_per_100": -2.149999999999996,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -51.873958333333334,
+            "upper": 52.28958333333335
+          }
+        },
+        "pooled": {
+          "bb_per_100": -21.377343749999998,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -65.97878906249996,
+            "upper": 24.87369791666667
+          }
+        },
+        "range_expert": {
+          "bb_per_100": -40.6046875,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -108.69895833333332,
+            "upper": 36.078645833333326
+          }
+        }
+      }
+    },
+    "interaction": {
+      "2\u20134": {
+        "expert": {
+          "bb_per_100": -13.312499999999993,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -39.93749999999999,
+            "upper": 1.0658141036401503e-14
+          }
+        },
+        "pooled": {
+          "bb_per_100": -11.283333333333331,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -33.0165972222222,
+            "upper": 8.08366319444442
+          }
+        },
+        "range_expert": {
+          "bb_per_100": -9.25416666666667,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -52.23125000000002,
+            "upper": 23.527083333333337
+          }
+        }
+      },
+      "2\u20138": {
+        "expert": {
+          "bb_per_100": 0.9065476190476236,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -7.21488095238095,
+            "upper": 8.746428571428577
+          }
+        },
+        "pooled": {
+          "bb_per_100": 0.7502976190476205,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -14.601785714285713,
+            "upper": 15.963906249999988
+          }
+        },
+        "range_expert": {
+          "bb_per_100": 0.5940476190476174,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -26.9952380952381,
+            "upper": 28.597619047619048
+          }
+        }
+      },
+      "5\u20138": {
+        "expert": {
+          "bb_per_100": 11.570833333333336,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -9.11041666666666,
+            "upper": 33.071875
+          }
+        },
+        "pooled": {
+          "bb_per_100": 9.775520833333335,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -7.388352864583323,
+            "upper": 27.967187499999994
+          }
+        },
+        "range_expert": {
+          "bb_per_100": 7.980208333333334,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -16.919270833333325,
+            "upper": 32.64479166666666
+          }
+        }
+      }
+    },
+    "opponent_reset_minus_capped_all": {
+      "2\u20134": {
+        "expert": {
+          "bb_per_100": 1.3388888888888897,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": 0.0,
+            "upper": 4.016666666666669
+          }
+        },
+        "pooled": {
+          "bb_per_100": 9.31076388888889,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -12.847222222222229,
+            "upper": 40.11006944444445
+          }
+        },
+        "range_expert": {
+          "bb_per_100": 17.28263888888889,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -27.033333333333346,
+            "upper": 78.88125000000001
+          }
+        }
+      },
+      "2\u20138": {
+        "expert": {
+          "bb_per_100": -4.4556547619047615,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -10.229464285714286,
+            "upper": 0.0
+          }
+        },
+        "pooled": {
+          "bb_per_100": -3.078571428571428,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -17.95625,
+            "upper": 10.436502976190441
+          }
+        },
+        "range_expert": {
+          "bb_per_100": -1.701488095238094,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -31.98422619047619,
+            "upper": 25.84285714285715
+          }
+        }
+      },
+      "5\u20138": {
+        "expert": {
+          "bb_per_100": -8.8015625,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -20.914062500000004,
+            "upper": 0.0
+          }
+        },
+        "pooled": {
+          "bb_per_100": -12.370572916666665,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -24.532747395833326,
+            "upper": -1.8690104166666672
+          }
+        },
+        "range_expert": {
+          "bb_per_100": -15.939583333333331,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -36.6046875,
+            "upper": 1.8145833333333332
+          }
+        }
+      }
+    },
+    "opponent_side": {
+      "2\u20134": {
+        "expert": {
+          "bb_per_100": -5.317361111111109,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -15.952083333333327,
+            "upper": 0.0
+          }
+        },
+        "pooled": {
+          "bb_per_100": 3.6690972222222213,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -10.403398437499998,
+            "upper": 23.720138888888886
+          }
+        },
+        "range_expert": {
+          "bb_per_100": 12.655555555555551,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -15.034375000000004,
+            "upper": 52.530208333333334
+          }
+        }
+      },
+      "2\u20138": {
+        "expert": {
+          "bb_per_100": -4.0023809523809515,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -9.338392857142855,
+            "upper": 0.8238095238095252
+          }
+        },
+        "pooled": {
+          "bb_per_100": -2.703422619047619,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -10.648452380952381,
+            "upper": 4.386402529761898
+          }
+        },
+        "range_expert": {
+          "bb_per_100": -1.4044642857142864,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -15.189880952380953,
+            "upper": 10.960714285714285
+          }
+        }
+      },
+      "5\u20138": {
+        "expert": {
+          "bb_per_100": -3.0161458333333324,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -7.473958333333334,
+            "upper": 1.441666666666669
+          }
+        },
+        "pooled": {
+          "bb_per_100": -7.4828125,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -14.820312499999998,
+            "upper": 1.017838541666668
+          }
+        },
+        "range_expert": {
+          "bb_per_100": -11.949479166666666,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -25.51770833333333,
+            "upper": 2.774218750000002
+          }
+        }
+      }
+    },
+    "window_60_minus_capped_all": {
+      "2\u20134": {
+        "expert": {
+          "bb_per_100": 38.59375,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -54.77638888888888,
+            "upper": 132.72152777777777
+          }
+        },
+        "pooled": {
+          "bb_per_100": 50.76041666666666,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": 3.5264756944444597,
+            "upper": 100.5381163194444
+          }
+        },
+        "range_expert": {
+          "bb_per_100": 62.92708333333332,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": 12.04861111111111,
+            "upper": 108.39027777777775
+          }
+        }
+      },
+      "2\u20138": {
+        "expert": {
+          "bb_per_100": 23.62886904761905,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -43.49345238095238,
+            "upper": 105.56101190476191
+          }
+        },
+        "pooled": {
+          "bb_per_100": 12.523065476190476,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -20.98832961309524,
+            "upper": 51.713627232142855
+          }
+        },
+        "range_expert": {
+          "bb_per_100": 1.4172619047618995,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -26.46964285714286,
+            "upper": 22.22559523809523
+          }
+        }
+      },
+      "5\u20138": {
+        "expert": {
+          "bb_per_100": 12.405208333333336,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -35.03124999999999,
+            "upper": 85.19062500000001
+          }
+        },
+        "pooled": {
+          "bb_per_100": -16.15494791666667,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -42.73619791666667,
+            "upper": 19.984635416666663
+          }
+        },
+        "range_expert": {
+          "bb_per_100": -44.71510416666668,
+          "interval": {
+            "confidence_level": 0.95,
+            "lower": -65.67239583333334,
+            "upper": -17.946875000000006
+          }
+        }
+      }
+    }
+  },
+  "decision": "stop tuning opponent memory; keep capped_all",
+  "elapsed_seconds": 39642.12,
+  "finished": true,
+  "integrity_errors": [],
+  "opponents": {
+    "expert": {
+      "agent_reset": {
+        "blocks": 4,
+        "deal_mismatches": 0,
+        "failed": 0,
+        "fallback_actions": 0,
+        "hands": 3840,
+        "illegal_actions": 0,
+        "solver_fallback_actions": 0
+      },
+      "capped_all": {
+        "blocks": 4,
+        "deal_mismatches": 0,
+        "failed": 0,
+        "fallback_actions": 0,
+        "hands": 3840,
+        "illegal_actions": 0,
+        "solver_fallback_actions": 0
+      },
+      "fresh_capped": {
+        "blocks": 4,
+        "deal_mismatches": 0,
+        "failed": 0,
+        "fallback_actions": 0,
+        "hands": 3840,
+        "illegal_actions": 0,
+        "solver_fallback_actions": 0
+      },
+      "opponent_reset": {
+        "blocks": 4,
+        "deal_mismatches": 0,
+        "failed": 0,
+        "fallback_actions": 0,
+        "hands": 3840,
+        "illegal_actions": 0,
+        "solver_fallback_actions": 0
+      },
+      "window_60": {
+        "blocks": 4,
+        "deal_mismatches": 0,
+        "failed": 0,
+        "fallback_actions": 0,
+        "hands": 3840,
+        "illegal_actions": 0,
+        "solver_fallback_actions": 0
+      }
+    },
+    "range_expert": {
+      "agent_reset": {
+        "blocks": 4,
+        "deal_mismatches": 0,
+        "failed": 0,
+        "fallback_actions": 0,
+        "hands": 3840,
+        "illegal_actions": 0,
+        "solver_fallback_actions": 0
+      },
+      "capped_all": {
+        "blocks": 4,
+        "deal_mismatches": 0,
+        "failed": 0,
+        "fallback_actions": 0,
+        "hands": 3840,
+        "illegal_actions": 0,
+        "solver_fallback_actions": 0
+      },
+      "fresh_capped": {
+        "blocks": 4,
+        "deal_mismatches": 0,
+        "failed": 0,
+        "fallback_actions": 0,
+        "hands": 3840,
+        "illegal_actions": 0,
+        "solver_fallback_actions": 0
+      },
+      "opponent_reset": {
+        "blocks": 4,
+        "deal_mismatches": 0,
+        "failed": 0,
+        "fallback_actions": 0,
+        "hands": 3840,
+        "illegal_actions": 0,
+        "solver_fallback_actions": 0
+      },
+      "window_60": {
+        "blocks": 4,
+        "deal_mismatches": 0,
+        "failed": 0,
+        "fallback_actions": 0,
+        "hands": 3840,
+        "illegal_actions": 0,
+        "solver_fallback_actions": 0
+      }
+    }
+  },
+  "plan_commit": "2e48350b38f293d94e3c00c6280a01f83c5582c7",
+  "planned_blocks": 8,
+  "registration_commit": null,
+  "seed_set": "development"
+}
