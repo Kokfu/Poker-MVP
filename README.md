@@ -103,8 +103,15 @@ the solver forgetting its own read gains at least 30 bb/100 with a 95%
 lower bound above zero, and neither opponent loses more than 30 bb/100.
 The bar is high because the December 4 estimates roughly halved or
 vanished on fresh deals. Otherwise the plan is to stop tuning opponent
-memory. The study is still running, so there are no results yet. It
-makes no strength claim, and the Coach default is unchanged.
+memory. The study finished cleanly on December 6 (all 8 blocks,
+38,400 hands). The solver forgetting its own read gained +11.29 bb/100
+[−13.70, +34.25], well below the bar. The simulated opponent forgetting
+its read changed almost nothing (−2.70 [−10.65, +4.39]). So the decision
+is to stop tuning opponent memory and keep using all saved hands.
+Keeping only the last 60 hands scored +12.52 [−20.99, +51.71]. These are
+development results, not a strength claim, and the Coach default is
+unchanged.
+[Follow-up result](autopilot/overnight/memory-followup-result-2026-12-06.md) ·
 [Follow-up plan](autopilot/memory-followup-plan-2026-12-06.md) ·
 [Follow-up status](autopilot/overnight/progress-2026-12-06.md)
 
