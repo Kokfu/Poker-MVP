@@ -88,6 +88,9 @@ def run(fixture, *, progress=False, prefetch_ms=0, use_disk=True, cache_dir=None
                     results.append((spot, street, advice, quick, elapsed))
                     if progress and index % 48 == 0:
                         print(f"Evaluated {index}/{len(fixture['spots'])} reference spots", file=sys.stderr, flush=True)
+        from coach.solve_disk import flush
+
+        flush()
         if saved_cache and scratch_cache.is_file():
             saved_cache.parent.mkdir(parents=True, exist_ok=True)
             copyfile(scratch_cache, saved_cache)

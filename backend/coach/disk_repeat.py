@@ -44,6 +44,7 @@ def run(fixture, scratch, per_street):
     with ExitStack() as stack:
         cache = solve_cache_path(scratch_coach(stack, fixture, scratch, use_disk=True))
         for street, spot in spots:
+            solve_disk.flush()
             cache.unlink(missing_ok=True)
             request = CoachAdviseRequest(**spot["request"])
             row = {"street": street, "id": spot["id"], "disk_hits": 0}

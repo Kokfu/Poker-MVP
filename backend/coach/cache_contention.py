@@ -56,7 +56,10 @@ def revision_during_pack(worker, module, cache, solve):
             elapsed = 1_000 * (perf_counter() - start)
         finally:
             release.set()
-        if future.result(timeout=10) is not solve or revision != 0 or not cache.is_file():
+        result = future.result(timeout=10)
+        if hasattr(module, "flush"):
+            module.flush()
+        if result is not solve or revision != 0 or not cache.is_file():
             raise ValueError("scratch writer did not publish its solve")
     return {"revision_read_ms": elapsed, "pack_ms": pack_time[0]}
 

@@ -125,6 +125,9 @@ def test_delete_all_clears_presolved_answers(coach_env, monkeypatch):
     with TestClient(app) as client:
         client.post("/api/coach/advise", json=HERO_BET)
         assert _idle(client)["stored"] >= 1
+        from coach.solve_disk import flush
+
+        flush()
         assert cache.exists()
         assert client.delete("/api/coach/hands", params={"confirm": "delete-all"}).status_code == 200
         assert client.get("/api/coach/presolve").json()["stored"] == 0

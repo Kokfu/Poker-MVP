@@ -1,0 +1,171 @@
+{
+  "passes": {
+    "pass1": {
+      "preflop": {
+        "control": {
+          "median_ms": 41.1,
+          "p95_ms": 458.0
+        },
+        "c3": {
+          "median_ms": 41.1,
+          "p95_ms": 406.9
+        },
+        "c3_vs_control": 3.63
+      },
+      "flop": {
+        "control": {
+          "median_ms": 629.3,
+          "p95_ms": 852.3
+        },
+        "c3": {
+          "median_ms": 578.9,
+          "p95_ms": 808.9
+        },
+        "c3_vs_control": 7.95
+      },
+      "turn": {
+        "control": {
+          "median_ms": 911.2,
+          "p95_ms": 1276.3
+        },
+        "c3": {
+          "median_ms": 834.5,
+          "p95_ms": 1200.3
+        },
+        "c3_vs_control": 8.68
+      },
+      "river": {
+        "control": {
+          "median_ms": 981.6,
+          "p95_ms": 1611.9
+        },
+        "c3": {
+          "median_ms": 849.3,
+          "p95_ms": 1466.1
+        },
+        "c3_vs_control": 9.72
+      }
+    },
+    "pass2": {
+      "preflop": {
+        "control": {
+          "median_ms": 48.1,
+          "p95_ms": 469.9
+        },
+        "c3": {
+          "median_ms": 56.1,
+          "p95_ms": 391.6
+        },
+        "c3_vs_control": 1.58
+      },
+      "flop": {
+        "control": {
+          "median_ms": 626.0,
+          "p95_ms": 835.7
+        },
+        "c3": {
+          "median_ms": 582.4,
+          "p95_ms": 790.3
+        },
+        "c3_vs_control": 7.81
+      },
+      "turn": {
+        "control": {
+          "median_ms": 933.2,
+          "p95_ms": 1288.7
+        },
+        "c3": {
+          "median_ms": 804.5,
+          "p95_ms": 1217.9
+        },
+        "c3_vs_control": 8.44
+      },
+      "river": {
+        "control": {
+          "median_ms": 904.6,
+          "p95_ms": 1580.1
+        },
+        "c3": {
+          "median_ms": 847.7,
+          "p95_ms": 1552.3
+        },
+        "c3_vs_control": 8.11
+      }
+    }
+  },
+  "pooled": {
+    "preflop": {
+      "control": {
+        "median_ms": 41.1,
+        "p95_ms": 462.0
+      },
+      "c3": {
+        "median_ms": 41.2,
+        "p95_ms": 406.8
+      },
+      "c3_vs_control": 2.81
+    },
+    "flop": {
+      "control": {
+        "median_ms": 626.7,
+        "p95_ms": 852.3
+      },
+      "c3": {
+        "median_ms": 579.7,
+        "p95_ms": 796.3
+      },
+      "c3_vs_control": 7.95
+    },
+    "turn": {
+      "control": {
+        "median_ms": 922.7,
+        "p95_ms": 1288.7
+      },
+      "c3": {
+        "median_ms": 804.5,
+        "p95_ms": 1217.9
+      },
+      "c3_vs_control": 8.68
+    },
+    "river": {
+      "control": {
+        "median_ms": 948.3,
+        "p95_ms": 1611.9
+      },
+      "c3": {
+        "median_ms": 847.7,
+        "p95_ms": 1552.3
+      },
+      "c3_vs_control": 9.16
+    }
+  },
+  "keep_rule": {
+    "c3_vs_control": {
+      "qualifying_streets": [
+        "flop",
+        "turn",
+        "river"
+      ],
+      "streets_slower_than_2pct": [],
+      "keep": true
+    }
+  },
+  "settings": {
+    "arms": {
+      "control": "C:\\Users\\kokfu\\AppData\\Local\\Temp/poker-speed-1208/src/ctl-5929894/backend",
+      "c3": "C:\\Users\\kokfu\\AppData\\Local\\Temp/poker-speed-1208/src/c3-write-behind/backend"
+    },
+    "arm_env": {},
+    "comparisons": [
+      [
+        "c3",
+        "control"
+      ]
+    ],
+    "seed": 1208,
+    "per_street": 24,
+    "passes": 2,
+    "chunk": 12,
+    "disk_cache": true
+  }
+}
