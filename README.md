@@ -127,6 +127,14 @@ The Coach now prepares disk-cache entries before taking the write
 lock, so another cache operation can proceed while an entry is packed.
 [Overnight speed measurements](autopilot/overnight/postflop-speed-options.md)
 
+Since December 8 the Coach answers about 10-20% faster on a first look at
+a turn or river spot, with the same advice. It starts two small helper
+processes for board equity; set `POKER_COACH_EQUITY_WORKERS=0` before
+starting the API to turn them off. Setting `POKER_COACH_PRESOLVE_WORKERS=1`
+also prepares answers for the opponent's one-click bet sizes while you
+enter the hand (off by default).
+[Speed results](autopilot/overnight/coach-speed-result-2026-12-08.md)
+
 ## Analyzer
 
 The Analyzer supports:
