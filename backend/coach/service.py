@@ -311,13 +311,6 @@ def advise(spot: Spot, opponent: str | None = None, exploit: bool = True, store:
 
     from solver.bot import AdaptiveSolverBot, SolverBot
 
-    if payload["state"]["street"] != "preflop":
-        # Every street board's equity matrix depends only on the board. Start
-        # them in the helper processes while the profile and earlier streets load.
-        from . import equity_pool
-
-        board = tuple(payload["state"]["board"])
-        equity_pool.prefetch([board[:count] for count in (3, 4, 5) if count <= len(board)], SolverBot.flop_runouts)
     profile_snapshot = None
     # Custom history providers, including research fixtures, expose hands()
     # and may instrument individual solves. Use the original path for them.
@@ -332,6 +325,13 @@ def advise(spot: Spot, opponent: str | None = None, exploit: bool = True, store:
             if database.name:
                 disk_path = solve_cache_path(database)
         advisor = CoachAdvisor(seed=seed, exploit=use_exploit, cache_solves=True, disk_path=disk_path, cancelled=cancelled)
+        if payload["state"]["street"] != "preflop":
+            # Every street board's equity matrix depends only on the board. Start
+            # them in the helper processes while the profile and earlier streets load.
+            from . import equity_pool
+
+            board = tuple(payload["state"]["board"])
+            equity_pool.prefetch([board[:count] for count in (3, 4, 5) if count <= len(board)], advisor.flop_runouts)
     else:
         advisor = AdaptiveSolverBot(seed=seed) if use_exploit else SolverBot(seed=seed)
     window = advice_profile_window()
