@@ -132,7 +132,9 @@ a turn or river spot, with the same advice. It starts two small helper
 processes for board equity; set `POKER_COACH_EQUITY_WORKERS=0` before
 starting the API to turn them off. Setting `POKER_COACH_PRESOLVE_WORKERS=1`
 also prepares answers for the opponent's one-click bet sizes while you
-enter the hand (off by default).
+enter the hand (off by default), and `POKER_COACH_REFRESH_AFTER_LOG=1`
+prepares the next hand's preflop advice right after a hand is logged (off
+by default; it slows the next answer when that comes immediately).
 [Speed results](autopilot/overnight/coach-speed-result-2026-12-08.md)
 
 ## Analyzer

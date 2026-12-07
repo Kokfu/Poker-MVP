@@ -89,6 +89,29 @@ still being packed.
 | Pass 1 / pass 2 | +3.6 / +1.6 | +8.0 / +7.8 | +8.7 / +8.4 | +9.7 / +8.1 |
 | Pooled p95, control / candidate | 462 / 407 ms | 852 / 796 ms | 1,289 / 1,218 ms | 1,612 / 1,552 ms |
 
+### 5. Rebuild the locked preflop policy after a logged hand — off by default
+
+`POKER_COACH_REFRESH_AFTER_LOG=1` (plan amendments 3 and 3b). A logged hand
+changes the opponent's profile, so the next hand's first request rebuilds
+the locked preflop policy. The setting starts that rebuild in the
+background right after logging; the policy and its cache key are the same,
+and a request during the rebuild waits for it. Measured in hand order
+(`time_coach_refresh.py`): 24 reference history hands per opponent kept,
+the other 24 logged one by one, the next hand's first hero decision timed,
+68 requests per setting over two passes.
+
+| Version | Gap | First request, off median / p95 | On median / p95 | Log request p95, off / on |
+| --- | --- | ---: | ---: | ---: |
+| 5 (both seats) | 2.0 s | 478 / 1,041 ms | **7 / 15 ms** | 97 / 121 ms |
+| | none | 541 / 1,121 ms | 706 / 3,056 ms | 99 / 115 ms |
+| 5b (next hand's seat only, after the response) | 2.0 s | 478 / 1,368 ms | **7 / 13 ms** | 202 / 183 ms |
+| | none | 409 / 941 ms | 513 / 3,536 ms | 90 / 95 ms |
+
+Both versions failed the pre-registered rule on the no-gap condition
+(first requests at most 5% slower at p95 when the next request arrives
+at once); version 5 also failed on the log request's p95. After two tries
+it stays off by default.
+
 ### Not timed
 
 - Calling `np.add.reduce` instead of `ndarray.sum` in the CFR loop gives
@@ -196,6 +219,8 @@ branch for the before and after.
   on the card.
 - **First hand after logging a hand.** A logged hand changes the profile,
   so the next hand's first request rebuilds the locked preflop policy
-  (about 0.3-0.8 s). Next idea: rebuild it in the background right after
-  the hand is logged, as the startup warmup does for the two most-used
-  opponents.
+  (median about 0.48 s, p95 up to 1.4 s). Candidate 5 shows a background
+  rebuild removes it when the user takes 2 s to start the next hand, but
+  an immediate request then competes with the rebuild. Next idea: let an
+  incoming request cancel or take over the rebuild (it must not build the
+  profile twice), then measure again under amendment 3's rule.
