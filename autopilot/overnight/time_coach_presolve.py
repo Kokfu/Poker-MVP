@@ -15,7 +15,10 @@ Modes:
   times) or a typed amount that matches no chip. The recorded hand then
   continues untimed.
 
-Arms differ only in ``POKER_COACH_PRESOLVE_WORKERS``. Responses must match
+Each pass shuffles the sampled hands (seeded) and splits them into chunks
+of 12; every chunk runs once per arm, each in a fresh server process, in a
+seeded random arm order (plan amendment 2). Arms differ only in
+``POKER_COACH_PRESOLVE_WORKERS``. Responses must match
 across arms, and recorded hero decisions must match their reference
 fingerprints.
 
@@ -128,7 +131,8 @@ def child(args):
         for hand in hands:
             store.add(opponent, hand)
     rng = Random(args.seed)
-    hands = sampled_hands(fixture, args.per_street)
+    by_id = {spot["id"]: spot for spot in fixture["spots"]}
+    hands = [by_id[spot] for spot in args.ids.split(",")] if args.ids else sampled_hands(fixture, args.per_street)
     rows = []
     with TestClient(app) as client:
         deadline = perf_counter() + 60
@@ -273,29 +277,44 @@ def compare(args):
         with log_path.open("a", encoding="utf-8") as handle:
             handle.write(f"{strftime('%H:%M:%S')} {message}\n")
 
-    log(f"job start pid {os.getpid()} mode {args.mode} gap {args.gap} passes {args.passes} per_street {args.per_street}")
+    log(f"job start pid {os.getpid()} mode {args.mode} gap {args.gap} passes {args.passes} per_street {args.per_street} "
+        f"chunk {args.chunk}")
+    fixture = json.loads((BACKEND / "coach" / "reference_spots.json").read_text(encoding="utf-8"))
     results = {}
     for index in range(args.passes):
         pass_name = f"pass{index + 1}"
-        order = ["off", "on"]
-        Random(args.seed + 1000 * index).shuffle(order)
-        results[pass_name] = {}
-        for arm in order:
-            out = scratch / f"{args.mode}-gap{args.gap}-{pass_name}-{arm}.json"
-            log(f"start {pass_name} {arm} {host_load()}")
-            command = [sys.executable, str(Path(__file__).resolve()), "child", "--scratch", str(scratch), "--out", str(out),
-                       "--seed", str(args.seed + index), "--per-street", str(args.per_street), "--mode", args.mode,
-                       "--gap", str(args.gap), "--workers", "1" if arm == "on" else "0"]
-            started = perf_counter()
-            completed = subprocess.run(command, capture_output=True, text=True)
-            if completed.returncode:
-                log(f"error {pass_name} {arm} rc={completed.returncode} {completed.stderr.strip()[-800:]}")
-                raise SystemExit(completed.returncode)
-            log(f"exit {pass_name} {arm} rc=0 {perf_counter() - started:.0f}s")
-            results[pass_name][arm] = json.loads(out.read_text(encoding="utf-8"))
+        hands = [spot["id"] for spot in sampled_hands(fixture, args.per_street)]
+        Random(args.seed + index).shuffle(hands)
+        order_rng = Random(args.seed + 1000 * index)
+        results[pass_name] = {arm: {"rows": [], "presolve": {}} for arm in ("off", "on")}
+        log(f"start {pass_name} {host_load()}")
+        for chunk_index, offset in enumerate(range(0, len(hands), args.chunk)):
+            chunk = hands[offset:offset + args.chunk]
+            order = ["off", "on"]
+            order_rng.shuffle(order)
+            for arm in order:
+                out = scratch / f"{args.mode}-gap{args.gap}-{pass_name}-{chunk_index:02d}-{arm}.json"
+                command = [sys.executable, str(Path(__file__).resolve()), "child", "--scratch", str(scratch),
+                           "--out", str(out), "--seed", str(args.seed + 100 * index + chunk_index),
+                           "--mode", args.mode, "--gap", str(args.gap), "--workers", "1" if arm == "on" else "0",
+                           "--ids", ",".join(chunk)]
+                completed = subprocess.run(command, capture_output=True, text=True)
+                if completed.returncode:
+                    log(f"error {pass_name} chunk {chunk_index} {arm} rc={completed.returncode} "
+                        f"{completed.stderr.strip()[-800:]}")
+                    raise SystemExit(completed.returncode)
+                data = json.loads(out.read_text(encoding="utf-8"))
+                results[pass_name][arm]["rows"].extend(data["rows"])
+                totals = results[pass_name][arm]["presolve"]
+                for key, value in data["presolve"].items():
+                    if isinstance(value, int) and not isinstance(value, bool) and key not in ("workers", "stored"):
+                        totals[key] = totals.get(key, 0) + value
+            log(f"chunk {pass_name} {chunk_index + 1} done order {order}")
+        log(f"exit {pass_name} {host_load()}")
     summary = summarize(results)
     summary["settings"] = {"mode": args.mode, "gap_seconds": args.gap, "passes": args.passes,
-                           "per_street": args.per_street, "seed": args.seed}
+                           "per_street": args.per_street, "seed": args.seed, "chunk": args.chunk}
+    (scratch / f"{args.mode}-gap{args.gap}.rows.json").write_text(json.dumps(results), encoding="utf-8")
     name = f"{args.mode}-gap{args.gap}"
     (scratch / f"{name}.summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     log(f"job exit 0 {name}")
@@ -314,6 +333,8 @@ def main():
         command.add_argument("--seed", type=int, default=1208)
     sub.choices["child"].add_argument("--out", required=True)
     sub.choices["child"].add_argument("--workers", type=int, required=True)
+    sub.choices["child"].add_argument("--ids", help="comma-separated reference hand ids (default: the sample)")
+    sub.choices["compare"].add_argument("--chunk", type=int, default=12, help="hands per fresh server process")
     sub.choices["compare"].add_argument("--passes", type=int, default=2)
     args = parser.parse_args()
     child(args) if args.command == "child" else compare(args)
