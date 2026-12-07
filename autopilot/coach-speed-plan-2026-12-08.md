@@ -60,6 +60,30 @@ later timing run follows these extra steps, for all arms alike:
 The keep rule is unchanged. Candidate 1 is measured once more under these
 steps. Both of its runs are reported, and the amended run decides.
 
+### Amendment 2, 17:55 MYT (final protocol for tonight)
+
+The amended run of candidate 1 still flipped sign between passes (pass 1
++28..+31%, pass 2 -14..-22% on every street): one whole process per arm
+and pass is too coarse when the host drifts by a third between processes.
+From now on, and for every remaining candidate:
+
+- each pass is split into chunks of 12 spots (in the pass's seeded spot
+  order); every chunk runs once per arm, each arm in its own fresh child
+  process, in a seeded random arm order per chunk, so drift over minutes
+  hits all arms alike;
+- several arms may share one job; the comparisons are named before the
+  job starts;
+- the first such job measures four arms together: control (`main`),
+  candidate 1 (batched lock fitting), candidate 2 (board equity matrices
+  in helper processes, started with the server), and both together, with
+  comparisons candidate 1 vs control, candidate 2 vs control, both vs
+  candidate 1, and both vs candidate 2.
+
+This replaces the second run as the decision for candidate 1: if it passes
+here it is kept, otherwise dropped. All three runs are reported. Everything
+else (spots, seeds, two passes, keep rule, quiet host, high priority,
+snapshots in `%TEMP%`) is unchanged. No further protocol changes tonight.
+
 ## Keep rule for a code change
 
 Keep a change only if all of these hold:
