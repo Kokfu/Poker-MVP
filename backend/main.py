@@ -305,8 +305,12 @@ def coach_advise_quick(request: CoachSpot):
 
 @app.post("/api/coach/hands")
 def coach_log_hand(request: CoachLogRequest):
+    from coach import refresh
     from coach.service import log_hand
-    return _coach_call(log_hand, request.to_spot(), request.opponent)
+    spot = request.to_spot()
+    result = _coach_call(log_hand, spot, request.opponent)
+    refresh.after_log(spot, request.opponent)  # opt-in: POKER_COACH_REFRESH_AFTER_LOG=1
+    return result
 
 
 @app.get("/api/coach/opponents")
