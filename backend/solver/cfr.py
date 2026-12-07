@@ -18,7 +18,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .combos import COMBO_CARDS
-from .exploit import group_target
+from .exploit import group_target, target_from_aggregate
 from .tree import Node, StreetTree
 
 ALPHA, BETA, GAMMA = 1.5, 0.0, 2.0
@@ -49,6 +49,39 @@ def fit_frequencies(sigma: np.ndarray, reach: np.ndarray, target: np.ndarray, fl
             break  # The next scale is only used by a later round.
         np.multiply(fitted, reach, out=weighted)
         aggregate = weighted.sum(axis=1) / total
+        scale = scale * target / np.maximum(aggregate, 1e-9)
+    return fitted
+
+
+def fit_frequencies_many(sigma: np.ndarray, reach: np.ndarray, target: np.ndarray, actions: np.ndarray,
+                         floor: float = 0.02, rounds: int = 12) -> np.ndarray:
+    """``fit_frequencies`` for k nodes at once, with the same arithmetic per node.
+
+    ``sigma`` is (k, A, n) with node i's ``actions[i]`` rows first and zero
+    rows after them; ``reach`` is (k, n) with a positive sum in every row,
+    and ``target`` is (k, A). Padded rows stay exactly zero, and adding a
+    zero row leaves every action-axis sum unchanged, so each node's slice of
+    the result equals ``fit_frequencies`` of that node bit for bit.
+    """
+    k, width, _ = sigma.shape
+    padded = np.arange(width)[None, :] >= actions[:, None]
+    total = reach.sum(axis=1)
+    target = np.clip(np.asarray(target, dtype=np.float64), 1e-6, None)
+    target[padded] = 0.0
+    target = target / target.sum(axis=1, keepdims=True)
+    denominator = np.array([1.0 + floor * count for count in actions.tolist()])[:, None, None]
+    base = (sigma + floor) / denominator
+    base[padded] = 0.0
+    scale = np.ones((k, width))
+    fitted = base
+    weighted = np.empty_like(base)
+    for iteration in range(rounds):
+        fitted = base * scale[:, :, None]
+        fitted /= fitted.sum(axis=1, keepdims=True)
+        if iteration == rounds - 1:
+            break
+        np.multiply(fitted, reach[:, None, :], out=weighted)
+        aggregate = weighted.sum(axis=2) / total[:, None]
         scale = scale * target / np.maximum(aggregate, 1e-9)
     return fitted
 
@@ -122,6 +155,15 @@ class RangeSolver:
         self._uniform = {n.index: np.full((len(n.actions), self.sizes[n.player]), 1.0 / len(n.actions)) for n in self.decisions}
         self._leaf_index = np.array([n.index for n in self.leaves], dtype=np.intp)
         self._fold_index = np.array([n.index for n in self.folds], dtype=np.intp)
+        # Decision nodes grouped by depth, each group in tree order.
+        depth = {tree.root: 0}
+        for node in self.decisions:  # parents precede children
+            for child in node.children:
+                depth[child] = depth[node.index] + 1
+        levels: dict[int, list[Node]] = {}
+        for node in self.decisions:
+            levels.setdefault(depth[node.index], []).append(node)
+        self._levels = [levels[key] for key in sorted(levels)]
         # A player's current strategies (locks included) depend only on that
         # player's own regrets, so they are reused until those regrets change.
         self._regret_version = [0, 0]
@@ -247,6 +289,8 @@ class RangeSolver:
 
     # Subclasses that change regrets outside iterate() must turn the cache off.
     _policy_cache = True
+    # Fit the locked nodes of one depth together (same arithmetic per node).
+    _batch_locks = True
 
     def policy(self, base) -> dict[int, np.ndarray]:
         """Strategies for every decision node, with locks applied in tree order.
@@ -266,31 +310,77 @@ class RangeSolver:
         stale = [p for p in (0, 1) if not valid[p]]
         if self.locks and stale:
             # Each player's own reach depends only on that player's strategies.
+            # A node's reach depends only on its ancestors, so the locked nodes
+            # of one depth are fitted together, each with its own arithmetic.
             reach = {p: {self.tree.root: self.ranges[p]} for p in stale}
-            for node in self.decisions:
-                player = node.player
-                if player in stale and node.index in self.locks:
-                    own = reach[player][node.index]
-                    lock = self.locks[node.index]
-                    weight, groups = lock[0], lock[1]
-                    strength = lock[2] if len(lock) > 2 else 1.0
+            for level in self._levels:
+                for player in stale:
+                    locked = [node for node in level if node.player == player and node.index in self.locks]
+                    if len(locked) > 1 and self._batch_locks:
+                        self._fit_locked_level(locked, strategies, reach[player])
+                    else:
+                        for node in locked:
+                            self._fit_locked(node, strategies, reach[player][node.index])
+                for node in level:
                     sigma = strategies[node.index]
-                    target = group_target(sigma, own, groups)
-                    fitted = fit_frequencies(sigma, own, target)
-                    if strength < 1.0:
-                        # Opponents whose actions do not follow hand strength take
-                        # the observed mix with every hand (flat), not just the best.
-                        fitted = strength * fitted + (1.0 - strength) * target[:, None]
-                    strategies[node.index] = (1 - weight) * sigma + weight * fitted
-                sigma = strategies[node.index]
-                for q in stale:
-                    here = reach[q][node.index]
-                    for action, child in enumerate(node.children):
-                        reach[q][child] = here * sigma[action] if q == player else here
+                    for q in stale:
+                        here = reach[q][node.index]
+                        for action, child in enumerate(node.children):
+                            reach[q][child] = here * sigma[action] if q == node.player else here
         if cacheable:
             for p in stale:
                 self._player_cache[p] = (self._regret_version[p], {n.index: strategies[n.index] for n in self.decisions if n.player == p})
         return strategies
+
+    def _fit_locked(self, node: Node, strategies: dict[int, np.ndarray], own: np.ndarray) -> None:
+        lock = self.locks[node.index]
+        weight, groups = lock[0], lock[1]
+        strength = lock[2] if len(lock) > 2 else 1.0
+        sigma = strategies[node.index]
+        target = group_target(sigma, own, groups)
+        fitted = fit_frequencies(sigma, own, target)
+        if strength < 1.0:
+            # Opponents whose actions do not follow hand strength take
+            # the observed mix with every hand (flat), not just the best.
+            fitted = strength * fitted + (1.0 - strength) * target[:, None]
+        strategies[node.index] = (1 - weight) * sigma + weight * fitted
+
+    def _fit_locked_level(self, nodes: list[Node], strategies: dict[int, np.ndarray], reach: dict[int, np.ndarray]) -> None:
+        """``_fit_locked`` for one player's locked nodes at one depth.
+
+        The group targets and the fits run on stacked arrays. Every node keeps
+        the exact operations of the single-node path (see ``fit_frequencies_many``).
+        """
+        actions = np.array([len(node.actions) for node in nodes])
+        width = int(actions.max())
+        sigma = np.zeros((len(nodes), width, len(reach[nodes[0].index])))
+        own = np.stack([reach[node.index] for node in nodes])
+        for row, node in enumerate(nodes):
+            sigma[row, :actions[row]] = strategies[node.index]
+        total = own.sum(axis=1)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            aggregate = (sigma * own[:, None, :]).sum(axis=2) / total[:, None]
+        targets = np.zeros((len(nodes), width))
+        raw = []
+        for row, node in enumerate(nodes):
+            count = actions[row]
+            node_aggregate = aggregate[row, :count] if total[row] > 0 else np.full(count, 1.0 / count)
+            raw.append(target_from_aggregate(node_aggregate, self.locks[node.index][1]))
+            targets[row, :count] = raw[row]
+        fit = np.flatnonzero(total > 0)
+        fitted = {}
+        if len(fit):
+            result = fit_frequencies_many(sigma[fit], own[fit], targets[fit], actions[fit])
+            fitted = {int(row): result[position, :actions[row]] for position, row in enumerate(fit)}
+        for row, node in enumerate(nodes):
+            lock = self.locks[node.index]
+            weight = lock[0]
+            strength = lock[2] if len(lock) > 2 else 1.0
+            original = strategies[node.index]
+            node_fit = fitted.get(row, original)  # fit_frequencies returns sigma when the reach is empty
+            if strength < 1.0:
+                node_fit = strength * node_fit + (1.0 - strength) * raw[row][:, None]
+            strategies[node.index] = (1 - weight) * original + weight * node_fit
 
     def final_policy(self) -> dict[int, np.ndarray]:
         """Average strategies, with locked nodes showing the locked play."""
