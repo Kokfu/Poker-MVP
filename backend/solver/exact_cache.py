@@ -2,7 +2,7 @@
 from collections import OrderedDict
 from collections.abc import Callable
 from concurrent.futures import Future
-from threading import Lock
+from threading import Lock, Thread
 from typing import Generic, TypeVar
 
 
@@ -27,6 +27,9 @@ class ExactCache(Generic[Value]):
                 pending = self._pending[key] = Future()
         if not is_owner:
             return pending.result()
+        return self._fill(key, pending, compute)
+
+    def _fill(self, key: tuple, pending: Future, compute: Callable[[], Value]) -> Value:
         try:
             value = compute()
         except BaseException as error:
@@ -41,6 +44,30 @@ class ExactCache(Generic[Value]):
             del self._pending[key]
         pending.set_result(value)
         return value
+
+    def has(self, key: tuple) -> bool:
+        """Whether ``key`` is cached or being computed."""
+        with self._lock:
+            return key in self._values or key in self._pending
+
+    def start(self, key: tuple, compute: Callable[[], Value]) -> bool:
+        """Compute ``key`` in a background thread unless it is cached or pending.
+
+        Callers of ``get_or_compute`` for the same key wait for that result.
+        """
+        with self._lock:
+            if key in self._values or key in self._pending:
+                return False
+            pending = self._pending[key] = Future()
+
+        def run():
+            try:
+                self._fill(key, pending, compute)
+            except BaseException:
+                pass  # waiters receive the exception through the future
+
+        Thread(target=run, name="exact-cache-start", daemon=True).start()
+        return True
 
     def clear(self) -> None:
         with self._lock:

@@ -198,13 +198,15 @@ def _size_bracket(actions, kind: str, target: int | None) -> tuple[int, int, flo
     return None
 
 
-def _full_equity(board: tuple[str, ...], flop_runouts: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    def compute():
-        live = np.where(~card_mask(board))[0]
-        d, compat = equity_matrix(list(board), live, live, samples=flop_runouts if len(board) == 3 else None)
-        return live, d.astype(np.float32), compat
+def compute_full_equity(board: tuple[str, ...], flop_runouts: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Live combos, float32 equity and compatibility for ``board`` (no caching)."""
+    live = np.where(~card_mask(board))[0]
+    d, compat = equity_matrix(list(board), live, live, samples=flop_runouts if len(board) == 3 else None)
+    return live, d.astype(np.float32), compat
 
-    return _EQUITY_CACHE.get_or_compute((board, flop_runouts), compute)
+
+def _full_equity(board: tuple[str, ...], flop_runouts: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    return _EQUITY_CACHE.get_or_compute((board, flop_runouts), lambda: compute_full_equity(board, flop_runouts))
 
 
 @dataclass
