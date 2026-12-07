@@ -58,6 +58,7 @@ def main():
     parser.add_argument("--per-street", type=int, default=12)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--disk", action="store_true", help="keep the disk cache on (deleted before each request)")
+    parser.add_argument("--no-cprofile", action="store_true", help="component timers only (no cProfile overhead)")
     args = parser.parse_args()
     for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ[variable] = "1"
@@ -80,7 +81,8 @@ def main():
         "equity matrices": [(bot, "_full_equity", False)],
         "CFR": [(cfr.RangeSolver, "__init__", False), (cfr.RangeSolver, "solve", False),
                 (cfr.RangeSolver, "action_values", False)],
-        "locks": [(bot, "tree_locks", False), (cfr, "group_target", False), (cfr, "fit_frequencies", False)],
+        "locks": [(bot, "tree_locks", False), (cfr, "group_target", False), (cfr, "fit_frequencies", False),
+                  *([(cfr, "fit_frequencies_many", False)] if hasattr(cfr, "fit_frequencies_many") else [])],
         "replay": [(bot, "replay_hand", False), (service, "_replay", False)],
         "preflop policy": [(bot.SolverBot, "_preflop_policy", True)],
         "profile build": [(service, "profile_for", True)],
@@ -107,7 +109,7 @@ def main():
             before = dict(clock.seconds)
             request = CoachAdviseRequest(**spot["request"])
             start = perf_counter()
-            result = profiler.runcall(coach_advise, request)
+            result = coach_advise(request) if args.no_cprofile else profiler.runcall(coach_advise, request)
             elapsed = perf_counter() - start
             if fingerprint(result) != spot["expected"]:
                 raise SystemExit(f"reference fingerprint differs for {spot['id']}")
@@ -125,8 +127,10 @@ def main():
         result["other"] = round(100 - sum(result.values()), 2)
         return result
 
-    statistics = pstats.Stats(profiler)
-    entries = sorted(statistics.stats.items(), key=lambda entry: entry[1][2], reverse=True)
+    entries = []
+    if not args.no_cprofile:
+        statistics = pstats.Stats(profiler)
+        entries = sorted(statistics.stats.items(), key=lambda entry: entry[1][2], reverse=True)
     report = {
         "spots": rows,
         "wall_seconds": round(wall, 3),

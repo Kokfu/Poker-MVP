@@ -43,6 +43,23 @@ Driver: `autopilot/overnight/time_coach_paired.py compare`.
   the start of each pass (`job.log`). The owner's desktop apps stay open;
   their load is recorded, not controlled.
 
+### Amendment, 17:30 MYT (before any further measurement)
+
+The first candidate's paired run showed whole-process shifts of about
+35% between processes of the same arm: the unchanged control took 156 s
+in pass 1 and 224 s in pass 2 for the same 96 requests. The two passes
+then disagreed in sign on every street. To damp host interference, every
+later timing run follows these extra steps, for all arms alike:
+
+- each timing child raises itself to the Windows high priority class;
+- nothing is written inside the OneDrive-synced repository while a timing
+  job runs (writes there start OneDrive sync work); drafts go to `%TEMP%`;
+- the candidate source is snapshotted to `%TEMP%/poker-speed-1208/src/`
+  and timed from there.
+
+The keep rule is unchanged. Candidate 1 is measured once more under these
+steps. Both of its runs are reported, and the amended run decides.
+
 ## Keep rule for a code change
 
 Keep a change only if all of these hold:

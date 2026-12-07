@@ -58,9 +58,20 @@ def chosen_spots(fixture, streets, per_street, seed):
     return spots
 
 
+def raise_priority():
+    """High priority class for a timing child (every arm alike) to damp desktop interference."""
+    if os.name == "nt":
+        import ctypes
+
+        kernel32 = ctypes.windll.kernel32
+        kernel32.SetPriorityClass(kernel32.GetCurrentProcess(), 0x00000080)  # HIGH_PRIORITY_CLASS
+
+
 def child(args):
     for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ[variable] = "1"
+    if not args.normal_priority:
+        raise_priority()
     source = Path(args.source).resolve()
     os.chdir(source)
     sys.path.insert(0, str(source))
@@ -206,6 +217,7 @@ def main():
     run.add_argument("--streets", nargs="+", choices=STREETS, required=True)
     run.add_argument("--env", action="append")
     run.add_argument("--no-disk", action="store_true")
+    run.add_argument("--normal-priority", action="store_true")
     both = sub.add_parser("compare")
     both.add_argument("--arm", action="append", required=True, help="name=backend source directory")
     both.add_argument("--arm-env", action="append", help="name:VARIABLE=value for one arm")
