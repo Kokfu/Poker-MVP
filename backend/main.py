@@ -275,7 +275,26 @@ async def coach_advise_endpoint(request: CoachAdviseRequest, http: Request):
         from coach.speculation import speculate
 
         return await speculate(http, lambda cancelled: coach_advise(request, cancelled=cancelled))
-    return await run_in_threadpool(coach_advise, request)
+    from coach import presolve
+
+    presolver = presolve.active()
+    if presolver is None:
+        return await run_in_threadpool(coach_advise, request)
+    body = request.model_dump()
+    running = presolver.confirmed(body)
+    if running is not None:  # this exact request is being presolved: let it finish and hit
+        await run_in_threadpool(running.wait, presolve.WAIT_SECONDS)
+    response = await run_in_threadpool(coach_advise, request)
+    presolver.after(body, response)
+    return response
+
+
+@app.get("/api/coach/presolve")
+def coach_presolve_status():
+    from coach import presolve
+
+    presolver = presolve.active()
+    return presolver.status() if presolver is not None else {"workers": 0, "ready": False}
 
 
 @app.post("/api/coach/advise/quick")
@@ -340,8 +359,11 @@ def coach_storage():
 
 @app.delete("/api/coach/hands")
 def coach_delete_all(confirm: Literal["delete-all"]):
+    from coach import presolve
     from coach.store import HandStore
-    return {"deleted": HandStore().delete_all()}
+    deleted = HandStore().delete_all()
+    presolve.clear()
+    return {"deleted": deleted}
 
 
 class CoachMultiwayAction(BaseModel):

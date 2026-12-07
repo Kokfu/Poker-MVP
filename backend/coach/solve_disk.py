@@ -11,6 +11,7 @@ from os import getenv
 from pathlib import Path
 import platform
 import sqlite3
+from types import SimpleNamespace
 from zipfile import BadZipFile
 
 import numpy as np
@@ -21,6 +22,7 @@ from solver.tree import StreetTree
 from .store import current_solve_cache, solve_cache_revision
 
 
+_READ_ONLY = False  # presolve workers read the cache; the server writes their results
 _LIMIT = 32 * 1024 * 1024  # disposable; oldest solves go first
 _PREFLOP_LIMIT = 32
 _NUMERIC_ENV = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS",
@@ -87,6 +89,32 @@ def _unpack(row, root_state, menu, ranges):
     return StreetSolve(tree, combos, policies, None, seconds, locked, solver, candidates)
 
 
+def read_only() -> None:
+    global _READ_ONLY
+    _READ_ONLY = True
+
+
+def unpack_row(row, root_state, menu, ranges):
+    """A stored (payload, locked, candidates, seconds) row as a StreetSolve, or None."""
+    try:
+        return _unpack(row, root_state, menu, ranges)
+    except (OSError, BadZipFile, ValueError, TypeError, IndexError, KeyError):
+        return None
+
+
+def store_payload(path, exact_key, row, *, revision):
+    """Write a presolved row under the server's revision check."""
+    try:
+        key = _key_digest(exact_key)
+        path.parent.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        return
+    payload, locked, candidates, seconds = row
+    with current_solve_cache(path, revision) as current:
+        if current:
+            _write(path, key, SimpleNamespace(locked_nodes=locked, candidate_locks=candidates, seconds=seconds), payload)
+
+
 def _read(path, key, root_state, menu, ranges):
     try:
         if not path.is_file():
@@ -131,7 +159,7 @@ def load_or_compute(path, exact_key, root_state, menu, ranges, compute, *, revis
     if cached is not None:
         return cached
     solve = compute()
-    if solve.solver is None or solve.unlocked_average is not None or solve.sized_info is not None:
+    if _READ_ONLY or solve.solver is None or solve.unlocked_average is not None or solve.sized_info is not None:
         return solve
     try:
         payload = _pack(solve)
@@ -165,6 +193,8 @@ def load_preflop_policy(path, exact_key, tree, classes, compute, *, revision=Non
         pass
 
     policy = compute()
+    if _READ_ONLY:
+        return policy
     try:
         data = BytesIO()
         np.savez(data, **{f"policy_{node}": values for node, values in policy.items()})

@@ -1,12 +1,27 @@
 """Reuse exact postflop solves across Coach requests for the same hand."""
+from contextlib import contextmanager
+
 from solver.bot import AdaptiveSolverBot, StreetSolve
 from solver.exact_cache import ExactCache
 from solver.exploit import locks_key
+from . import presolve
 from .speculation import StaleSpeculation
 from .store import solve_cache_revision
 
 
 _SOLVES = ExactCache[StreetSolve](4)  # one hand's streets plus an off-tree re-solve
+_CAPTURE: list | None = None  # set only inside a presolve worker
+
+
+@contextmanager
+def captured_solves():
+    """Collect the street solves this process computes (presolve workers only)."""
+    global _CAPTURE
+    _CAPTURE = []
+    try:
+        yield _CAPTURE
+    finally:
+        _CAPTURE = None
 
 
 class CoachAdvisor(AdaptiveSolverBot):
@@ -74,13 +89,29 @@ class CoachAdvisor(AdaptiveSolverBot):
         # StreetSolve's policy and EV data are read-only after solving. Compute
         # misses outside the lock so one hand cannot stall unrelated cache hits.
         def compute():
-            return solve_street(root_state, board, ranges, hero_combo, hero, profile)
+            solve = solve_street(root_state, board, ranges, hero_combo, hero, profile)
+            if (_CAPTURE is not None and solve.solver is not None and solve.unlocked_average is None
+                    and solve.sized_info is None):
+                _CAPTURE.append((key, solve))
+            return solve
 
-        if self.disk_path is None or not self.explain_ev or self.gated_locks or self.sized_reads:
-            return _SOLVES.get_or_compute(key, compute)
+        plain = self.explain_ev and not self.gated_locks and not self.sized_reads
+
+        def presolved():
+            # A presolve worker returns the payload the disk cache would hold
+            # for this exact key; unpacked, it is the same as a disk hit.
+            row = presolve.take(key) if plain else None
+            if row is None:
+                return None
+            from .solve_disk import unpack_row
+
+            return unpack_row(row, root_state, self.postflop_menu, ranges)
+
+        if self.disk_path is None or not plain:
+            return _SOLVES.get_or_compute(key, lambda: presolved() or compute())
         from .solve_disk import load_or_compute
 
-        return _SOLVES.get_or_compute(key, lambda: load_or_compute(
+        return _SOLVES.get_or_compute(key, lambda: presolved() or load_or_compute(
             self.disk_path, key, root_state, self.postflop_menu, ranges, compute,
             revision=self.disk_revision,
         ))
