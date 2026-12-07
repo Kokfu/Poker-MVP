@@ -84,6 +84,33 @@ here it is kept, otherwise dropped. All three runs are reported. Everything
 else (spots, seeds, two passes, keep rule, quiet host, high priority,
 snapshots in `%TEMP%`) is unchanged. No further protocol changes tonight.
 
+### Amendment 3, 19:45 MYT (one more candidate, before it is measured)
+
+Candidate 5 rebuilds an opponent's locked preflop policies in the
+background right after a hand against that opponent is logged (both seats,
+the logged hand's stacks and blinds), as the startup warmup already does
+for the two most-used opponents. Answers cannot change: the work is the
+same, and a request that arrives during the rebuild waits for it instead of
+repeating it. Its effect is on the first request of the next hand, which
+the cold paired protocol clears away, so it is measured in hand order
+instead (`autopilot/overnight/time_coach_refresh.py`):
+
+- for each reference opponent, the scratch database holds the first 24 of
+  its 48 reference history hands; the other 24 are then logged one by one
+  through `POST /api/coach/hands`, and after each one the first hero
+  decision of the next hand is timed (23 per opponent, 46 per pass);
+- a fresh server per arm and opponent (chunk), arm order shuffled per
+  chunk (seeded), two passes; arms differ only in
+  `POKER_COACH_REFRESH_AFTER_LOG` (0 or 1);
+- main setting: a 2.0 s gap between logging and the next request (time to
+  enter new cards); secondary: no gap.
+
+It becomes the default only if, with the 2.0 s gap, the median paired
+speed-up of those first requests is at least 5% with both passes faster,
+their p95 improves, the log request's p95 is at most 5% slower, and with
+no gap the first requests' p95 is at most 5% slower. Otherwise it stays
+off by default and the numbers are reported.
+
 ## Keep rule for a code change
 
 Keep a change only if all of these hold:
