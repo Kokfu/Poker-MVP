@@ -1,5 +1,5 @@
 from typing import Literal
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, StrictInt, field_validator, model_validator
 from starlette.concurrency import run_in_threadpool
@@ -304,12 +304,13 @@ def coach_advise_quick(request: CoachSpot):
 
 
 @app.post("/api/coach/hands")
-def coach_log_hand(request: CoachLogRequest):
+def coach_log_hand(request: CoachLogRequest, background: BackgroundTasks):
     from coach import refresh
     from coach.service import log_hand
     spot = request.to_spot()
     result = _coach_call(log_hand, spot, request.opponent)
-    refresh.after_log(spot, request.opponent)  # opt-in: POKER_COACH_REFRESH_AFTER_LOG=1
+    # Opt-in (POKER_COACH_REFRESH_AFTER_LOG=1); queued after the response is sent.
+    background.add_task(refresh.after_log, spot, request.opponent)
     return result
 
 

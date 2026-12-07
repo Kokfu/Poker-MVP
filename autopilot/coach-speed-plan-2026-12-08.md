@@ -111,6 +111,16 @@ their p95 improves, the log request's p95 is at most 5% slower, and with
 no gap the first requests' p95 is at most 5% slower. Otherwise it stays
 off by default and the numbers are reported.
 
+### Amendment 3b, 19:58 MYT (second and last try of candidate 5)
+
+The first measurement failed the rule (no-gap p95 and the log request's
+p95). Revision: heads-up seats alternate every hand, so only the next
+hand's seat (the opposite of the logged hand's) is rebuilt, which halves
+the work and means a request for that seat waits for the rebuild instead
+of computing alongside it; the rebuild is queued after the log response
+has been sent. Same driver, same rule, measured once. If it fails, the
+setting stays off by default.
+
 ## Keep rule for a code change
 
 Keep a change only if all of these hold:

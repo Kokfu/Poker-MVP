@@ -1,0 +1,120 @@
+{
+  "gaps": {
+    "gap2.0": {
+      "passes": {
+        "pass1": {
+          "n": 34,
+          "off": {
+            "median_ms": 406.7,
+            "p95_ms": 1040.7
+          },
+          "on": {
+            "median_ms": 5.7,
+            "p95_ms": 16.1
+          },
+          "log_p95_ms": {
+            "off": 90.4,
+            "on": 137.2
+          },
+          "median_speedup_percent": 98.55
+        },
+        "pass2": {
+          "n": 34,
+          "off": {
+            "median_ms": 675.8,
+            "p95_ms": 1047.1
+          },
+          "on": {
+            "median_ms": 7.5,
+            "p95_ms": 12.0
+          },
+          "log_p95_ms": {
+            "off": 146.8,
+            "on": 120.8
+          },
+          "median_speedup_percent": 98.72
+        }
+      },
+      "pooled": {
+        "n": 68,
+        "off": {
+          "median_ms": 477.9,
+          "p95_ms": 1040.7
+        },
+        "on": {
+          "median_ms": 7.1,
+          "p95_ms": 14.6
+        },
+        "log_p95_ms": {
+          "off": 97.0,
+          "on": 120.8
+        },
+        "median_speedup_percent": 98.66
+      }
+    },
+    "gap0.0": {
+      "passes": {
+        "pass1": {
+          "n": 34,
+          "off": {
+            "median_ms": 738.6,
+            "p95_ms": 1120.6
+          },
+          "on": {
+            "median_ms": 777.5,
+            "p95_ms": 3096.3
+          },
+          "log_p95_ms": {
+            "off": 99.8,
+            "on": 115.1
+          },
+          "median_speedup_percent": -32.9
+        },
+        "pass2": {
+          "n": 34,
+          "off": {
+            "median_ms": 408.2,
+            "p95_ms": 1316.9
+          },
+          "on": {
+            "median_ms": 554.2,
+            "p95_ms": 2914.5
+          },
+          "log_p95_ms": {
+            "off": 69.5,
+            "on": 104.9
+          },
+          "median_speedup_percent": -78.82
+        }
+      },
+      "pooled": {
+        "n": 68,
+        "off": {
+          "median_ms": 541.4,
+          "p95_ms": 1120.6
+        },
+        "on": {
+          "median_ms": 705.6,
+          "p95_ms": 3055.6
+        },
+        "log_p95_ms": {
+          "off": 99.0,
+          "on": 114.6
+        },
+        "median_speedup_percent": -48.19
+      }
+    }
+  },
+  "rule": {
+    "median_speedup_at_least_5pct_both_passes_faster": true,
+    "p95_improves": true,
+    "log_p95_at_most_5pct_slower": false,
+    "no_gap_p95_at_most_5pct_slower": false,
+    "default_on": false
+  },
+  "settings": {
+    "passes": 2,
+    "seed": 1208,
+    "kept": 24
+  }
+}

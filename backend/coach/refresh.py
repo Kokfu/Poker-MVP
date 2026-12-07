@@ -1,10 +1,12 @@
-"""Rebuild an opponent's locked preflop policies after a hand is logged.
+"""Rebuild an opponent's locked preflop policy after a hand is logged.
 
 A logged hand changes the opponent's profile, so the next hand's first
 request would rebuild the locked preflop policy for its seat. With
 ``POKER_COACH_REFRESH_AFTER_LOG=1`` the server starts that work in the
-background right after logging, for both seats at the logged hand's stacks
-and blinds, as the startup warmup does for the two most-used opponents.
+background once the log response has been sent, at the logged hand's
+stacks and blinds, as the startup warmup does for the two most-used
+opponents. Heads-up seats alternate every hand, so only the next hand's
+seat (the opposite of the logged hand's) is rebuilt.
 The result is the same exact policy under the same cache key; a request
 that arrives during the rebuild waits for it instead of repeating it.
 """
@@ -53,18 +55,18 @@ def _refresh(opponent: str) -> None:
         return
     settings = {"small_blind": logged.small_blind, "big_blind": logged.big_blind,
                 "hero_stack": logged.hero_stack, "villain_stack": logged.villain_stack}
-    opening = min(int(2.5 * logged.big_blind), logged.villain_stack)
-    for spot in (
-        Spot(["As", "Kd"], hero_position="button", **settings),
-        Spot(["As", "Kd"], hero_position="big_blind", actions=[SpotAction("villain", "raise", opening)], **settings),
-    ):
-        try:
-            advise(spot, opponent=opponent)
-        except ValueError:
-            continue  # stacks too short for this opening; the request path handles it
-        except Exception:
-            _LOG.exception("Coach profile refresh failed")
-            return
+    if logged.hero_position == "big_blind":
+        spot = Spot(["As", "Kd"], hero_position="button", **settings)
+    else:
+        opening = min(int(2.5 * logged.big_blind), logged.villain_stack)
+        spot = Spot(["As", "Kd"], hero_position="big_blind", actions=[SpotAction("villain", "raise", opening)],
+                    **settings)
+    try:
+        advise(spot, opponent=opponent)
+    except ValueError:
+        pass  # stacks too short for this opening; the request path handles it
+    except Exception:
+        _LOG.exception("Coach profile refresh failed")
 
 
 def wait() -> None:
