@@ -1,0 +1,302 @@
+{
+  "passes": {
+    "pass1": {
+      "preflop": {
+        "off": {
+          "n": 35,
+          "median_ms": 7.5,
+          "p95_ms": 441.2
+        },
+        "on": {
+          "n": 35,
+          "median_ms": 7.3,
+          "p95_ms": 455.0
+        },
+        "median_speedup_percent": -0.62,
+        "hits": 0
+      },
+      "flop": {
+        "off": {
+          "n": 37,
+          "median_ms": 174.5,
+          "p95_ms": 552.6
+        },
+        "on": {
+          "n": 37,
+          "median_ms": 88.8,
+          "p95_ms": 211.2
+        },
+        "median_speedup_percent": 53.77,
+        "hits": 26
+      },
+      "turn": {
+        "off": {
+          "n": 33,
+          "median_ms": 80.5,
+          "p95_ms": 507.5
+        },
+        "on": {
+          "n": 33,
+          "median_ms": 81.6,
+          "p95_ms": 229.6
+        },
+        "median_speedup_percent": 51.45,
+        "hits": 23
+      },
+      "river": {
+        "off": {
+          "n": 15,
+          "median_ms": 66.1,
+          "p95_ms": 285.0
+        },
+        "on": {
+          "n": 15,
+          "median_ms": 16.4,
+          "p95_ms": 94.5
+        },
+        "median_speedup_percent": 70.16,
+        "hits": 14
+      },
+      "all": {
+        "off": {
+          "n": 120,
+          "median_ms": 106.8,
+          "p95_ms": 483.5
+        },
+        "on": {
+          "n": 120,
+          "median_ms": 47.1,
+          "p95_ms": 341.9
+        },
+        "median_speedup_percent": 43.31,
+        "hits": 63
+      }
+    },
+    "pass2": {
+      "preflop": {
+        "off": {
+          "n": 35,
+          "median_ms": 7.6,
+          "p95_ms": 616.1
+        },
+        "on": {
+          "n": 35,
+          "median_ms": 7.5,
+          "p95_ms": 465.4
+        },
+        "median_speedup_percent": 1.79,
+        "hits": 0
+      },
+      "flop": {
+        "off": {
+          "n": 37,
+          "median_ms": 177.2,
+          "p95_ms": 580.6
+        },
+        "on": {
+          "n": 37,
+          "median_ms": 91.7,
+          "p95_ms": 221.0
+        },
+        "median_speedup_percent": 47.08,
+        "hits": 23
+      },
+      "turn": {
+        "off": {
+          "n": 33,
+          "median_ms": 64.9,
+          "p95_ms": 480.4
+        },
+        "on": {
+          "n": 33,
+          "median_ms": 40.8,
+          "p95_ms": 145.8
+        },
+        "median_speedup_percent": 58.71,
+        "hits": 23
+      },
+      "river": {
+        "off": {
+          "n": 15,
+          "median_ms": 86.0,
+          "p95_ms": 302.4
+        },
+        "on": {
+          "n": 15,
+          "median_ms": 15.6,
+          "p95_ms": 67.0
+        },
+        "median_speedup_percent": 75.72,
+        "hits": 12
+      },
+      "all": {
+        "off": {
+          "n": 120,
+          "median_ms": 79.1,
+          "p95_ms": 464.6
+        },
+        "on": {
+          "n": 120,
+          "median_ms": 35.5,
+          "p95_ms": 374.8
+        },
+        "median_speedup_percent": 40.01,
+        "hits": 58
+      }
+    }
+  },
+  "pooled": {
+    "preflop": {
+      "off": {
+        "median_ms": 7.5,
+        "p95_ms": 441.2
+      },
+      "on": {
+        "median_ms": 7.4,
+        "p95_ms": 455.0
+      },
+      "median_speedup_percent": 0.46
+    },
+    "flop": {
+      "off": {
+        "median_ms": 175.8,
+        "p95_ms": 552.6
+      },
+      "on": {
+        "median_ms": 90.7,
+        "p95_ms": 211.2
+      },
+      "median_speedup_percent": 50.62
+    },
+    "turn": {
+      "off": {
+        "median_ms": 67.8,
+        "p95_ms": 480.4
+      },
+      "on": {
+        "median_ms": 61.7,
+        "p95_ms": 182.7
+      },
+      "median_speedup_percent": 57.02
+    },
+    "river": {
+      "off": {
+        "median_ms": 78.8,
+        "p95_ms": 290.8
+      },
+      "on": {
+        "median_ms": 16.0,
+        "p95_ms": 69.5
+      },
+      "median_speedup_percent": 72.14
+    },
+    "all": {
+      "off": {
+        "median_ms": 91.8,
+        "p95_ms": 480.4
+      },
+      "on": {
+        "median_ms": 36.9,
+        "p95_ms": 353.3
+      },
+      "median_speedup_percent": 40.4
+    }
+  },
+  "kinds": {
+    "pass1": {
+      "chip": {
+        "n": 88,
+        "hits": 46,
+        "on_p95_ms": 352.6,
+        "off_p95_ms": 470.5,
+        "on_median_ms": 10.7,
+        "off_median_ms": 57.9
+      },
+      "typed": {
+        "n": 32,
+        "hits": 17,
+        "on_p95_ms": 341.8,
+        "off_p95_ms": 552.6,
+        "on_median_ms": 126.0,
+        "off_median_ms": 180.1
+      }
+    },
+    "pass2": {
+      "chip": {
+        "n": 84,
+        "hits": 45,
+        "on_p95_ms": 375.0,
+        "off_p95_ms": 464.6,
+        "on_median_ms": 14.1,
+        "off_median_ms": 78.8
+      },
+      "typed": {
+        "n": 36,
+        "hits": 13,
+        "on_p95_ms": 345.1,
+        "off_p95_ms": 580.6,
+        "on_median_ms": 92.7,
+        "off_median_ms": 101.3
+      }
+    }
+  },
+  "misses": {
+    "pass1": {
+      "n": 57,
+      "on_p95_ms": 359.4,
+      "off_p95_ms": 407.2,
+      "p95_slower_percent": -11.74,
+      "median_paired_speedup_percent": -0.34
+    },
+    "pass2": {
+      "n": 62,
+      "on_p95_ms": 415.7,
+      "off_p95_ms": 416.5,
+      "p95_slower_percent": -0.18,
+      "median_paired_speedup_percent": 1.21
+    }
+  },
+  "presolve_status": {
+    "pass1": {
+      "queued": 0,
+      "running": 0,
+      "scheduled": 866,
+      "discarded": 0,
+      "completed": 866,
+      "saved": 328,
+      "hits": 76,
+      "failed": 0
+    },
+    "pass2": {
+      "queued": 0,
+      "running": 0,
+      "scheduled": 866,
+      "discarded": 0,
+      "completed": 866,
+      "saved": 328,
+      "hits": 71,
+      "failed": 0
+    }
+  },
+  "keep_rule": {
+    "qualifying_streets": [
+      "flop",
+      "turn",
+      "river"
+    ],
+    "streets_slower_than_2pct": [],
+    "streets_p95_worse": [
+      "preflop"
+    ],
+    "passes_misses_p95_slower_than_5pct": [],
+    "keep": false
+  },
+  "settings": {
+    "mode": "alternatives",
+    "gap_seconds": 1.0,
+    "passes": 2,
+    "per_street": 16,
+    "seed": 1208,
+    "chunk": 12
+  }
+}
