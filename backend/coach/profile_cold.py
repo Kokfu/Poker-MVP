@@ -53,9 +53,12 @@ class ComponentClock:
 
 def clear_cold_caches():
     from solver import bot
+    from . import solve_disk
     from .advisor import _SOLVES
     from .service import _PROFILES
 
+    if hasattr(solve_disk, "flush"):
+        solve_disk.flush()  # earlier requests' cache writes land before the caller deletes the cache
     _SOLVES.clear()
     bot._EQUITY_CACHE.clear()
     bot._PREFLOP_CACHE.clear()
@@ -66,6 +69,9 @@ def scratch_coach(stack, fixture, directory, *, use_disk=False):
     from .store import HandStore
 
     scratch = stack.enter_context(TemporaryDirectory(prefix="coach-cold-", dir=directory))
+    from . import solve_disk
+
+    stack.callback(solve_disk.flush)  # pending cache writes finish before the folder is removed
     database = Path(scratch) / "coach.sqlite"
     stack.enter_context(patch.dict(os.environ, {
         "COACH_DB_PATH": str(database), "POKER_COACH_WARMUP": "0",

@@ -208,6 +208,7 @@ def test_disk_advice_survives_memory_eviction_and_disposable_cache_damage(monkey
     try:
         expected = comparable(advise(flop, store=store))
         assert calls == ["flop"]
+        solve_disk.flush()  # cache writes run after the answer
         assert cache.is_file()
         _SOLVES.clear()
         assert comparable(advise(flop, store=store)) == expected
@@ -240,7 +241,9 @@ def test_locked_preflop_disk_policy_matches_after_memory_eviction(monkeypatch, t
     _PREFLOP_CACHE.clear()
     try:
         expected = advisor._preflop_policy(100, 0, initial)(root)
+        solve_disk.flush()  # cache writes run after the answer
         assert advisor.disk_path.is_file()
+        solve_disk.flush()
         _PREFLOP_CACHE.clear()
         np.testing.assert_array_equal(advisor._preflop_policy(100, 0, initial)(root), expected)
         assert calls == [("confidence", initial)]
@@ -248,6 +251,7 @@ def test_locked_preflop_disk_policy_matches_after_memory_eviction(monkeypatch, t
 
         advisor.lock_weighting = "capped"
         np.testing.assert_array_equal(advisor._preflop_policy(100, 0, initial)(root), expected)
+        solve_disk.flush()
         _PREFLOP_CACHE.clear()
         np.testing.assert_array_equal(advisor._preflop_policy(100, 0, initial)(root), expected)
         advisor.lock_weighting = "confidence"
@@ -258,10 +262,12 @@ def test_locked_preflop_disk_policy_matches_after_memory_eviction(monkeypatch, t
         np.testing.assert_array_equal(advisor._preflop_policy(100, 0, initial)(root), expected)
         assert len(calls) == 4
         np.testing.assert_array_equal(advisor._preflop_policy(100, 0, initial)(root), expected)
+        solve_disk.flush()
         _PREFLOP_CACHE.clear()
         np.testing.assert_array_equal(advisor._preflop_policy(100, 0, initial)(root), expected)
         assert len(calls) == 4
     finally:
+        solve_disk.flush()
         _PREFLOP_CACHE.clear()
 
 
@@ -535,7 +541,36 @@ def test_delete_all_invalidates_a_pending_disk_cache_write(monkeypatch, tmp_path
         finally:
             release.set()
         assert pending.result(timeout=5) is value
+    solve_disk.flush()
     assert not cache.exists()
 
     assert load() is value
+    solve_disk.flush()
     assert cache.is_file()
+
+
+def test_disk_cache_write_runs_after_the_answer(monkeypatch, tmp_path):
+    store = HandStore(tmp_path / "behind.sqlite")
+    store.summary()
+    cache = tmp_path / "behind.exact-solves.sqlite"
+    value = SimpleNamespace(solver=object(), unlocked_average=None, sized_info=None,
+                            locked_nodes=1, candidate_locks=1, seconds=0.)
+    release = Event()
+
+    def pack(solve):
+        assert release.wait(timeout=5)
+        return b"synthetic disk cache payload"
+
+    monkeypatch.setattr(solve_disk, "_pack", pack)
+    try:
+        # The answer comes back while its cache entry is still being packed.
+        assert solve_disk.load_or_compute(cache, ("behind",), None, None, None, lambda: value) is value
+        assert not cache.exists()
+    finally:
+        release.set()
+    solve_disk.flush()
+    connection = sqlite3.connect(cache)
+    try:
+        assert connection.execute("SELECT count(*) FROM exact_solves").fetchone() == (1,)
+    finally:
+        connection.close()

@@ -1,0 +1,359 @@
+{
+ "note": "Back-to-back single runs, not paired: before2 = main 4d3b17f snapshot, after2 = branch working tree at 9a0ac8b. Same scripts as the item 1 baseline.",
+ "runs": {
+  "before2": {
+   "load": [
+    "19:12:16 start ref-first-use load free_mb=3144 cpu_load=13",
+    "19:13:58 start ref-prefetch600 load free_mb=2854 cpu_load=6",
+    "19:15:58 start seq-first-use load free_mb=3834 cpu_load=13",
+    "19:16:41 start seq-sequence load free_mb=3349 cpu_load=10"
+   ],
+   "ref-first-use": {
+    "exact_matches": 192,
+    "milliseconds": {
+     "preflop": {
+      "median": 3.48,
+      "p95": 435.58
+     },
+     "flop": {
+      "median": 367.42,
+      "p95": 559.59
+     },
+     "postflop": {
+      "median": 558.91,
+      "p95": 1219.11
+     },
+     "turn": {
+      "median": 607.6,
+      "p95": 1118.36
+     },
+     "river": {
+      "median": 762.07,
+      "p95": 1464.25
+     }
+    }
+   },
+   "ref-prefetch600": {
+    "exact_matches": 192,
+    "milliseconds": {
+     "preflop": {
+      "median": 3.42,
+      "p95": 414.41
+     },
+     "flop": {
+      "median": 10.52,
+      "p95": 22.04
+     },
+     "postflop": {
+      "median": 14.6,
+      "p95": 607.87
+     },
+     "turn": {
+      "median": 49.21,
+      "p95": 499.47
+     },
+     "river": {
+      "median": 190.34,
+      "p95": 871.46
+     }
+    }
+   },
+   "seq-first-use": [
+    {
+     "mode": "first-use",
+     "street": "flop",
+     "requests": 16,
+     "median_ms": 524.86,
+     "p95_ms": 1454.33
+    },
+    {
+     "mode": "first-use",
+     "street": "postflop",
+     "requests": 48,
+     "median_ms": 741.03,
+     "p95_ms": 1549.5
+    },
+    {
+     "mode": "first-use",
+     "street": "turn",
+     "requests": 16,
+     "median_ms": 568.26,
+     "p95_ms": 1591.01
+    },
+    {
+     "mode": "first-use",
+     "street": "river",
+     "requests": 16,
+     "median_ms": 1087.75,
+     "p95_ms": 1549.57
+    }
+   ],
+   "seq-sequence": [
+    {
+     "mode": "sequence",
+     "street": "flop",
+     "requests": 16,
+     "median_ms": 360.25,
+     "p95_ms": 559.62
+    },
+    {
+     "mode": "sequence",
+     "street": "postflop",
+     "requests": 48,
+     "median_ms": 299.24,
+     "p95_ms": 551.92
+    },
+    {
+     "mode": "sequence",
+     "street": "turn",
+     "requests": 16,
+     "median_ms": 273.08,
+     "p95_ms": 554.64
+    },
+    {
+     "mode": "sequence",
+     "street": "river",
+     "requests": 16,
+     "median_ms": 277.61,
+     "p95_ms": 435.88
+    }
+   ]
+  },
+  "after2": {
+   "load": [
+    "19:17:28 start ref-first-use load free_mb=3214 cpu_load=5",
+    "19:18:50 start ref-prefetch600 load free_mb=3094 cpu_load=26",
+    "19:20:40 start seq-first-use load free_mb=2670 cpu_load=2",
+    "19:21:14 start seq-sequence load free_mb=3577 cpu_load=3"
+   ],
+   "ref-first-use": {
+    "exact_matches": 192,
+    "milliseconds": {
+     "preflop": {
+      "median": 11.37,
+      "p95": 350.8
+     },
+     "flop": {
+      "median": 310.62,
+      "p95": 495.17
+     },
+     "postflop": {
+      "median": 451.7,
+      "p95": 995.32
+     },
+     "turn": {
+      "median": 470.31,
+      "p95": 910.1
+     },
+     "river": {
+      "median": 600.06,
+      "p95": 1297.68
+     }
+    }
+   },
+   "ref-prefetch600": {
+    "exact_matches": 192,
+    "milliseconds": {
+     "preflop": {
+      "median": 13.77,
+      "p95": 357.55
+     },
+     "flop": {
+      "median": 10.33,
+      "p95": 22.29
+     },
+     "postflop": {
+      "median": 11.04,
+      "p95": 412.24
+     },
+     "turn": {
+      "median": 11.41,
+      "p95": 326.2
+     },
+     "river": {
+      "median": 51.15,
+      "p95": 667.89
+     }
+    }
+   },
+   "seq-first-use": [
+    {
+     "mode": "first-use",
+     "street": "flop",
+     "requests": 16,
+     "median_ms": 414.35,
+     "p95_ms": 968.48
+    },
+    {
+     "mode": "first-use",
+     "street": "postflop",
+     "requests": 48,
+     "median_ms": 550.75,
+     "p95_ms": 1254.01
+    },
+    {
+     "mode": "first-use",
+     "street": "turn",
+     "requests": 16,
+     "median_ms": 421.52,
+     "p95_ms": 1155.96
+    },
+    {
+     "mode": "first-use",
+     "street": "river",
+     "requests": 16,
+     "median_ms": 877.34,
+     "p95_ms": 1280.38
+    }
+   ],
+   "seq-sequence": [
+    {
+     "mode": "sequence",
+     "street": "flop",
+     "requests": 16,
+     "median_ms": 299.02,
+     "p95_ms": 483.11
+    },
+    {
+     "mode": "sequence",
+     "street": "postflop",
+     "requests": 48,
+     "median_ms": 267.97,
+     "p95_ms": 483.11
+    },
+    {
+     "mode": "sequence",
+     "street": "turn",
+     "requests": 16,
+     "median_ms": 258.88,
+     "p95_ms": 515.51
+    },
+    {
+     "mode": "sequence",
+     "street": "river",
+     "requests": 16,
+     "median_ms": 245.55,
+     "p95_ms": 390.67
+    }
+   ]
+  },
+  "after1": {
+   "load": [
+    "19:07:31 start ref-first-use load free_mb=3375 cpu_load=12",
+    "19:08:56 start ref-prefetch600 load free_mb=3266 cpu_load=3",
+    "19:10:45 start seq-first-use load free_mb=3602 cpu_load=11",
+    "19:11:18 start seq-sequence load free_mb=3483 cpu_load=15"
+   ],
+   "ref-first-use": {
+    "exact_matches": 192,
+    "milliseconds": {
+     "preflop": {
+      "median": 14.92,
+      "p95": 351.33
+     },
+     "flop": {
+      "median": 301.35,
+      "p95": 507.25
+     },
+     "postflop": {
+      "median": 449.45,
+      "p95": 1015.02
+     },
+     "turn": {
+      "median": 447.04,
+      "p95": 923.98
+     },
+     "river": {
+      "median": 620.04,
+      "p95": 1299.36
+     }
+    }
+   },
+   "ref-prefetch600": {
+    "exact_matches": 192,
+    "milliseconds": {
+     "preflop": {
+      "median": 15.01,
+      "p95": 349.19
+     },
+     "flop": {
+      "median": 8.98,
+      "p95": 23.1
+     },
+     "postflop": {
+      "median": 11.21,
+      "p95": 417.23
+     },
+     "turn": {
+      "median": 12.06,
+      "p95": 334.53
+     },
+     "river": {
+      "median": 56.77,
+      "p95": 662.5
+     }
+    }
+   },
+   "seq-first-use": [
+    {
+     "mode": "first-use",
+     "street": "flop",
+     "requests": 16,
+     "median_ms": 423.48,
+     "p95_ms": 931.85
+    },
+    {
+     "mode": "first-use",
+     "street": "postflop",
+     "requests": 48,
+     "median_ms": 576.73,
+     "p95_ms": 1231.74
+    },
+    {
+     "mode": "first-use",
+     "street": "turn",
+     "requests": 16,
+     "median_ms": 411.49,
+     "p95_ms": 1172.44
+    },
+    {
+     "mode": "first-use",
+     "street": "river",
+     "requests": 16,
+     "median_ms": 842.45,
+     "p95_ms": 1246.47
+    }
+   ],
+   "seq-sequence": [
+    {
+     "mode": "sequence",
+     "street": "flop",
+     "requests": 16,
+     "median_ms": 293.32,
+     "p95_ms": 484.6
+    },
+    {
+     "mode": "sequence",
+     "street": "postflop",
+     "requests": 48,
+     "median_ms": 265.14,
+     "p95_ms": 479.46
+    },
+    {
+     "mode": "sequence",
+     "street": "turn",
+     "requests": 16,
+     "median_ms": 262.02,
+     "p95_ms": 505.76
+    },
+    {
+     "mode": "sequence",
+     "street": "river",
+     "requests": 16,
+     "median_ms": 242.89,
+     "p95_ms": 377.33
+    }
+   ]
+  }
+ }
+}

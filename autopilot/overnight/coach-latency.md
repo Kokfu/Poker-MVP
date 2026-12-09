@@ -403,3 +403,15 @@ With the memory caches cleared before an immediate identical
 repeat, disk-cache p95 was 0.297 seconds on the turn and 0.189
 seconds on the river. Each of the 24 repeats hit the disk cache.
 [Repeat measurements](postflop-speed-options.md#immediate-disk-cached-repeats)
+
+## December 8 speed night
+
+Three exact changes were kept: lock fitting batched per tree depth,
+board equity matrices built in two helper processes
+(`POKER_COACH_EQUITY_WORKERS`, 0 turns them off), and disk-cache writes
+moved after the answer. All 192 reference spots still match. Back to back
+with `main`, first-use p95 went from 436 / 560 / 1,118 / 1,464 ms to
+351 / 495 / 910 / 1,298 ms (preflop / flop / turn / river); the river
+still misses the 1.0 s target. Server presolve of the opponent's likely
+replies exists behind `POKER_COACH_PRESOLVE_WORKERS` and stays off by
+default. [Results](coach-speed-result-2026-12-08.md)

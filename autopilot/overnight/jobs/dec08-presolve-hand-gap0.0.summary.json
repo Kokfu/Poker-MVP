@@ -1,0 +1,283 @@
+{
+  "passes": {
+    "pass1": {
+      "preflop": {
+        "off": {
+          "n": 58,
+          "median_ms": 7.9,
+          "p95_ms": 739.1
+        },
+        "on": {
+          "n": 58,
+          "median_ms": 17.9,
+          "p95_ms": 712.2
+        },
+        "median_speedup_percent": -2.1,
+        "hits": 0
+      },
+      "flop": {
+        "off": {
+          "n": 55,
+          "median_ms": 477.6,
+          "p95_ms": 955.7
+        },
+        "on": {
+          "n": 55,
+          "median_ms": 499.6,
+          "p95_ms": 917.0
+        },
+        "median_speedup_percent": 0.25,
+        "hits": 0
+      },
+      "turn": {
+        "off": {
+          "n": 39,
+          "median_ms": 451.9,
+          "p95_ms": 869.3
+        },
+        "on": {
+          "n": 39,
+          "median_ms": 497.1,
+          "p95_ms": 847.5
+        },
+        "median_speedup_percent": -1.95,
+        "hits": 0
+      },
+      "river": {
+        "off": {
+          "n": 19,
+          "median_ms": 252.2,
+          "p95_ms": 693.8
+        },
+        "on": {
+          "n": 19,
+          "median_ms": 294.2,
+          "p95_ms": 628.5
+        },
+        "median_speedup_percent": 6.46,
+        "hits": 0
+      },
+      "all": {
+        "off": {
+          "n": 171,
+          "median_ms": 434.8,
+          "p95_ms": 828.7
+        },
+        "on": {
+          "n": 171,
+          "median_ms": 429.1,
+          "p95_ms": 854.0
+        },
+        "median_speedup_percent": -1.1,
+        "hits": 0
+      }
+    },
+    "pass2": {
+      "preflop": {
+        "off": {
+          "n": 58,
+          "median_ms": 4.0,
+          "p95_ms": 775.2
+        },
+        "on": {
+          "n": 58,
+          "median_ms": 7.3,
+          "p95_ms": 618.1
+        },
+        "median_speedup_percent": -1.8,
+        "hits": 0
+      },
+      "flop": {
+        "off": {
+          "n": 55,
+          "median_ms": 302.7,
+          "p95_ms": 884.6
+        },
+        "on": {
+          "n": 55,
+          "median_ms": 311.6,
+          "p95_ms": 716.5
+        },
+        "median_speedup_percent": -3.23,
+        "hits": 0
+      },
+      "turn": {
+        "off": {
+          "n": 39,
+          "median_ms": 277.5,
+          "p95_ms": 585.8
+        },
+        "on": {
+          "n": 39,
+          "median_ms": 296.9,
+          "p95_ms": 645.8
+        },
+        "median_speedup_percent": -5.73,
+        "hits": 0
+      },
+      "river": {
+        "off": {
+          "n": 19,
+          "median_ms": 169.8,
+          "p95_ms": 649.6
+        },
+        "on": {
+          "n": 19,
+          "median_ms": 178.8,
+          "p95_ms": 646.7
+        },
+        "median_speedup_percent": -4.49,
+        "hits": 0
+      },
+      "all": {
+        "off": {
+          "n": 171,
+          "median_ms": 254.9,
+          "p95_ms": 731.3
+        },
+        "on": {
+          "n": 171,
+          "median_ms": 261.7,
+          "p95_ms": 646.7
+        },
+        "median_speedup_percent": -2.83,
+        "hits": 0
+      }
+    }
+  },
+  "pooled": {
+    "preflop": {
+      "off": {
+        "median_ms": 6.1,
+        "p95_ms": 739.1
+      },
+      "on": {
+        "median_ms": 7.3,
+        "p95_ms": 687.5
+      },
+      "median_speedup_percent": -1.81
+    },
+    "flop": {
+      "off": {
+        "median_ms": 372.9,
+        "p95_ms": 884.6
+      },
+      "on": {
+        "median_ms": 376.2,
+        "p95_ms": 881.6
+      },
+      "median_speedup_percent": -2.25
+    },
+    "turn": {
+      "off": {
+        "median_ms": 335.6,
+        "p95_ms": 831.6
+      },
+      "on": {
+        "median_ms": 367.9,
+        "p95_ms": 830.2
+      },
+      "median_speedup_percent": -3.43
+    },
+    "river": {
+      "off": {
+        "median_ms": 221.8,
+        "p95_ms": 649.6
+      },
+      "on": {
+        "median_ms": 220.3,
+        "p95_ms": 628.5
+      },
+      "median_speedup_percent": -0.66
+    },
+    "all": {
+      "off": {
+        "median_ms": 302.3,
+        "p95_ms": 810.5
+      },
+      "on": {
+        "median_ms": 306.5,
+        "p95_ms": 764.4
+      },
+      "median_speedup_percent": -2.18
+    }
+  },
+  "kinds": {
+    "pass1": {
+      "decision": {
+        "n": 171,
+        "hits": 0,
+        "on_p95_ms": 854.0,
+        "off_p95_ms": 828.7,
+        "on_median_ms": 429.1,
+        "off_median_ms": 434.8
+      }
+    },
+    "pass2": {
+      "decision": {
+        "n": 171,
+        "hits": 0,
+        "on_p95_ms": 646.7,
+        "off_p95_ms": 731.3,
+        "on_median_ms": 261.7,
+        "off_median_ms": 254.9
+      }
+    }
+  },
+  "misses": {
+    "pass1": {
+      "n": 171,
+      "on_p95_ms": 854.0,
+      "off_p95_ms": 828.7,
+      "p95_slower_percent": 3.05,
+      "median_paired_speedup_percent": -1.1
+    },
+    "pass2": {
+      "n": 171,
+      "on_p95_ms": 646.7,
+      "off_p95_ms": 731.3,
+      "p95_slower_percent": -11.58,
+      "median_paired_speedup_percent": -2.83
+    }
+  },
+  "presolve_status": {
+    "pass1": {
+      "queued": 0,
+      "running": 2,
+      "scheduled": 866,
+      "discarded": 733,
+      "completed": 132,
+      "saved": 47,
+      "hits": 0,
+      "failed": 0
+    },
+    "pass2": {
+      "queued": 0,
+      "running": 1,
+      "scheduled": 866,
+      "discarded": 734,
+      "completed": 131,
+      "saved": 49,
+      "hits": 0,
+      "failed": 0
+    }
+  },
+  "keep_rule": {
+    "qualifying_streets": [],
+    "streets_slower_than_2pct": [
+      "flop",
+      "turn"
+    ],
+    "streets_p95_worse": [],
+    "passes_misses_p95_slower_than_5pct": [],
+    "keep": false
+  },
+  "settings": {
+    "mode": "hand",
+    "gap_seconds": 0.0,
+    "passes": 2,
+    "per_street": 16,
+    "seed": 1208,
+    "chunk": 12
+  }
+}

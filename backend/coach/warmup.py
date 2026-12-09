@@ -36,6 +36,30 @@ def _warm_common_spots(stop: Event) -> None:
 
 @asynccontextmanager
 async def coach_lifespan(app):
+    from . import presolve
+
+    await run_in_threadpool(presolve.start)
+    try:
+        async with _lifespan_without_presolve(app):
+            yield
+    finally:
+        await run_in_threadpool(presolve.stop)
+
+
+@asynccontextmanager
+async def _lifespan_without_presolve(app):
+    from . import equity_pool
+
+    equity_pool.start()
+    try:
+        async with _warmup_lifespan(app):
+            yield
+    finally:
+        await run_in_threadpool(equity_pool.stop)
+
+
+@asynccontextmanager
+async def _warmup_lifespan(app):
     app.state.coach_warmup = None
     if getenv("POKER_COACH_WARMUP") == "0":
         yield
