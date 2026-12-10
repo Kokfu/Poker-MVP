@@ -126,6 +126,29 @@ the log request's p95 is at most 5% slower; with no gap the first
 requests' p95 is at most 5% slower. It becomes the default only if it
 passes; otherwise it stays off by default and the numbers are reported.
 
+### D. Grouped lock pass (amendment, 09:20 MYT, before any candidate is timed)
+
+Added after profiling candidate A (lock fitting is then about a quarter of
+cold time, a third of it Python per node). On top of A, with depth groups:
+the lock pass of `policy` keeps each stale player's reaches in one array
+and propagates them one depth group at a time (one product per group
+instead of one per child), reusing the stacked rows for the strategy
+cache; and `_fit_locked_level` computes one depth's lock targets
+(`target_from_aggregate`) for all its nodes at once. A group's share sum
+adds its members left to right, as NumPy sums fewer than 8 terms (checked
+on 200,000 random sums), with zero padding after them (shares are
+positive); nodes whose groups overlap or have 8 or more actions keep the
+per-node targets. Proof: the same byte-for-byte test, with lock groups of
+1-3 disjoint parts in random order, some actions in none, against a
+reference that uses the per-node targets and pass; mutation checks on both
+new paths fail it.
+
+A and D are timed in one paired job with three arms: `main` 66812f8, A
+and A+D, comparisons A vs `main`, A+D vs A (the commit before it) and A+D
+vs `main`. D is kept only if A is kept and A+D passes the keep rule against
+both A and `main`. If A is dropped, D is dropped with it (its lock pass
+needs the groups) and reported.
+
 ## Target
 
 p95 at or below 1.0 s on each street in the first-use reference
