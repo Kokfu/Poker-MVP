@@ -126,7 +126,7 @@ the log request's p95 is at most 5% slower; with no gap the first
 requests' p95 is at most 5% slower. It becomes the default only if it
 passes; otherwise it stays off by default and the numbers are reported.
 
-### D. Grouped lock pass (amendment, 09:20 MYT, before any candidate is timed)
+### D. Grouped lock pass (amendment, 09:00 MYT, before any candidate is timed)
 
 Added after profiling candidate A (lock fitting is then about a quarter of
 cold time, a third of it Python per node). On top of A, with depth groups:
