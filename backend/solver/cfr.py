@@ -87,24 +87,6 @@ def fit_frequencies_many(sigma: np.ndarray, reach: np.ndarray, target: np.ndarra
 
 
 @dataclass
-class _DepthGroup:
-    """Decision nodes of one depth with the same player and action count.
-
-    Their regrets, strategy sums and uniform strategies live in one stacked
-    (nodes, actions, combos) array each; the per-node entries of
-    ``RangeSolver.regret`` and ``strategy_sum`` are views of these rows.
-    """
-    player: int
-    nodes: list
-    index: np.ndarray  # (k,) node indices
-    children: np.ndarray  # (k, actions) child node indices
-    regret: np.ndarray
-    strategy_sum: np.ndarray
-    uniform: np.ndarray
-    locked: bool
-
-
-@dataclass
 class SolveResult:
     tree: StreetTree
     average: dict[int, np.ndarray]  # decision node -> (actions, combos of its player)
@@ -182,60 +164,11 @@ class RangeSolver:
         for node in self.decisions:
             levels.setdefault(depth[node.index], []).append(node)
         self._levels = [levels[key] for key in sorted(levels)]
-        # Depth groups (see _DepthGroup) let one NumPy call per group replace
-        # one per node in the DCFR loop. Only the plain solver uses them:
-        # subclasses may override the per-node methods.
-        self._groups = self._build_groups() if self._batch_depth and type(self) is RangeSolver else None
         # A player's current strategies (locks included) depend only on that
         # player's own regrets, so they are reused until those regrets change.
         self._regret_version = [0, 0]
         self._player_cache: list[tuple[int, dict[int, np.ndarray]] | None] = [None, None]
         self._reach_cache: list[tuple[int, np.ndarray] | None] = [None, None]
-
-    def _build_groups(self) -> list[_DepthGroup] | None:
-        """Stack each depth's nodes by (player, action count), without padding.
-
-        Every element is then computed by the same operations, in the same
-        order, as the per-node code: an action-axis sum over fewer than 8
-        terms adds the rows one by one whatever the array's other axes are.
-        Zero padding is never used, because adding +0.0 turns -0.0 into +0.0.
-        """
-        if any(len(node.actions) >= 8 for node in self.decisions):
-            return None  # NumPy sums 8 or more terms pairwise along a contiguous axis
-        groups = []
-        for level in self._levels:
-            shapes: dict[tuple[int, int], list[Node]] = {}
-            for node in level:
-                shapes.setdefault((node.player, len(node.actions)), []).append(node)
-            for (player, count), nodes in shapes.items():
-                shape = (len(nodes), count, self.sizes[player])
-                group = _DepthGroup(
-                    player, nodes, np.array([node.index for node in nodes], dtype=np.intp),
-                    np.array([node.children for node in nodes], dtype=np.intp),
-                    np.zeros(shape), np.zeros(shape), np.full(shape, 1.0 / count),
-                    any(node.index in self.locks for node in nodes))
-                for row, node in enumerate(nodes):
-                    self.regret[node.index] = group.regret[row]
-                    self.strategy_sum[node.index] = group.strategy_sum[row]
-                    self._uniform[node.index] = group.uniform[row]
-                groups.append(group)
-        return groups
-
-    def _batched(self) -> bool:
-        return self._groups is not None and self._batch_depth and self._policy_cache
-
-    def _current_groups(self, player: int) -> dict[int, np.ndarray]:
-        """``current`` for every group of ``player``, as stacked arrays."""
-        result = {}
-        for position, group in enumerate(self._groups):
-            if group.player != player:
-                continue
-            positive = np.maximum(group.regret, 0.0)
-            total = positive.sum(axis=1)
-            has_total = total > 0
-            result[position] = np.where(has_total[:, None, :], positive / np.where(has_total, total, 1.0)[:, None, :],
-                                        group.uniform)
-        return result
 
     # ------------------------------------------------------------------ core
     def current(self, node: Node) -> np.ndarray:
@@ -292,25 +225,6 @@ class RangeSolver:
             reaches.append(cached[1])
         return reaches[traverser], reaches[1 - traverser]
 
-    def _group_reaches(self, traverser: int):
-        """``_current_reaches`` with one product per depth group."""
-        reaches = []
-        for player, version in enumerate(self._regret_version):
-            cached = self._reach_cache[player]
-            if cached is None or cached[0] != version:
-                sigma = self._player_cache[player][2]
-                reach = np.empty((self._num_nodes, self.sizes[player]))
-                reach[self.tree.root] = self.ranges[player]
-                for position, group in enumerate(self._groups):  # parents' depths first
-                    own = reach[group.index][:, None, :]
-                    if group.player == player:
-                        reach[group.children] = own * sigma[position]
-                    else:
-                        reach[group.children] = own
-                cached = self._reach_cache[player] = (version, reach)
-            reaches.append(cached[1])
-        return reaches[traverser], reaches[1 - traverser]
-
     def _terminal_values(self, traverser: int, opp: np.ndarray) -> np.ndarray:
         values = np.zeros((self._num_nodes, self.sizes[traverser]))
         if len(self._leaf_index):
@@ -349,13 +263,8 @@ class RangeSolver:
         positive_discount = t ** ALPHA / (t ** ALPHA + 1)
         negative_discount = t ** BETA / (t ** BETA + 1)
         average_weight = (t / (t + 1)) ** GAMMA
-        batched = self._batched()
         for traverser in (0, 1):
             strategies = self.policy(self.current)
-            if batched:
-                self._iterate_groups(traverser, positive_discount, negative_discount, average_weight)
-                self._regret_version[traverser] += 1
-                continue
             if type(self) is RangeSolver and self._policy_cache:
                 # Only the last traverser's regrets changed. The other
                 # player's reach is determined by their own policy alone.
@@ -378,35 +287,8 @@ class RangeSolver:
                 self.strategy_sum[node.index] += own[node.index] * sigma
             self._regret_version[traverser] += 1
 
-    def _iterate_groups(self, traverser: int, positive_discount: float, negative_discount: float,
-                        average_weight: float) -> None:
-        """The backward pass and regret update of ``iterate``, one depth group at a time.
-
-        Each element gets exactly the per-node operations: deeper groups
-        first, so every child value is final before its parent reads it.
-        """
-        own, opp = self._group_reaches(traverser)
-        sigma = self._player_cache[traverser][2]
-        values = self._terminal_values(traverser, opp)
-        for position in range(len(self._groups) - 1, -1, -1):
-            group = self._groups[position]
-            children = values[group.children]
-            if group.player != traverser:
-                values[group.index] = children.sum(axis=1)
-                continue
-            strategy = sigma[position]
-            value = (strategy * children).sum(axis=1)
-            values[group.index] = value
-            regret = group.regret
-            regret *= np.where(regret > 0, positive_discount, negative_discount)
-            regret += children - value[:, None, :]
-            group.strategy_sum *= average_weight
-            group.strategy_sum += own[group.index][:, None, :] * strategy
-
     # Subclasses that change regrets outside iterate() must turn the cache off.
     _policy_cache = True
-    # Run the DCFR loop per depth group instead of per node (same arithmetic).
-    _batch_depth = True
     # Fit the locked nodes of one depth together (same arithmetic per node).
     _batch_locks = True
 
@@ -422,22 +304,10 @@ class RangeSolver:
         """
         cacheable = self._policy_cache and base == self.current
         valid = [cacheable and self._player_cache[p] is not None and self._player_cache[p][0] == self._regret_version[p] for p in (0, 1)]
-        stale = [p for p in (0, 1) if not valid[p]]
-        grouped = cacheable and self._batched()
-        current = {}
-        if grouped:
-            for player in stale:
-                current.update(self._current_groups(player))
-            fresh = {}
-            for position, sigma in current.items():
-                for row, node in enumerate(self._groups[position].nodes):
-                    fresh[node.index] = sigma[row]
         strategies = {}
         for node in self.decisions:
-            if valid[node.player]:
-                strategies[node.index] = self._player_cache[node.player][1][node.index]
-            else:
-                strategies[node.index] = fresh[node.index] if grouped else base(node)
+            strategies[node.index] = self._player_cache[node.player][1][node.index] if valid[node.player] else base(node)
+        stale = [p for p in (0, 1) if not valid[p]]
         if self.locks and stale:
             # Each player's own reach depends only on that player's strategies.
             # A node's reach depends only on its ancestors, so the locked nodes
@@ -459,14 +329,7 @@ class RangeSolver:
                             reach[q][child] = here * sigma[action] if q == node.player else here
         if cacheable:
             for p in stale:
-                stacked = None
-                if grouped:
-                    # Groups with a locked node take the fitted rows, stacked once.
-                    stacked = {position: np.stack([strategies[node.index] for node in group.nodes]) if group.locked
-                               else current[position]
-                               for position, group in enumerate(self._groups) if group.player == p}
-                self._player_cache[p] = (self._regret_version[p],
-                                         {n.index: strategies[n.index] for n in self.decisions if n.player == p}, stacked)
+                self._player_cache[p] = (self._regret_version[p], {n.index: strategies[n.index] for n in self.decisions if n.player == p})
         return strategies
 
     def _fit_locked(self, node: Node, strategies: dict[int, np.ndarray], own: np.ndarray) -> None:
