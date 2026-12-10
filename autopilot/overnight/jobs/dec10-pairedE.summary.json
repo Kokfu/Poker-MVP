@@ -1,0 +1,260 @@
+{
+  "passes": {
+    "pass1": {
+      "preflop": {
+        "control": {
+          "median_ms": 57.7,
+          "p95_ms": 445.4
+        },
+        "cE1": {
+          "median_ms": 66.4,
+          "p95_ms": 453.1
+        },
+        "cE12": {
+          "median_ms": 126.6,
+          "p95_ms": 501.8
+        },
+        "cE1_vs_control": -1.46,
+        "cE12_vs_cE1": 0.37,
+        "cE12_vs_control": -1.55
+      },
+      "flop": {
+        "control": {
+          "median_ms": 660.5,
+          "p95_ms": 913.0
+        },
+        "cE1": {
+          "median_ms": 680.4,
+          "p95_ms": 1006.3
+        },
+        "cE12": {
+          "median_ms": 666.1,
+          "p95_ms": 923.9
+        },
+        "cE1_vs_control": 4.16,
+        "cE12_vs_cE1": 1.32,
+        "cE12_vs_control": 5.09
+      },
+      "turn": {
+        "control": {
+          "median_ms": 900.1,
+          "p95_ms": 1600.1
+        },
+        "cE1": {
+          "median_ms": 933.6,
+          "p95_ms": 1454.5
+        },
+        "cE12": {
+          "median_ms": 926.6,
+          "p95_ms": 1900.4
+        },
+        "cE1_vs_control": 2.92,
+        "cE12_vs_cE1": 0.22,
+        "cE12_vs_control": 2.33
+      },
+      "river": {
+        "control": {
+          "median_ms": 1035.7,
+          "p95_ms": 1770.4
+        },
+        "cE1": {
+          "median_ms": 960.7,
+          "p95_ms": 1717.6
+        },
+        "cE12": {
+          "median_ms": 1033.2,
+          "p95_ms": 3858.0
+        },
+        "cE1_vs_control": 1.69,
+        "cE12_vs_cE1": -2.19,
+        "cE12_vs_control": -0.96
+      }
+    },
+    "pass2": {
+      "preflop": {
+        "control": {
+          "median_ms": 48.7,
+          "p95_ms": 561.5
+        },
+        "cE1": {
+          "median_ms": 49.9,
+          "p95_ms": 619.5
+        },
+        "cE12": {
+          "median_ms": 49.2,
+          "p95_ms": 555.8
+        },
+        "cE1_vs_control": -4.32,
+        "cE12_vs_cE1": 0.39,
+        "cE12_vs_control": -1.94
+      },
+      "flop": {
+        "control": {
+          "median_ms": 721.4,
+          "p95_ms": 1164.0
+        },
+        "cE1": {
+          "median_ms": 777.8,
+          "p95_ms": 1166.3
+        },
+        "cE12": {
+          "median_ms": 776.1,
+          "p95_ms": 1135.3
+        },
+        "cE1_vs_control": 3.55,
+        "cE12_vs_cE1": -6.33,
+        "cE12_vs_control": 4.59
+      },
+      "turn": {
+        "control": {
+          "median_ms": 1064.2,
+          "p95_ms": 1580.4
+        },
+        "cE1": {
+          "median_ms": 996.7,
+          "p95_ms": 1522.2
+        },
+        "cE12": {
+          "median_ms": 1095.6,
+          "p95_ms": 1654.3
+        },
+        "cE1_vs_control": 5.68,
+        "cE12_vs_cE1": -3.27,
+        "cE12_vs_control": -0.8
+      },
+      "river": {
+        "control": {
+          "median_ms": 1233.3,
+          "p95_ms": 1903.9
+        },
+        "cE1": {
+          "median_ms": 1103.3,
+          "p95_ms": 1915.0
+        },
+        "cE12": {
+          "median_ms": 1059.2,
+          "p95_ms": 2106.9
+        },
+        "cE1_vs_control": 10.0,
+        "cE12_vs_cE1": -9.57,
+        "cE12_vs_control": 4.26
+      }
+    }
+  },
+  "pooled": {
+    "preflop": {
+      "control": {
+        "median_ms": 51.4,
+        "p95_ms": 561.5
+      },
+      "cE1": {
+        "median_ms": 53.5,
+        "p95_ms": 619.5
+      },
+      "cE12": {
+        "median_ms": 53.0,
+        "p95_ms": 555.8
+      },
+      "cE1_vs_control": -1.81,
+      "cE12_vs_cE1": 0.37,
+      "cE12_vs_control": -1.55
+    },
+    "flop": {
+      "control": {
+        "median_ms": 668.3,
+        "p95_ms": 1122.4
+      },
+      "cE1": {
+        "median_ms": 693.1,
+        "p95_ms": 1166.3
+      },
+      "cE12": {
+        "median_ms": 676.5,
+        "p95_ms": 1078.5
+      },
+      "cE1_vs_control": 4.15,
+      "cE12_vs_cE1": -0.17,
+      "cE12_vs_control": 4.59
+    },
+    "turn": {
+      "control": {
+        "median_ms": 951.8,
+        "p95_ms": 1600.1
+      },
+      "cE1": {
+        "median_ms": 946.5,
+        "p95_ms": 1522.2
+      },
+      "cE12": {
+        "median_ms": 981.5,
+        "p95_ms": 1698.1
+      },
+      "cE1_vs_control": 4.34,
+      "cE12_vs_cE1": -0.93,
+      "cE12_vs_control": 0.85
+    },
+    "river": {
+      "control": {
+        "median_ms": 1183.7,
+        "p95_ms": 1864.0
+      },
+      "cE1": {
+        "median_ms": 1044.7,
+        "p95_ms": 1915.0
+      },
+      "cE12": {
+        "median_ms": 1059.2,
+        "p95_ms": 2451.3
+      },
+      "cE1_vs_control": 4.57,
+      "cE12_vs_cE1": -6.01,
+      "cE12_vs_control": 1.01
+    }
+  },
+  "keep_rule": {
+    "cE1_vs_control": {
+      "qualifying_streets": [],
+      "streets_slower_than_2pct": [],
+      "keep": false
+    },
+    "cE12_vs_cE1": {
+      "qualifying_streets": [],
+      "streets_slower_than_2pct": [
+        "river"
+      ],
+      "keep": false
+    },
+    "cE12_vs_control": {
+      "qualifying_streets": [],
+      "streets_slower_than_2pct": [],
+      "keep": false
+    }
+  },
+  "settings": {
+    "arms": {
+      "control": "C:\\Users\\kokfu\\AppData\\Local\\Temp/poker-speed-1210/src/main-66812f8/backend",
+      "cE1": "C:\\Users\\kokfu\\AppData\\Local\\Temp/poker-speed-1210/src/cE1-a2ef970/backend",
+      "cE12": "C:\\Users\\kokfu\\AppData\\Local\\Temp/poker-speed-1210/src/cE12-15240e2/backend"
+    },
+    "arm_env": {},
+    "comparisons": [
+      [
+        "cE1",
+        "control"
+      ],
+      [
+        "cE12",
+        "cE1"
+      ],
+      [
+        "cE12",
+        "control"
+      ]
+    ],
+    "seed": 1208,
+    "per_street": 24,
+    "passes": 2,
+    "chunk": 12,
+    "disk_cache": true
+  }
+}
