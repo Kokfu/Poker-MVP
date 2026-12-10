@@ -43,7 +43,7 @@ from simulation.expert_bot import ExpertRuleBot
 
 from .cfr import RangeSolver
 from .combos import CLASS_COMBO_COUNT, COMBO_CLASS, COMBO_COUNT, COMBOS, HAND_CLASSES, card_mask, combo_index
-from .equity import equity_matrix, rank_vector
+from .equity import equity_matrix, rank_vector, symmetric_equity_from_parts, symmetric_tally_part
 from .exact_cache import ExactCache
 from .exploit import gate_locks, locks_key, node_aggregates, sized_locks, sized_needs_aggregates, tree_locks
 from .showdown import ShowdownModel
@@ -202,6 +202,19 @@ def compute_full_equity(board: tuple[str, ...], flop_runouts: int) -> tuple[np.n
     """Live combos, float32 equity and compatibility for ``board`` (no caching)."""
     live = np.where(~card_mask(board))[0]
     d, compat = equity_matrix(list(board), live, live, samples=flop_runouts if len(board) == 3 else None)
+    return live, d.astype(np.float32), compat
+
+
+def compute_full_equity_part(board: tuple[str, ...], flop_runouts: int, part: int, parts: int):
+    """Integer pieces of ``compute_full_equity`` from every ``parts``-th runout (None if not split-able)."""
+    live = np.where(~card_mask(board))[0]
+    return symmetric_tally_part(list(board), live, flop_runouts if len(board) == 3 else None, part, parts)
+
+
+def full_equity_from_parts(board: tuple[str, ...], pieces) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """``compute_full_equity`` from all of its parts' pieces (identical arrays)."""
+    live = np.where(~card_mask(board))[0]
+    d, compat = symmetric_equity_from_parts(list(board), live, pieces)
     return live, d.astype(np.float32), compat
 
 
