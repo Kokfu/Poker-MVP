@@ -149,6 +149,50 @@ vs `main`. D is kept only if A is kept and A+D passes the keep rule against
 both A and `main`. If A is dropped, D is dropped with it (its lock pass
 needs the groups) and reported.
 
+### E. Exact equity tally and a split turn board (amendment, 10:10 MYT, before E is timed)
+
+Added after A, D and C were decided. A repeat of the street-change profile
+on the quiet host (09:56, `cpu_time` 8%) shows the request waiting for the
+helper's turn matrix for 26% of the first decisions after a new turn card
+(median 0.495 s; the matrix takes about 0.1 s) and 7% after a new river
+card. Cold, the helpers build the matrices while the profile and the
+locked preflop policy are computed, so little of it shows there.
+
+- E1 (a2ef970): for a square matrix with identical combo order over fewer
+  than 256 runouts, `equity_matrix` counts per pair the runouts where the
+  row combo ranks strictly higher (uint8) and takes `higher - higher.T`,
+  instead of the int16 subtract, sign and add per block. Same integers.
+- E2 (15240e2, on E1): when the turn board is the only new matrix, its 48
+  river cards are split over two helpers; the request thread adds their
+  integer counts and finishes the matrix. With other boards new, nothing
+  is split.
+- Proof: byte-for-byte tests against the block tally (18 boards: flop with
+  30 samples, sampled and full turns, rivers; the full live range, random
+  combo sets that hit the board, unsorted combo order), splits into 1-3
+  parts, and the helper paths (split, not split, a failed part); mutation
+  checks fail them. Then the 192 reference spots from each snapshot.
+
+Two paired measures, each with arms `main` 66812f8, E1 and E1+E2 and
+comparisons E1 vs `main`, E1+E2 vs E1 (the commit before it) and E1+E2
+vs `main`:
+
+1. The cold paired job of this plan (24 spots per street, two passes).
+2. The first hero decision after a new turn card and after a new river
+   card, in hand order (`autopilot/overnight/time_coach_street_change.py`):
+   24 turn and 24 river hands (the profile's seed-20261210 draw), each
+   started with empty memory caches and a deleted scratch disk cache,
+   earlier hero decisions requested untimed, then the target timed at once
+   (no gap, no speculative call); 12-hand chunks, a fresh high-priority
+   child per arm and chunk with the equity helpers started, seeded arm
+   order, two passes (hand order seeds 1210 and 1211). Every timed answer
+   must be identical in all arms.
+
+A comparison passes if all 192 reference fingerprints match, no street of
+either measure has a pooled median more than 2% slower, and either measure
+has a pooled median paired speed-up of at least 5% on a postflop street
+with both passes faster. E1 is judged against `main`; E2 against E1 and
+against `main`, the stricter verdict deciding, and only if E1 is kept.
+
 ## Target
 
 p95 at or below 1.0 s on each street in the first-use reference
