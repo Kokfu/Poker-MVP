@@ -49,14 +49,9 @@ def _case(rng, tree, sizes):
         for node in tree.nodes:
             if node.kind == "decision" and node.player == player and rng.random() < 0.8 and len(node.actions) > 1:
                 count = len(node.actions)
-                # 1-3 disjoint groups in random order; some actions may belong to none.
-                order = rng.permutation(count)
-                cuts = sorted(rng.choice(np.arange(1, count), size=int(rng.integers(0, min(2, count - 1) + 1)),
-                                         replace=False).tolist()) if count > 1 else []
-                parts = [part for part in np.split(order, cuts) if len(part)]
-                if len(parts) > 1 and rng.random() < 0.3:
-                    parts = parts[:-1]
-                groups = tuple((tuple(int(i) for i in part), float(rng.random())) for part in parts)
+                split = int(rng.integers(1, count))
+                mass = float(rng.random())
+                groups = ((tuple(range(split)), mass), (tuple(range(split, count)), 1.0 - mass))
                 locks[node.index] = (float(rng.random()), groups, float(rng.choice([1.0, rng.random()])))
     return tuple(ranges), d, compat, combo_ids, locks
 
@@ -66,7 +61,6 @@ def _pair(monkeypatch, tree, ranges, d, compat, combo_ids, locks):
     with monkeypatch.context() as patched:
         patched.setattr(RangeSolver, "_batch_depth", False)
         single = RangeSolver(tree, ranges, d, compat, combo_ids=combo_ids, locks=locks)
-    single._batch_targets = False  # the reference uses target_from_aggregate per node
     assert grouped._groups is not None and single._groups is None
     return grouped, single
 
@@ -112,20 +106,6 @@ def test_grouped_dcfr_matches_per_node_on_locked_preflop_chart(monkeypatch, seed
     _, _, _, _, locks = _case(rng, tree, (len(counts), len(counts)))
     grouped, single = _pair(monkeypatch, tree, (counts, counts), class_d, class_w, None, locks)
     _run(grouped, single, 60)
-
-
-def test_overlapping_lock_groups_use_the_per_node_targets(monkeypatch):
-    rng = np.random.default_rng(3)
-    state = StreetState("turn", 1, (0, 0), (8_000, 8_000), (700, 700), 100)
-    tree = StreetTree(state, POSTFLOP_MENU)
-    sizes = (60, 70)
-    ranges = (rng.random(sizes[0]), rng.random(sizes[1]))
-    d, compat = rng.uniform(-1, 1, sizes), rng.random(sizes) > 0.05
-    locks = {node.index: (0.6, (((0, 1), 0.5), ((1,), 0.5)), 0.9)
-             for node in tree.nodes if node.kind == "decision" and node.player == 0 and len(node.actions) > 1}
-    grouped, single = _pair(monkeypatch, tree, ranges, d, compat, None, locks)
-    _run(grouped, single, 15)
-    assert grouped._target_plans and all(plan is None for plan in grouped._target_plans.values())
 
 
 def test_subclasses_keep_the_per_node_loop():

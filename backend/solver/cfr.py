@@ -95,7 +95,6 @@ class _DepthGroup:
     ``RangeSolver.regret`` and ``strategy_sum`` are views of these rows.
     """
     player: int
-    level: int
     nodes: list
     index: np.ndarray  # (k,) node indices
     children: np.ndarray  # (k, actions) child node indices
@@ -187,7 +186,6 @@ class RangeSolver:
         # one per node in the DCFR loop. Only the plain solver uses them:
         # subclasses may override the per-node methods.
         self._groups = self._build_groups() if self._batch_depth and type(self) is RangeSolver else None
-        self._target_plans: dict[tuple[int, ...], tuple | None] = {}
         # A player's current strategies (locks included) depend only on that
         # player's own regrets, so they are reused until those regrets change.
         self._regret_version = [0, 0]
@@ -205,14 +203,14 @@ class RangeSolver:
         if any(len(node.actions) >= 8 for node in self.decisions):
             return None  # NumPy sums 8 or more terms pairwise along a contiguous axis
         groups = []
-        for depth, level in enumerate(self._levels):
+        for level in self._levels:
             shapes: dict[tuple[int, int], list[Node]] = {}
             for node in level:
                 shapes.setdefault((node.player, len(node.actions)), []).append(node)
             for (player, count), nodes in shapes.items():
                 shape = (len(nodes), count, self.sizes[player])
                 group = _DepthGroup(
-                    player, depth, nodes, np.array([node.index for node in nodes], dtype=np.intp),
+                    player, nodes, np.array([node.index for node in nodes], dtype=np.intp),
                     np.array([node.children for node in nodes], dtype=np.intp),
                     np.zeros(shape), np.zeros(shape), np.full(shape, 1.0 / count),
                     any(node.index in self.locks for node in nodes))
@@ -411,10 +409,6 @@ class RangeSolver:
     _batch_depth = True
     # Fit the locked nodes of one depth together (same arithmetic per node).
     _batch_locks = True
-    # With depth groups: propagate the lock pass's reaches per group, and
-    # compute one depth's lock targets together (same arithmetic per node).
-    _batch_lock_pass = True
-    _batch_targets = True
 
     def policy(self, base) -> dict[int, np.ndarray]:
         """Strategies for every decision node, with locks applied in tree order.
@@ -444,10 +438,7 @@ class RangeSolver:
                 strategies[node.index] = self._player_cache[node.player][1][node.index]
             else:
                 strategies[node.index] = fresh[node.index] if grouped else base(node)
-        stacked_fits = None
-        if self.locks and stale and grouped and self._batch_lock_pass:
-            stacked_fits = self._fit_locks_grouped(strategies, stale, current)
-        elif self.locks and stale:
+        if self.locks and stale:
             # Each player's own reach depends only on that player's strategies.
             # A node's reach depends only on its ancestors, so the locked nodes
             # of one depth are fitted together, each with its own arithmetic.
@@ -469,10 +460,7 @@ class RangeSolver:
         if cacheable:
             for p in stale:
                 stacked = None
-                if stacked_fits is not None:
-                    stacked = {position: stacked_fits[position]
-                               for position, group in enumerate(self._groups) if group.player == p}
-                elif grouped:
+                if grouped:
                     # Groups with a locked node take the fitted rows, stacked once.
                     stacked = {position: np.stack([strategies[node.index] for node in group.nodes]) if group.locked
                                else current[position]
@@ -480,75 +468,6 @@ class RangeSolver:
                 self._player_cache[p] = (self._regret_version[p],
                                          {n.index: strategies[n.index] for n in self.decisions if n.player == p}, stacked)
         return strategies
-
-    def _fit_locks_grouped(self, strategies: dict[int, np.ndarray], stale: list[int],
-                           current: dict[int, np.ndarray]) -> dict[int, np.ndarray]:
-        """The lock pass of ``policy`` with reaches propagated one depth group at a time.
-
-        Reaches live in one (nodes, combos) array per stale player; each child
-        row is the parent row times its action's strategy row (or a copy),
-        exactly as in the per-node pass. Returns the stacked strategies of the
-        stale players' groups, locked rows included, for the strategy cache.
-        """
-        reach = {}
-        for player in stale:
-            rows = np.empty((self._num_nodes, self.sizes[player]))
-            rows[self.tree.root] = self.ranges[player]
-            reach[player] = rows
-        stacked = {}
-        positions = 0
-        for depth, level in enumerate(self._levels):
-            for player in stale:
-                locked = [node for node in level if node.player == player and node.index in self.locks]
-                if len(locked) > 1 and self._batch_locks:
-                    self._fit_locked_level(locked, strategies, reach[player])
-                else:
-                    for node in locked:
-                        self._fit_locked(node, strategies, reach[player][node.index])
-            while positions < len(self._groups) and self._groups[positions].level == depth:
-                group = self._groups[positions]
-                sigma = None
-                if group.player in stale:
-                    sigma = (np.stack([strategies[node.index] for node in group.nodes]) if group.locked
-                             else current[positions])
-                    stacked[positions] = sigma
-                for q in stale:
-                    here = reach[q][group.index][:, None, :]
-                    reach[q][group.children] = here * sigma if q == group.player else here
-                positions += 1
-        return stacked
-
-    def _target_plan(self, nodes: list[Node], width: int):
-        """Gather and scatter indices for the lock targets of ``nodes`` (see ``_fit_locked_level``).
-
-        ``None`` when a node's groups overlap, repeat an action or have 8 or
-        more actions (then the per-node ``target_from_aggregate`` is used).
-        """
-        key = tuple(node.index for node in nodes)
-        if key in self._target_plans:
-            return self._target_plans[key]
-        plan = None
-        members, masses = [], []
-        usable = True
-        for row, node in enumerate(nodes):
-            seen: set[int] = set()
-            for indices, mass in self.locks[node.index][1]:
-                index = [int(i) for i in indices]
-                if not index or len(index) >= 8 or len(set(index)) != len(index) or seen & set(index):
-                    usable = False
-                seen |= set(index)
-                members.append([row * width + i for i in index])
-                masses.append(mass)
-        if usable and members:
-            longest = max(len(member) for member in members)
-            gather = np.zeros((len(members), longest), dtype=np.intp)
-            valid = np.zeros((len(members), longest), dtype=bool)
-            for position, member in enumerate(members):
-                gather[position, :len(member)] = member
-                valid[position, :len(member)] = True
-            plan = (gather, valid, np.array(masses, dtype=np.float64)[:, None], gather[valid])
-        self._target_plans[key] = plan
-        return plan
 
     def _fit_locked(self, node: Node, strategies: dict[int, np.ndarray], own: np.ndarray) -> None:
         lock = self.locks[node.index]
@@ -578,32 +497,13 @@ class RangeSolver:
         total = own.sum(axis=1)
         with np.errstate(divide="ignore", invalid="ignore"):
             aggregate = (sigma * own[:, None, :]).sum(axis=2) / total[:, None]
-        plan = self._target_plan(nodes, width) if self._batch_targets else None
-        if plan is not None:
-            # target_from_aggregate for every group of every node at once: a
-            # group's share sum adds its members left to right, as NumPy sums
-            # fewer than 8 terms, and zero padding after them adds exactly
-            # nothing (shares are positive).
-            gather, valid, mass, scatter = plan
-            for row in np.flatnonzero(~(total > 0)).tolist():
-                aggregate[row, :actions[row]] = 1.0 / actions[row]
-            share = aggregate.ravel()[gather] + 1e-3
-            share[~valid] = 0.0
-            sums = share[:, 0]
-            for column in range(1, share.shape[1]):
-                sums = sums + share[:, column]
-            flat = np.zeros(aggregate.size)
-            flat[scatter] = (mass * share / sums[:, None])[valid]
-            targets = flat.reshape(aggregate.shape)
-            raw = [targets[row, :actions[row]] for row in range(len(nodes))]
-        else:
-            targets = np.zeros((len(nodes), width))
-            raw = []
-            for row, node in enumerate(nodes):
-                count = actions[row]
-                node_aggregate = aggregate[row, :count] if total[row] > 0 else np.full(count, 1.0 / count)
-                raw.append(target_from_aggregate(node_aggregate, self.locks[node.index][1]))
-                targets[row, :count] = raw[row]
+        targets = np.zeros((len(nodes), width))
+        raw = []
+        for row, node in enumerate(nodes):
+            count = actions[row]
+            node_aggregate = aggregate[row, :count] if total[row] > 0 else np.full(count, 1.0 / count)
+            raw.append(target_from_aggregate(node_aggregate, self.locks[node.index][1]))
+            targets[row, :count] = raw[row]
         fit = np.flatnonzero(total > 0)
         fitted = {}
         if len(fit):
