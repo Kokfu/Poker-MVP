@@ -1,0 +1,108 @@
+{
+ "ref-first-use": {
+  "preflop": {
+   "median": 16.01,
+   "p95": 558.35
+  },
+  "flop": {
+   "median": 479.81,
+   "p95": 787.72
+  },
+  "postflop": {
+   "median": 666.02,
+   "p95": 1510.1
+  },
+  "turn": {
+   "median": 677.67,
+   "p95": 1401.96
+  },
+  "river": {
+   "median": 881.72,
+   "p95": 1830.82
+  },
+  "exact_matches": 192
+ },
+ "ref-prefetch600": {
+  "preflop": {
+   "median": 16.08,
+   "p95": 624.62
+  },
+  "flop": {
+   "median": 15.04,
+   "p95": 203.35
+  },
+  "postflop": {
+   "median": 65.05,
+   "p95": 908.69
+  },
+  "turn": {
+   "median": 92.08,
+   "p95": 696.0
+  },
+  "river": {
+   "median": 349.07,
+   "p95": 1314.89
+  },
+  "exact_matches": 192
+ },
+ "seq-first-use": {
+  "flop": {
+   "median": 620.81,
+   "p95": 1255.79,
+   "n": 16
+  },
+  "postflop": {
+   "median": 788.2,
+   "p95": 1886.11,
+   "n": 48
+  },
+  "turn": {
+   "median": 677.89,
+   "p95": 1935.28,
+   "n": 16
+  },
+  "river": {
+   "median": 1348.26,
+   "p95": 1919.73,
+   "n": 16
+  },
+  "matched": "Matched 48 full fingerprints after 0 earlier requests."
+ },
+ "seq-sequence": {
+  "flop": {
+   "median": 410.38,
+   "p95": 811.61,
+   "n": 16
+  },
+  "postflop": {
+   "median": 416.58,
+   "p95": 738.19,
+   "n": 48
+  },
+  "turn": {
+   "median": 457.95,
+   "p95": 744.79,
+   "n": 16
+  },
+  "river": {
+   "median": 363.35,
+   "p95": 631.08,
+   "n": 16
+  },
+  "matched": "Matched 48 full fingerprints after 111 earlier requests."
+ },
+ "refresh-off-gap2.0": {
+  "n": 68,
+  "first_request_median": 573.7,
+  "first_request_p95": 749.0,
+  "log_p95": 103.9,
+  "log_median": 65.6
+ },
+ "refresh-off-gap0.0": {
+  "n": 68,
+  "first_request_median": 541.7,
+  "first_request_p95": 668.9,
+  "log_p95": 101.6,
+  "log_median": 59.7
+ }
+}
