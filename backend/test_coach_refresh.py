@@ -130,6 +130,9 @@ def test_request_takes_over_the_rebuilds_profile_build(coach_env, tmp_path, monk
     assert len(calls) == 1  # one locked preflop solve between them
     monkeypatch.setattr(service, "_build_profile", original)
     monkeypatch.setenv("POKER_COACH_REFRESH_AFTER_LOG", "0")
+    from coach import solve_disk
+
+    solve_disk.flush()  # cache writes queued after the answers land before the cache is deleted
     _clear_memory()
     (tmp_path / "coach.exact-solves.sqlite").unlink(missing_ok=True)
     cold = coach_advise(CoachAdviseRequest(**following))
