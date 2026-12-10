@@ -263,10 +263,12 @@ def _coach_call(function, *args, **kwargs):
 
 
 def coach_advise(request: CoachAdviseRequest, *, cancelled=None):
+    from coach import refresh
     from coach.service import advise
     options = {"cancelled": cancelled} if cancelled is not None else {}
-    return _coach_call(advise, request.to_spot(), opponent=request.opponent or None, exploit=request.exploit,
-                       **options)
+    with refresh.foreground():  # a rebuild after a logged hand gives way to this request
+        return _coach_call(advise, request.to_spot(), opponent=request.opponent or None, exploit=request.exploit,
+                           **options)
 
 
 @app.post("/api/coach/advise", name="coach_advise")

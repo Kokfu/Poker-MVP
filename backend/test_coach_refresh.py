@@ -89,3 +89,62 @@ def test_refresh_is_off_by_default(coach_env, monkeypatch):
         assert client.post("/api/coach/hands", json={**hands[24], "opponent": OPPONENT}).status_code == 200
         refresh.wait()
     assert calls == []
+
+
+def test_request_takes_over_the_rebuilds_profile_build(coach_env, tmp_path, monkeypatch):
+    """A request during the rebuild's profile build waits for it: the profile is built once."""
+    import threading
+
+    from coach import service
+    from main import CoachAdviseRequest, coach_advise
+
+    hands, calls = coach_env
+    monkeypatch.setenv("POKER_COACH_REFRESH_AFTER_LOG", "1")
+    _clear_memory()
+    service.log_hand(service.spot_from_dict(hands[24]), OPPONENT)
+    started, release = threading.Event(), threading.Event()
+    builds = []
+    original = service._build_profile
+
+    def slow_build(rows, observer=None, **options):
+        if observer is not None:
+            builds.append(threading.current_thread().name)
+            started.set()
+            release.wait(30)
+        return original(rows, observer, **options)
+
+    monkeypatch.setattr(service, "_build_profile", slow_build)
+    following = _first_decision(_next_hand(hands))
+    rebuild = threading.Thread(target=refresh._refresh, args=(OPPONENT,), name="rebuild")
+    with refresh._LOCK:
+        refresh._PENDING[OPPONENT] = service.spot_from_dict(hands[24])
+    rebuild.start()
+    assert started.wait(30)
+    answers = []
+    request = threading.Thread(target=lambda: answers.append(coach_advise(CoachAdviseRequest(**following))))
+    request.start()
+    release.set()
+    request.join(60)
+    rebuild.join(60)
+    assert builds == ["rebuild"]  # the request reused the rebuild's profile build
+    assert len(calls) == 1  # one locked preflop solve between them
+    monkeypatch.setattr(service, "_build_profile", original)
+    monkeypatch.setenv("POKER_COACH_REFRESH_AFTER_LOG", "0")
+    _clear_memory()
+    (tmp_path / "coach.exact-solves.sqlite").unlink(missing_ok=True)
+    cold = coach_advise(CoachAdviseRequest(**following))
+    assert fingerprint(answers[0]) == fingerprint(cold)
+
+
+def test_rebuild_gives_way_to_a_request_in_progress(coach_env, monkeypatch):
+    from coach import service
+
+    hands, calls = coach_env
+    monkeypatch.setenv("POKER_COACH_REFRESH_AFTER_LOG", "1")
+    _clear_memory()
+    with refresh._LOCK:
+        refresh._PENDING[OPPONENT] = service.spot_from_dict(hands[24])
+    with refresh.foreground():
+        refresh._refresh(OPPONENT)  # stops before its preflop solve, without an error
+    assert calls == []
+    assert not service._PROFILES_PENDING
