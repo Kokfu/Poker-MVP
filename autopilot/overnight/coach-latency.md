@@ -415,3 +415,15 @@ with `main`, first-use p95 went from 436 / 560 / 1,118 / 1,464 ms to
 still misses the 1.0 s target. Server presolve of the opponent's likely
 replies exists behind `POKER_COACH_PRESOLVE_WORKERS` and stays off by
 default. [Results](coach-speed-result-2026-12-08.md)
+
+## December 10 speed night
+
+Nothing kept on by default; with default settings the Coach computes what
+`main` 66812f8 computes. Depth-batched DCFR (A), a grouped lock pass (D)
+and an exact equity tally with a split turn board (E) were exact (192/192)
+but failed the keep rule and were reverted. Taking over a rebuild after a
+logged hand (C) is in, behind `POKER_COACH_REFRESH_AFTER_LOG` (off): it
+made the next request 98% faster with a 2 s gap but failed the no-gap
+guard. Best open lead: E1+E2 cut the first decision after a turn card by
+14.7% against `main` on a busy host; re-time it on a quiet one. Details:
+[coach-speed-result-2026-12-10.md](coach-speed-result-2026-12-10.md).
