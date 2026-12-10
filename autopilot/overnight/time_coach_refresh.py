@@ -31,7 +31,8 @@ BACKEND = REPO / "backend"
 LOAD_SCRIPT = """
 $os = Get-CimInstance Win32_OperatingSystem
 $cpu = (Get-CimInstance Win32_Processor | Measure-Object -Property LoadPercentage -Average).Average
-"free_mb=$([int]($os.FreePhysicalMemory/1024)) cpu_load=$cpu"
+$busy = (Get-Counter '\\Processor(_Total)\\% Processor Time' -SampleInterval 1 -MaxSamples 5 -ErrorAction SilentlyContinue).CounterSamples | Measure-Object -Property CookedValue -Average
+"free_mb=$([int]($os.FreePhysicalMemory/1024)) cpu_load=$cpu cpu_time=$([int]$busy.Average)"
 """
 OPPONENTS = ("Reference tight", "Reference aggressive")
 KEPT = 24
