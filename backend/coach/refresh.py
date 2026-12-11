@@ -16,6 +16,13 @@ preflop policy, the request waits for that solve (the shared exact-cache
 future). A rebuild that has not started its preflop solve when a request
 is in progress gives way instead (``foreground``): the request does that
 work itself, once, and the rebuild stops.
+
+Stop inside the preflop solve (night 12, C2): a rebuild that is already
+inside its locked preflop solve checks between CFR iterations and stops
+while a Coach request is in progress, unless a request already waits on
+that solve's exact-cache future (then it runs to the end, and the waiting
+request gets the full answer). A stopped solve stores nothing (memory,
+exact cache or disk); the request computes what it needs itself.
 """
 
 from concurrent.futures import ThreadPoolExecutor
@@ -75,6 +82,8 @@ def after_log(spot, opponent: str) -> bool:
 
 
 def _refresh(opponent: str) -> None:
+    from solver.cfr import SolveStopped
+
     from .service import Spot, SpotAction, advise
     from .speculation import StaleSpeculation
 
@@ -92,9 +101,10 @@ def _refresh(opponent: str) -> None:
                     **settings)
     try:
         # A request in progress takes over: the rebuild stops before its own
-        # preflop solve (never during one, so a waiting request is not hurt).
-        advise(spot, opponent=opponent, cancelled=_busy)
-    except StaleSpeculation:
+        # preflop solve, or inside it between iterations unless a request
+        # waits on that solve (bot.SolverBot._preflop_stop_check).
+        advise(spot, opponent=opponent, cancelled=_busy, preflop_stop=_busy)
+    except (StaleSpeculation, SolveStopped):
         pass
     except ValueError:
         pass  # stacks too short for this opening; the request path handles it
