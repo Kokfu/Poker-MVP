@@ -312,8 +312,14 @@ class RangeSolver:
         negative_discount = t ** BETA / (t ** BETA + 1)
         average_weight = (t / (t + 1)) ** GAMMA
         if self._kernel_passes is not None and self._policy_cache and self._batch_locks:
-            self._kernel_passes.iterate(self, positive_discount, negative_discount, average_weight)
-            return
+            if self.locks == self._kernel_passes.locks:
+                self._kernel_passes.iterate(self, positive_discount, negative_discount, average_weight)
+                return
+            # A caller changed the node locks. The existing arrays carry
+            # the current results, but the compiled lock tables are stale.
+            self._kernel_passes = None
+            self._player_cache[:] = [None, None]
+            self._reach_cache[:] = [None, None]
         for traverser in (0, 1):
             strategies = self.policy(self.current)
             if type(self) is RangeSolver and self._policy_cache:

@@ -207,6 +207,31 @@ def test_fused_cancel_and_resume(select, kernel):
     compare_bytes(reference, candidate, 3)
 
 
+def test_changed_node_locks_use_numpy_with_current_state(select, kernel):
+    tree = river()
+    ranges = (np.ones(8), np.ones(9))
+    equity = np.random.default_rng(14).uniform(-1, 1, (8, 9))
+    compat = np.ones_like(equity, dtype=bool)
+    locks = {tree.root: (0.7, (((0,), 0.15), ((1,), 0.85)))}
+    reference = cfr.RangeSolver(tree, ranges, equity, compat, locks=locks, _allow_kernel=False)
+    candidate = cfr.RangeSolver(tree, ranges, equity, compat, locks=locks)
+    compare_bytes(reference, candidate, 2)
+
+    reference.locks.clear()
+    # The NumPy oracle recomputes rather than reusing its old locked policy.
+    reference._policy_cache = False
+    candidate.locks.clear()
+    reference.solve(3)
+    candidate.solve(3)
+
+    assert candidate._kernel_passes is None
+    for node in reference.regret:
+        assert reference.regret[node].tobytes() == candidate.regret[node].tobytes()
+        assert reference.strategy_sum[node].tobytes() == candidate.strategy_sum[node].tobytes()
+    for node, policy in reference.final_policy().items():
+        assert policy.tobytes() == candidate.final_policy()[node].tobytes()
+
+
 def test_outside_kernel_range_stays_on_numpy(select, kernel):
     ranges = (np.ones(1327), np.ones(1))
     equity = np.zeros((1327, 1))

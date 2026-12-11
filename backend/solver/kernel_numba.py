@@ -273,6 +273,7 @@ class _FusedPasses:
     """Array storage and calls for one solver's two DCFR passes."""
 
     def __init__(self, solver: RangeSolver):
+        self.locks = solver.locks.copy()
         nodes = solver.decisions
         self.node_index = np.array([node.index for node in nodes], dtype=np.int64)
         self.node_player = np.array([node.player for node in nodes], dtype=np.int64)

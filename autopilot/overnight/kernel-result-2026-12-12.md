@@ -8,12 +8,14 @@ NumPy remains the default. With `POKER_COACH_SOLVER_KERNEL=numba` and numba 0.68
 | --- | --- |
 | Startup self-check | Four fixed trees passed, including a 1,326-combo range and a signed-zero case |
 | Focused solver and Coach regression | 39 passed in 31.67 seconds |
-| Kernel and launcher tests after final code changes | 11 passed in 33.49 seconds |
+| Lock cache, kernel and launcher tests after the compatibility fix | 22 passed in 150.73 seconds |
 | Night 12 sweep rerun against the product path | 2,020/2,020 exact in 40.41 seconds, seed 1212 |
 | Real launcher smoke test | Default used NumPy and the page returned HTTP 200. FastSolver used numba and matched the full fingerprint of river-1-02. |
 | 192 reference spots with numba | Pending scheduled validation |
 | Full portable suites, NumPy and numba | Pending scheduled validation |
 | Morning default reference check | Pending at 06:30 MYT |
+
+The opt-in regression found that compiled lock tables could stay stale when a caller cleared the solver lock dictionary. The solver now retains its current values and continues with NumPy when those tables are stale. The existing cache regression and a new test covering a mid-solve lock change both passed.
 
 The sweep reused night 12's data generator. It covered 2,000 randomized trees and 20 preflop chart trees, including node locks, empty reach, signed zeros and asymmetric ranges. It compared regrets and strategy sums after every iteration and the final policies as raw bytes. [Sweep summary](jobs/dec12-13b-sweep.json)
 
