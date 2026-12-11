@@ -1,0 +1,62 @@
+[
+  {
+    "solver": "node",
+    "cache": false,
+    "numba_import_s": 0.402,
+    "first_solve_s": 2.952,
+    "second_solve_s": 0.001,
+    "process_s": 3.377,
+    "label": "no cache",
+    "wall_s": 3.817
+  },
+  {
+    "solver": "node",
+    "cache": true,
+    "numba_import_s": 0.372,
+    "first_solve_s": 3.1,
+    "second_solve_s": 0.0012,
+    "process_s": 3.474,
+    "label": "cache=True, first start (writes the cache)",
+    "wall_s": 3.881
+  },
+  {
+    "solver": "node",
+    "cache": true,
+    "numba_import_s": 0.41,
+    "first_solve_s": 0.354,
+    "second_solve_s": 0.001,
+    "process_s": 0.767,
+    "label": "cache=True, later start (reads the cache)",
+    "wall_s": 1.196
+  },
+  {
+    "solver": "fused",
+    "cache": false,
+    "numba_import_s": 0.497,
+    "first_solve_s": 3.458,
+    "second_solve_s": 0.001,
+    "process_s": 3.958,
+    "label": "no cache",
+    "wall_s": 4.427
+  },
+  {
+    "solver": "fused",
+    "cache": true,
+    "numba_import_s": 0.392,
+    "first_solve_s": 3.805,
+    "second_solve_s": 0.001,
+    "process_s": 4.199,
+    "label": "cache=True, first start (writes the cache)",
+    "wall_s": 4.604
+  },
+  {
+    "solver": "fused",
+    "cache": true,
+    "numba_import_s": 0.374,
+    "first_solve_s": 0.285,
+    "second_solve_s": 0.0026,
+    "process_s": 0.664,
+    "label": "cache=True, later start (reads the cache)",
+    "wall_s": 1.046
+  }
+]

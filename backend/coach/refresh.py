@@ -1,13 +1,14 @@
 """Rebuild an opponent's locked preflop policy after a hand is logged.
 
 A logged hand changes the opponent's profile, so the next hand's first
-request would rebuild the locked preflop policy for its seat. With
-``POKER_COACH_REFRESH_AFTER_LOG=1`` the server starts that work in the
-background once the log response has been sent, at the logged hand's
-stacks and blinds, as the startup warmup does for the two most-used
-opponents. Heads-up seats alternate every hand, so only the next hand's
-seat (the opposite of the logged hand's) is rebuilt.
+request would rebuild the locked preflop policy for its seat. The server
+starts that work in the background once the log response has been sent,
+at the logged hand's stacks and blinds, as the startup warmup does for
+the two most-used opponents. Heads-up seats alternate every hand, so only
+the next hand's seat (the opposite of the logged hand's) is rebuilt.
 The result is the same exact policy under the same cache key.
+On by default since night 12 (it passed night 10's amendment-3 rule);
+``POKER_COACH_REFRESH_AFTER_LOG=0`` turns it off.
 
 Take-over (night 11): a request that arrives while the rebuild runs never
 computes alongside it. If the rebuild is building the profile, the request
@@ -16,6 +17,13 @@ preflop policy, the request waits for that solve (the shared exact-cache
 future). A rebuild that has not started its preflop solve when a request
 is in progress gives way instead (``foreground``): the request does that
 work itself, once, and the rebuild stops.
+
+Stop inside the preflop solve (night 12, C2): a rebuild that is already
+inside its locked preflop solve checks between CFR iterations and stops
+while a Coach request is in progress, unless a request already waits on
+that solve's exact-cache future (then it runs to the end, and the waiting
+request gets the full answer). A stopped solve stores nothing (memory,
+exact cache or disk); the request computes what it needs itself.
 """
 
 from concurrent.futures import ThreadPoolExecutor
@@ -51,7 +59,7 @@ def _busy() -> bool:
 
 
 def enabled() -> bool:
-    return getenv("POKER_COACH_REFRESH_AFTER_LOG", "0") == "1"
+    return getenv("POKER_COACH_REFRESH_AFTER_LOG", "1") == "1"
 
 
 def after_log(spot, opponent: str) -> bool:
@@ -75,6 +83,8 @@ def after_log(spot, opponent: str) -> bool:
 
 
 def _refresh(opponent: str) -> None:
+    from solver.cfr import SolveStopped
+
     from .service import Spot, SpotAction, advise
     from .speculation import StaleSpeculation
 
@@ -92,9 +102,10 @@ def _refresh(opponent: str) -> None:
                     **settings)
     try:
         # A request in progress takes over: the rebuild stops before its own
-        # preflop solve (never during one, so a waiting request is not hurt).
-        advise(spot, opponent=opponent, cancelled=_busy)
-    except StaleSpeculation:
+        # preflop solve, or inside it between iterations unless a request
+        # waits on that solve (bot.SolverBot._preflop_stop_check).
+        advise(spot, opponent=opponent, cancelled=_busy, preflop_stop=_busy)
+    except (StaleSpeculation, SolveStopped):
         pass
     except ValueError:
         pass  # stacks too short for this opening; the request path handles it

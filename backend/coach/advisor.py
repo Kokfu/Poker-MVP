@@ -27,7 +27,8 @@ def captured_solves():
 class CoachAdvisor(AdaptiveSolverBot):
     exact_preflop_cache = True
 
-    def __init__(self, *, seed: int, exploit: bool, cache_solves: bool, disk_path=None, cancelled=None):
+    def __init__(self, *, seed: int, exploit: bool, cache_solves: bool, disk_path=None, cancelled=None,
+                 preflop_stop=None):
         super().__init__(seed=seed)
         self.exploit = exploit
         self.pool_streets = exploit
@@ -36,16 +37,19 @@ class CoachAdvisor(AdaptiveSolverBot):
         # Capture the revision before the service loads any saved opponent hands.
         self.disk_revision = solve_cache_revision(disk_path) if disk_path is not None else None
         self.cancelled = cancelled
+        self.preflop_stop = preflop_stop  # background rebuilds only (refresh.py, C2)
 
     def _check_speculation(self):
         if self.cancelled is not None and self.cancelled():
             raise StaleSpeculation
 
-    def _locked_preflop_policy(self, tree, opponent, locks, class_d, class_w, iterations):
+    def _locked_preflop_policy(self, tree, opponent, locks, class_d, class_w, iterations, stop=None):
         solve = super()._locked_preflop_policy
 
         def compute():
-            return solve(tree, opponent, locks, class_d, class_w, iterations)
+            # A stopped solve raises SolveStopped here, so nothing is stored on disk.
+            arguments = (tree, opponent, locks, class_d, class_w, iterations)
+            return solve(*arguments) if stop is None else solve(*arguments, stop)
 
         if self.disk_path is None or self.capture_river_shadow or self.gated_locks or self.sized_reads:
             return compute()

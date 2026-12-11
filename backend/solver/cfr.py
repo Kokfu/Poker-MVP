@@ -86,6 +86,10 @@ def fit_frequencies_many(sigma: np.ndarray, reach: np.ndarray, target: np.ndarra
     return fitted
 
 
+class SolveStopped(Exception):
+    """A solve ended early by its ``stop`` check (it returns no result)."""
+
+
 @dataclass
 class SolveResult:
     tree: StreetTree
@@ -386,8 +390,12 @@ class RangeSolver:
         """Average strategies, with locked nodes showing the locked play."""
         return self.policy(self.average)
 
-    def solve(self, iterations: int, measure: bool = False) -> SolveResult:
+    def solve(self, iterations: int, measure: bool = False, stop=None) -> SolveResult:
+        """``stop`` (optional) is called before each iteration; when it returns
+        True the solve ends with ``SolveStopped`` and returns nothing."""
         for _ in range(iterations):
+            if stop is not None and stop():
+                raise SolveStopped
             self.iterate()
         self._reach_cache[:] = [None, None]
         return SolveResult(self.tree, self.final_policy(), self.iterations,

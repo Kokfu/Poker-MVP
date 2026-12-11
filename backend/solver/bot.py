@@ -506,15 +506,43 @@ class SolverBot(PokerBot):
         return StreetSolve(tree, (combos[0], combos[1]), result.average, None, time.perf_counter() - started, len(locks),
                            solver if self.explain_ev else None, candidates, unlocked_average, sized_info)
 
-    def _locked_preflop_policy(self, tree, opponent, locks, class_d, class_w, iterations):
+    def _locked_preflop_policy(self, tree, opponent, locks, class_d, class_w, iterations, stop=None):
         counts = CLASS_COMBO_COUNT.astype(float)
         solver = RangeSolver(tree, (counts, counts), class_d, class_w, locks=locks)
-        return solver.solve(iterations).average
+        return (solver.solve(iterations) if stop is None else solver.solve(iterations, stop=stop)).average
 
     def _solve_cache_key(self, key: tuple) -> tuple:
         if self.profile_window is not None:
             return (*key, ("profile_window", self.profile_window))
         return key
+
+    # Background rebuilds only (night 12, C2): a callable that is True while
+    # the rebuild should give way (a Coach request is in progress). None, the
+    # default, never stops a solve.
+    preflop_stop = None
+
+    def _preflop_stop_check(self, key, leader):
+        """The between-iterations stop check of a locked preflop solve, or None.
+
+        The solve stops once ``preflop_stop()`` is true, unless a request
+        already waits on its exact-cache future (``leader``). Stopping first
+        withdraws that future, under the cache lock, so no request can join
+        the solve afterwards; a stopped solve leaves no cache entry."""
+        give_way = self.preflop_stop
+        if give_way is None or leader is None:
+            return None
+
+        def stop():
+            if not give_way():
+                return False
+            with _PREFLOP_CACHE_LOCK:
+                if getattr(leader, "waited", False):
+                    return False
+                if _PREFLOP_PENDING.get(key) is leader:
+                    del _PREFLOP_PENDING[key]
+                return True
+
+        return stop
 
     def _preflop_policy(self, depth: int, opponent: int, locks: dict):
         """Node -> (actions, 1326) strategy: the chart, or a locked re-solve."""
@@ -536,17 +564,23 @@ class SolverBot(PokerBot):
                 waiter = _PREFLOP_PENDING.get(key)
                 if waiter is None:
                     leader = _PREFLOP_PENDING[key] = Future()
+                else:
+                    waiter.waited = True  # its solve must now run to the end
         self._info["cache_hit"] = policy is not None or waiter is not None
         if waiter is not None:
             policy = waiter.result()
         elif policy is None:
             try:
                 class_d, class_w = load_class_equity()
-                policy = self._locked_preflop_policy(tree, opponent, locks, class_d, class_w, PREFLOP_LOCKED_ITERATIONS)
+                arguments = (tree, opponent, locks, class_d, class_w, PREFLOP_LOCKED_ITERATIONS)
+                stop = self._preflop_stop_check(key, leader)
+                policy = (self._locked_preflop_policy(*arguments) if stop is None
+                          else self._locked_preflop_policy(*arguments, stop))
             except BaseException as error:
                 if leader is not None:
                     with _PREFLOP_CACHE_LOCK:
-                        del _PREFLOP_PENDING[key]
+                        if _PREFLOP_PENDING.get(key) is leader:  # a stopped solve withdrew it already
+                            del _PREFLOP_PENDING[key]
                     leader.set_exception(error)
                 raise
             with _PREFLOP_CACHE_LOCK:

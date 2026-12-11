@@ -1,0 +1,5 @@
+{"mode": "first-use", "street": "flop", "requests": 16, "median_ms": 450.0, "p95_ms": 980.6}
+{"mode": "first-use", "street": "postflop", "requests": 48, "median_ms": 593.34, "p95_ms": 1363.29}
+{"mode": "first-use", "street": "turn", "requests": 16, "median_ms": 484.02, "p95_ms": 1374.07}
+{"mode": "first-use", "street": "river", "requests": 16, "median_ms": 926.23, "p95_ms": 1387.26}
+Matched 48 full fingerprints after 0 earlier requests.

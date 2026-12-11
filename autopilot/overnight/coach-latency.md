@@ -427,3 +427,17 @@ made the next request 98% faster with a 2 s gap but failed the no-gap
 guard. Best open lead: E1+E2 cut the first decision after a turn card by
 14.7% against `main` on a busy host; re-time it on a quiet one. Details:
 [coach-speed-result-2026-12-10.md](coach-speed-result-2026-12-10.md).
+
+## December 11 speed night
+
+The Coach now prepares the next hand's preflop advice in the background
+right after a hand is logged (on by default; `POKER_COACH_REFRESH_AFTER_LOG=0`
+turns it off). The rebuild now also stops inside its preflop solve when a
+request comes in. With a 2 s gap, the next hand's first answer took 10.8 ms
+instead of 591 ms. With no gap, its p95 was 3.1% slower, within the guard.
+E1+E2 was re-timed on a quiet host: turn street-change was 15% faster, but
+river was 5-6% slower in both passes, so it is dropped for good. A numba
+kernel for the DCFR loop is exact byte for byte. It makes the solve loop
+27-77% faster; the report recommends adopting it later as an optional
+dependency behind a setting. All 192 reference spots match. Details:
+[coach-speed-result-2026-12-11.md](coach-speed-result-2026-12-11.md).

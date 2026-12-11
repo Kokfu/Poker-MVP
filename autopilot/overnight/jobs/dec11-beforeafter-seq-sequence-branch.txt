@@ -1,0 +1,5 @@
+{"mode": "sequence", "street": "flop", "requests": 16, "median_ms": 327.17, "p95_ms": 538.19}
+{"mode": "sequence", "street": "postflop", "requests": 48, "median_ms": 296.95, "p95_ms": 512.95}
+{"mode": "sequence", "street": "turn", "requests": 16, "median_ms": 298.15, "p95_ms": 555.43}
+{"mode": "sequence", "street": "river", "requests": 16, "median_ms": 276.2, "p95_ms": 422.91}
+Matched 48 full fingerprints after 111 earlier requests.

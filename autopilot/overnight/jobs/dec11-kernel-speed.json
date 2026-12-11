@@ -1,0 +1,47 @@
+{
+  "numba": "0.68.1",
+  "numpy": "1.26.4",
+  "repeats": 5,
+  "streets": {
+    "flop": {
+      "combos": 900,
+      "iterations": 60,
+      "trees": 5,
+      "numpy_median_s": 0.2867,
+      "node_median_s": 0.2179,
+      "fused_median_s": 0.202,
+      "node_speedup_percent": 22.5,
+      "fused_speedup_percent": 26.9
+    },
+    "turn": {
+      "combos": 600,
+      "iterations": 70,
+      "trees": 5,
+      "numpy_median_s": 0.202,
+      "node_median_s": 0.1384,
+      "fused_median_s": 0.1268,
+      "node_speedup_percent": 31.5,
+      "fused_speedup_percent": 41.7
+    },
+    "river": {
+      "combos": 300,
+      "iterations": 80,
+      "trees": 5,
+      "numpy_median_s": 0.2074,
+      "node_median_s": 0.121,
+      "fused_median_s": 0.0787,
+      "node_speedup_percent": 53.4,
+      "fused_speedup_percent": 62.0
+    }
+  },
+  "preflop_resolve": {
+    "combos": 169,
+    "iterations": 250,
+    "trees": 5,
+    "numpy_median_s": 0.5034,
+    "node_median_s": 0.1262,
+    "fused_median_s": 0.0794,
+    "node_speedup_percent": 60.0,
+    "fused_speedup_percent": 76.7
+  }
+}

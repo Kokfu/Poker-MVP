@@ -16,6 +16,14 @@ def pytest_configure(config):
     )
 
 
+@pytest.fixture(autouse=True)
+def _no_refresh_after_log(monkeypatch):
+    # The rebuild after a logged hand is on by default and runs in a
+    # background thread that could outlive a test; tests that exercise it
+    # (test_coach_refresh.py) set or remove the setting themselves.
+    monkeypatch.setenv("POKER_COACH_REFRESH_AFTER_LOG", "0")
+
+
 @pytest.fixture(scope="session")
 def adaptive_learning_reference(tmp_path_factory):
     backend = Path(__file__).parent

@@ -330,7 +330,7 @@ def quick_advice(spot: Spot) -> dict[str, Any] | None:
 
 def advise(spot: Spot, opponent: str | None = None, exploit: bool = True, store: HandStore | None = None,
            seed: int = 0, *, through_id: int | None = None, include_preflop_ev: bool = False,
-           cancelled=None) -> dict[str, Any]:
+           cancelled=None, preflop_stop=None) -> dict[str, Any]:
     shadow = getenv("POKER_COACH_RIVER_SHADOW") == "1"
     started = perf_counter() if shadow else None
     status, payload, engine = _replay(spot)
@@ -354,7 +354,8 @@ def advise(spot: Spot, opponent: str | None = None, exploit: bool = True, store:
             database = store.path if store is not None else default_path()
             if database.name:
                 disk_path = solve_cache_path(database)
-        advisor = CoachAdvisor(seed=seed, exploit=use_exploit, cache_solves=True, disk_path=disk_path, cancelled=cancelled)
+        advisor = CoachAdvisor(seed=seed, exploit=use_exploit, cache_solves=True, disk_path=disk_path, cancelled=cancelled,
+                               preflop_stop=preflop_stop)
         if payload["state"]["street"] != "preflop":
             # Every street board's equity matrix depends only on the board. Start
             # them in the helper processes while the profile and earlier streets load.
@@ -371,7 +372,8 @@ def advise(spot: Spot, opponent: str | None = None, exploit: bool = True, store:
                             window=window, **history_options)
         profile_snapshot = model.snapshot() if model.hands_observed else None
     if advisor.exploit and profile_snapshot is None:
-        advisor = (CoachAdvisor(seed=seed, exploit=False, cache_solves=True, disk_path=disk_path, cancelled=cancelled)
+        advisor = (CoachAdvisor(seed=seed, exploit=False, cache_solves=True, disk_path=disk_path, cancelled=cancelled,
+                                preflop_stop=preflop_stop)
                    if cache_solves else SolverBot(seed=seed))
     # Capped locks passed the registered holdout gate (autopilot/prereg-cap-locks.md).
     # POKER_COACH_LOCK_WEIGHTING=confidence restores the earlier, uncapped weights.
