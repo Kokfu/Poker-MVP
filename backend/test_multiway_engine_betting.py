@@ -66,7 +66,8 @@ def test_exact_and_short_all_in_calls_remain_available_with_closed_raising(stack
     assert legal.all_in_target == paid
     play(hand, "all_in")
     assert hand.state.seats[1].status == "all_in"
-    assert hand.state.seats[1].contribution == stack
+    assert hand.state.pot == 0
+    assert hand.settle().contributions[1] == stack
 
 
 def test_short_big_blind_keeps_nominal_wager_and_skips_all_in_seat():

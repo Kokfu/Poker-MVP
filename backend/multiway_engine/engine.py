@@ -4,8 +4,10 @@ from dataclasses import dataclass
 from random import Random
 from typing import Literal, Sequence
 
-from poker_analyzer import FULL_DECK
+from poker_analyzer import EVALUATOR, FULL_DECK
 from simulation.actions import Action, ActionType
+
+from .settlement import PotLayer, Settlement, award_layers, layers_for
 
 Street = Literal["preflop", "flop", "turn", "river"]
 Status = Literal["active", "folded", "all_in"]
@@ -92,6 +94,7 @@ class MultiwayHand:
         self._seats = [SeatState(stack, stack) for stack in stacks]
         self._street: Street = "preflop"
         self._end: End | None = None
+        self._result: Settlement | None = None
         self._actor: int | None = None
         self._pending: set[int] = set()
         self._last_acted: dict[int, int] = {}
@@ -123,6 +126,16 @@ class MultiwayHand:
             self._small_blind, self._big_blind, self._street, self._board,
             self._actor, tuple(sorted(self._pending)), self._wager,
             self._last_full_raise, self._revision, self._end,
+        )
+
+    @property
+    def result(self) -> Settlement | None:
+        return self._result
+
+    def pot_layers(self) -> tuple[PotLayer, ...]:
+        return layers_for(
+            [seat.contribution for seat in self._seats],
+            {i for i, seat in enumerate(self._seats) if seat.status != "folded"},
         )
 
     def _active(self) -> list[int]:
@@ -258,6 +271,37 @@ class MultiwayHand:
         self._end = end
         self._actor = None
         self._pending.clear()
+        self.settle()
+
+    def settle(self) -> Settlement:
+        if self._result is not None:
+            return self._result
+        if self._end is None:
+            raise ValueError("betting is still in progress")
+
+        board = list(self._board)
+        scores = {
+            i: EVALUATOR.score(list(self._holes[i]), board) if self._end == "showdown" else 0
+            for i, seat in enumerate(self._seats) if seat.status != "folded"
+        }
+        layers = award_layers(self.pot_layers(), scores, clockwise(self._button, self._count))
+        contributions = tuple(seat.contribution for seat in self._seats)
+        final_stacks = [seat.stack for seat in self._seats]
+        for layer in layers:
+            for seat, amount in layer.awards:
+                final_stacks[seat] += amount
+        net = tuple(stack - seat.starting_stack for stack, seat in zip(final_stacks, self._seats, strict=True))
+        if sum(net) != 0:
+            raise RuntimeError("multiway settlement is not zero sum")
+
+        self._seats = [
+            SeatState(seat.starting_stack, stack, status=seat.status)
+            for stack, seat in zip(final_stacks, self._seats, strict=True)
+        ]
+        self._wager = 0
+        self._result = Settlement(layers, contributions, tuple(final_stacks), net)
+        self._check_chips()
+        return self._result
 
     def _check_chips(self) -> None:
         if sum(seat.stack + seat.contribution for seat in self._seats) != self._chip_total:
