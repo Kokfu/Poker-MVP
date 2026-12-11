@@ -144,3 +144,17 @@ test("Coach cancels unfinished speculative requests when the expected input chan
   t.mock.timers.tick(180);
   assert.equal(fetch.mock.callCount(), 1);
 });
+
+test("The preview while advice is calculated shows only the price to call", async (t) => {
+  const vite = await createServer({ server: { middlewareMode: true, ws: false } });
+  t.after(() => vite.close());
+  const { priceToCall } = await vite.ssrLoadModule("/src/Coach.tsx");
+
+  assert.equal(priceToCall({ pot: 500, to_call: 0, hero_stack: 9750 }), "No bet to call.");
+  // Facing 250 into 500 (pot 750 including the bet): 250 / (750 + 250) = 25%.
+  assert.equal(priceToCall({ pot: 750, to_call: 250, hero_stack: 9750 }),
+    "To call: 250 into a pot of 750. You need about 25% equity to call.");
+  // A short stack calls only what it has; the excess bet is not contested.
+  assert.equal(priceToCall({ pot: 1100, to_call: 600, hero_stack: 200 }),
+    "To call: 200 into a pot of 700. You need about 22% equity to call.");
+});

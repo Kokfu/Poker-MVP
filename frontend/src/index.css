@@ -626,3 +626,24 @@ kbd { display: inline-block; min-width: 1.4em; padding: 0 5px; margin: 0 1px; bo
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* ---------- Phones and touch screens ---------- */
+/* Keyboard shortcuts mean nothing without a keyboard. */
+@media (hover: none) and (pointer: coarse) {
+  kbd, .kbd-help, .card-type-hint, .key-only, .key-hint { display: none; }
+}
+
+@media (max-width: 520px) {
+  /* Get the hand entry onto the first screen. */
+  .app-header { margin-bottom: 12px; }
+  .app-header h1 { font-size: 1.5rem; }
+  .app-header p { display: none; }
+  .coach-head .segmented { flex-wrap: nowrap; }
+  .coach-head .segmented button { padding: 7px 9px; white-space: nowrap; }
+  .opponent-count .segmented { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; }
+  .opponent-count .segmented button { min-width: 0; padding: 10px 0; }
+  /* Finger-sized cards: each suit wraps onto two rows of 7 and 6. */
+  .deck-grid { gap: 10px; }
+  .deck-row { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .deck-card { min-height: 46px; justify-content: center; font-size: 1rem; border-radius: 6px; }
+}

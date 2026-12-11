@@ -212,6 +212,15 @@ function effectiveMaximum(state: SpotState, actor: Actor): number {
   return Math.max(state.minimum_target ?? 0, Math.min(state.maximum_target, opponentCap));
 }
 
+/** Plain pot odds for the hero's decision, shown while the full advice is calculated. */
+export function priceToCall(state: Pick<SpotState, "pot" | "to_call" | "hero_stack">): string {
+  if (state.to_call <= 0) return "No bet to call.";
+  const call = Math.min(state.to_call, state.hero_stack);
+  const contested = state.pot - (state.to_call - call);
+  const needed = Math.round((100 * call) / (contested + call));
+  return `To call: ${call} into a pot of ${contested}. You need about ${needed}% equity to call.`;
+}
+
 function quickSizes(state: SpotState, actor: Actor): { label: string; amount: number }[] {
   const { pot, to_call, minimum_target } = state;
   const maximum_target = effectiveMaximum(state, actor);
@@ -334,6 +343,17 @@ export default function Coach() {
   const opponentsRequest = useRef(0);
   const selectedOpponent = useRef(opponent.trim());
   const adviceRequest = useRef<AbortController | undefined>(undefined);
+  const coachMain = useRef<HTMLDivElement>(null);
+
+  // On a phone the advice lands below the hand entry; bring the table and advice into view.
+  useEffect(() => {
+    const main = coachMain.current;
+    if (!result || !main || !window.matchMedia?.("(max-width: 520px)").matches) return;
+    const top = main.getBoundingClientRect().top;
+    if (top >= 0 && top <= window.innerHeight * 0.4) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    main.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+  }, [result]);
   const [prefetch] = useState(() => new AdvicePrefetch());
   const history = loadedHistory?.name === opponent.trim() ? loadedHistory.hands : [];
   const [historyLoading, setHistoryLoading] = useState(false);
@@ -917,7 +937,7 @@ export default function Coach() {
 
       {result && (
         <div className="coach-layout">
-          <div className="coach-main">
+          <div className="coach-main" ref={coachMain}>
             <div className="coach-table">
               <div><span className="field-label">Board</span><div className="board-cards">{displayedBoard.length ? displayedBoard.map((c) => <PlayingCard key={c} card={c} />) : <span className="muted">Preflop</span>}</div></div>
               {displayedState && <div><span className="field-label">Pot</span><strong>{displayedState.pot}</strong>{displayedState.to_call > 0 && <span className="muted"> · to call {displayedState.to_call}</span>}</div>}
@@ -935,8 +955,10 @@ export default function Coach() {
 
             {quick && (
               <div className="coach-advice" role="status">
-                <h3 className="coach-recommendation">Quick recommendation: {ACTION_TEXT[quick.advice.action]}</h3>
-                <p className="coach-reason">{quick.reason} Full advice is calculating…</p>
+                {/* The preview's own action agrees with the full advice only about half the time,
+                    so it is not shown as a recommendation; only the price to call is. */}
+                <h3>Working out the advice…</h3>
+                <p className="coach-reason muted">{priceToCall(quick.state)}</p>
               </div>
             )}
 
@@ -993,7 +1015,7 @@ export default function Coach() {
                 <h3>Hand complete</h3>
                 <p>{result.summary.showdown ? "Showdown." : foldedText(actions)} {result.summary.hero_net !== undefined && <strong className={result.summary.hero_net >= 0 ? "positive" : "negative"}>{result.summary.hero_net >= 0 ? "+" : ""}{result.summary.hero_net}</strong>}</p>
                 {reviewMode ? (
-                  <p className="muted">Loaded from hand history for review. Press <kbd>N</kbd> or "New hand" to enter a new one.</p>
+                  <p className="muted">Loaded from hand history for review. Use "New hand"<span className="key-only"> (or press <kbd>N</kbd>)</span> to enter a new one.</p>
                 ) : (
                   <>
                     {result.summary.showdown && (
