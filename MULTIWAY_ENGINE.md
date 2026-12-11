@@ -45,3 +45,13 @@ acceptance criteria come from [the design](DESIGN_MULTIWAY_ENGINE.md).
 - At showdown the local engine tables all remaining hands together once
   the full board is public. An uncontested fold settlement keeps all
   private cards concealed. [Poker TDA rules 17–18](https://www.pokertda.com/view-poker-tda-rules/)
+
+- A short opening all-in leaves the full increment at one big blind. A
+  seat with raising rights must add that increment to the current wager
+  for a normal raise. A player who checked reopens only once the wager
+  reaches the full increment. [Poker TDA rules 45 and 49](https://www.pokertda.com/view-poker-tda-rules/)
+- An exact or short all-in call uses the `all_in` action. The reported
+  call price is the amount the seat can actually pay.
+- When only one seat with chips remains, its call target is capped at
+  the largest opposing live street commitment. This resolves a short
+  big blind at the amount that can still be contested.
