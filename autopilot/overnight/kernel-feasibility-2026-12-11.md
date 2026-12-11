@@ -178,7 +178,10 @@ Conditions for that item:
 1. numba stays out of `requirements.txt` unless the owner adds it.
 2. The setting loads the kernel only if numba imports and a start-up
    self-check on a few trees matches `RangeSolver` byte for byte;
-   otherwise it falls back to NumPy.
+   otherwise it falls back to NumPy. The check is cheap: the 2,020-case
+   sweep, both variants against NumPy, took 42.7 s, about 21 ms per case.
+   A handful of small trees costs well under 0.2 s once the kernels are
+   compiled.
 3. Compile in the startup warmup with `cache=True`.
 4. Run the plan's paired timing rule before any default change.
 
