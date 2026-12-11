@@ -13,7 +13,7 @@
 | E6 | Passed | 19 targeted backend tests, 18 frontend tests, TypeScript, Vite build and two browser hands |
 | E7 | Passed | 23 tests in 72.07 s. 40,000 betting traces, 100,000 reference settlements, 1,024 trace repeats and four fixed-board payout comparisons. |
 
-The full CI suite and the 192 heads-up reference fingerprints are pending.
+Full backend CI passed after the final backend change with 1,348 passed, 5 deselected, and 8 warnings in 717.05 s. The 192 heads-up reference fingerprints are pending. [CI summary](jobs/dec12-13c-ci.txt)
 ## Browser verification
 
 At a 360-pixel viewport the six chairs surrounded the felt. The board,
