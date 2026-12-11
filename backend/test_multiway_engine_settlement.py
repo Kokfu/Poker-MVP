@@ -113,8 +113,8 @@ def settled_trace(seed, seat_count):
 
 
 @pytest.mark.parametrize("seat_count", [3, 4, 5, 6])
-def test_50k_random_settlements_against_reference(seat_count):
-    for seed in range(12_500):
+def test_seeded_settlements_against_reference(seat_count):
+    for seed in range(25_000):
         hand, trace = settled_trace(seed, seat_count)
         end = trace[-1]
         scores = {
@@ -126,6 +126,6 @@ def test_50k_random_settlements_against_reference(seat_count):
         assert result.net == tuple(payout - paid for payout, paid in zip(payouts, result.contributions, strict=True))
         assert result.final_stacks == tuple(seat.stack for seat in end.seats)
         assert sum(result.net) == 0
-        if seed < 128:
+        if seed < 256:
             second, repeat = settled_trace(seed, seat_count)
             assert trace == repeat and result == second.settle()

@@ -11,7 +11,7 @@
 | E4 | Passed | 47 cumulative tests and 13 focused history and privacy tests |
 | E5 | Passed | 62 cumulative tests, nine configurations, 90012 hands and zero fallbacks |
 | E6 | Passed | 19 targeted backend tests, 18 frontend tests, TypeScript, Vite build and two browser hands |
-| E7 | Pending | Deeper trace, settlement and evaluator checks |
+| E7 | Passed | 23 tests in 72.07 s. 40,000 betting traces, 100,000 reference settlements, 1,024 trace repeats and four fixed-board payout comparisons. |
 
 The full CI suite and the 192 heads-up reference fingerprints are pending.
 ## Browser verification

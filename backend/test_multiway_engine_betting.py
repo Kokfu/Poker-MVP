@@ -139,7 +139,7 @@ def assert_accounting(state, total):
 @pytest.mark.parametrize("seat_count", [3, 4, 5, 6])
 def test_seeded_short_stack_sweep(seat_count):
     policy = Random(0x82CD + seat_count)
-    for seed in range(5_000):
+    for seed in range(10_000):
         stacks = [policy.randrange(1, 61) for _ in range(seat_count)]
         chips = sum(stacks)
         hand = MultiwayHand(stacks, 2, 5, seed % seat_count, deck_seed=seed, record_history=False)

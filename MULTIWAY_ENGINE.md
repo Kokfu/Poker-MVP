@@ -102,3 +102,20 @@ Coach database. For `coach.sqlite`, the separate file is
 `coach.multiway.sqlite`. `MULTIWAY_HISTORY_DB_PATH` overrides this path
 for a scratch run. An idempotent table-and-hand key preserves one record
 per completed hand.
+
+## Coach review handoff
+
+Start from the selected human decision’s history frame and the hero cards
+retained by the human-facing client or saved explicitly with their
+authorization. Reconstruct a distinct candidate range for each active
+opponent from public actions through that decision and from the board
+visible in the frame. Later board cards and tabling events are unavailable
+to decision-time range inference.
+
+Derive the human’s eligible contribution layers and any prospective call
+layers from the selected frame. Estimate outcome shares per layer against
+its eligible opponents, sharing one compatible deal draw where layers
+overlap. Sum the layer-specific expected awards, account for refunds, and
+compare against the cost of the legal action. Uncontested pots need no
+equity estimate. Use the multiway history store as the read-only input to this
+review.
