@@ -99,7 +99,7 @@ def reference_payouts(contributions, scores, button):
 def settled_trace(seed, seat_count):
     policy = Random(seed ^ 0x237D)
     stacks = [policy.randrange(1, 32) for _ in range(seat_count)]
-    hand = MultiwayHand(stacks, 2, 5, seed % seat_count, deck_seed=seed)
+    hand = MultiwayHand(stacks, 2, 5, seed % seat_count, deck_seed=seed, record_history=False)
     trace = [hand.state]
     for _ in range(200):
         state = trace[-1]

@@ -142,7 +142,7 @@ def test_seeded_short_stack_sweep(seat_count):
     for seed in range(5_000):
         stacks = [policy.randrange(1, 61) for _ in range(seat_count)]
         chips = sum(stacks)
-        hand = MultiwayHand(stacks, 2, 5, seed % seat_count, deck_seed=seed)
+        hand = MultiwayHand(stacks, 2, 5, seed % seat_count, deck_seed=seed, record_history=False)
         assert_accounting(hand.state, chips)
         for _ in range(100):
             state = hand.state

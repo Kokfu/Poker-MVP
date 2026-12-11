@@ -69,10 +69,38 @@ class LegalActions:
     all_in_target: int | None = None
 
 
+Reveals = tuple[tuple[int, tuple[str, str]], ...]
+EventKind = Literal[
+    "hand_started", "blind_posted", "turn", "action", "street_started", "runout",
+    "fold_end", "showdown", "settlement",
+]
+
+
+@dataclass(frozen=True, slots=True)
+class Observation:
+    seat: int
+    cards: tuple[str, str]
+    state: PublicState
+    legal: LegalActions
+    layers: tuple[PotLayer, ...]
+    revealed: Reveals
+
+
+@dataclass(frozen=True, slots=True)
+class Transition:
+    kind: EventKind
+    before: PublicState
+    after: PublicState
+    seat: int | None = None
+    action: Action | None = None
+    revealed: Reveals = ()
+    result: Settlement | None = None
+
+
 class MultiwayHand:
     def __init__(
         self, stacks: Sequence[int], small_blind: int, big_blind: int,
-        button: int, *, deck_seed: int,
+        button: int, *, deck_seed: int, record_history: bool = True,
     ):
         stacks = tuple(stacks)
         self._count = len(stacks)
@@ -107,8 +135,12 @@ class MultiwayHand:
         first = self._deal_round()
         second = self._deal_round()
         self._holes = tuple(zip(first, second, strict=True))
+        self._events: list[Transition] | None = [] if record_history else None
+        self._record("hand_started")
         self._commit(self._small_seat, small_blind)
+        self._record("blind_posted", seat=self._small_seat)
         self._commit(self._big_seat, big_blind)
+        self._record("blind_posted", seat=self._big_seat)
         self._pending = set(self._active())
         self._advance(self._big_seat)
         self._check_chips()
@@ -126,6 +158,36 @@ class MultiwayHand:
             self._small_blind, self._big_blind, self._street, self._board,
             self._actor, tuple(sorted(self._pending)), self._wager,
             self._last_full_raise, self._revision, self._end,
+        )
+
+    def _record(
+        self, kind: EventKind, *, seat: int | None = None, action: Action | None = None,
+        revealed: Reveals = (), result: Settlement | None = None,
+    ) -> None:
+        if self._events is None:
+            return
+        after = self.state
+        before = self._events[-1].after if self._events else after
+        self._events.append(Transition(kind, before, after, seat, action, revealed, result))
+
+    @property
+    def transitions(self) -> tuple[Transition, ...]:
+        return tuple(self._events or ())
+
+    def _revealed(self) -> Reveals:
+        if self._end != "showdown":
+            return ()
+        return tuple(
+            (i, self._holes[i]) for i, seat in enumerate(self._seats)
+            if seat.status != "folded"
+        )
+
+    def observe(self, seat: int) -> Observation:
+        if type(seat) is not int or not 0 <= seat < self._count:
+            raise ValueError("invalid observation seat")
+        return Observation(
+            seat, self._holes[seat], self.state, self.legal_actions(seat),
+            self.pot_layers(), self._revealed(),
         )
 
     @property
@@ -226,6 +288,8 @@ class MultiwayHand:
         self._last_acted[seat] = self._wager
         self._revision += 1
         self._check_chips()
+        self._actor = None
+        self._record("action", seat=seat, action=action)
         self._advance(seat)
         return self.state
 
@@ -240,6 +304,7 @@ class MultiwayHand:
                 if self._seats[seat].street_commitment < self._call_target(seat)
             }
             if not self._pending:
+                self._record("runout")
                 while self._street != "river":
                     self._start_street()
                 self._finish("showdown")
@@ -252,6 +317,7 @@ class MultiwayHand:
             self._pending = set(active)
             after = self._button
         self._actor = next(seat for seat in clockwise(after, self._count) if seat in self._pending)
+        self._record("turn")
 
     def _start_street(self) -> None:
         self._street = NEXT_STREET[self._street]
@@ -266,11 +332,13 @@ class MultiwayHand:
         self._wager = 0
         self._last_full_raise = self._big_blind
         self._check_chips()
+        self._record("street_started")
 
     def _finish(self, end: End) -> None:
         self._end = end
         self._actor = None
         self._pending.clear()
+        self._record("showdown" if end == "showdown" else "fold_end", revealed=self._revealed())
         self.settle()
 
     def settle(self) -> Settlement:
@@ -301,6 +369,7 @@ class MultiwayHand:
         self._wager = 0
         self._result = Settlement(layers, contributions, tuple(final_stacks), net)
         self._check_chips()
+        self._record("settlement", result=self._result)
         return self._result
 
     def _check_chips(self) -> None:
