@@ -14,6 +14,10 @@ counterfactual values and regrets.  Discounting follows DCFR
 from __future__ import annotations
 
 from dataclasses import dataclass
+from importlib import import_module
+from logging import getLogger
+from os import getenv
+from threading import Lock
 
 import numpy as np
 
@@ -22,6 +26,40 @@ from .exploit import group_target, target_from_aggregate
 from .tree import Node, StreetTree
 
 ALPHA, BETA, GAMMA = 1.5, 0.0, 2.0
+
+_LOG = getLogger(__name__)
+_KERNEL_INIT = Lock()
+_kernel_loaded = False
+_kernel_factory = None
+_kernel_fallback_reason = None
+
+
+def _load_kernel():
+    global _kernel_loaded, _kernel_factory, _kernel_fallback_reason
+    if getenv("POKER_COACH_SOLVER_KERNEL") != "numba":
+        return None
+    if not _kernel_loaded:
+        with _KERNEL_INIT:
+            if not _kernel_loaded:
+                try:
+                    module = import_module(".kernel_numba", __package__)
+                    module.self_check()
+                    _kernel_factory = module.create_passes
+                except Exception as exc:
+                    _kernel_fallback_reason = f"{type(exc).__name__}: {exc}"
+                    _LOG.warning("Coach solver kernel fell back to NumPy: %s", _kernel_fallback_reason)
+                finally:
+                    _kernel_loaded = True
+    return _kernel_factory
+
+
+def solver_kernel_status() -> dict[str, str]:
+    """Load the requested kernel once and report the process's selection."""
+    kernel = _load_kernel()
+    status = {"solver_kernel": "numba" if kernel is not None else "numpy"}
+    if getenv("POKER_COACH_SOLVER_KERNEL") == "numba" and _kernel_fallback_reason is not None:
+        status["solver_kernel_fallback_reason"] = _kernel_fallback_reason
+    return status
 
 
 def fit_frequencies(sigma: np.ndarray, reach: np.ndarray, target: np.ndarray, floor: float = 0.02, rounds: int = 12) -> np.ndarray:
@@ -99,9 +137,11 @@ class SolveResult:
 
 
 class RangeSolver:
+    _kernel_passes = None
+
     def __init__(self, tree: StreetTree, ranges: tuple[np.ndarray, np.ndarray], d: np.ndarray, compat: np.ndarray,
                  combo_ids: tuple[np.ndarray, np.ndarray] | None = None,
-                 locks: dict[int, tuple[float, np.ndarray]] | None = None):
+                 locks: dict[int, tuple[float, np.ndarray]] | None = None, *, _allow_kernel: bool = True):
         """``combo_ids`` (global combo indices for each range) enables O(n)
         fold values via card blockers; without it folds use ``compat``.
 
@@ -173,6 +213,10 @@ class RangeSolver:
         self._regret_version = [0, 0]
         self._player_cache: list[tuple[int, dict[int, np.ndarray]] | None] = [None, None]
         self._reach_cache: list[tuple[int, np.ndarray] | None] = [None, None]
+        if _allow_kernel and type(self) is RangeSolver:
+            create_passes = _load_kernel()
+            if create_passes is not None:
+                self._kernel_passes = create_passes(self)
 
     # ------------------------------------------------------------------ core
     def current(self, node: Node) -> np.ndarray:
@@ -267,6 +311,9 @@ class RangeSolver:
         positive_discount = t ** ALPHA / (t ** ALPHA + 1)
         negative_discount = t ** BETA / (t ** BETA + 1)
         average_weight = (t / (t + 1)) ** GAMMA
+        if self._kernel_passes is not None and self._policy_cache and self._batch_locks:
+            self._kernel_passes.iterate(self, positive_discount, negative_discount, average_weight)
+            return
         for traverser in (0, 1):
             strategies = self.policy(self.current)
             if type(self) is RangeSolver and self._policy_cache:
@@ -398,6 +445,8 @@ class RangeSolver:
                 raise SolveStopped
             self.iterate()
         self._reach_cache[:] = [None, None]
+        if self._kernel_passes is not None:
+            self._kernel_passes.version[:] = [-1, -1]
         return SolveResult(self.tree, self.final_policy(), self.iterations,
                            self.exploitability() if measure else None)
 

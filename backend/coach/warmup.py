@@ -66,6 +66,10 @@ async def _warmup_lifespan(app):
         return
     from solver.preflop import load_charts, load_class_equity
 
+    if getenv("POKER_COACH_SOLVER_KERNEL") == "numba":
+        from solver.cfr import solver_kernel_status
+
+        await run_in_threadpool(solver_kernel_status)
     try:
         load_charts()
         load_class_equity()
