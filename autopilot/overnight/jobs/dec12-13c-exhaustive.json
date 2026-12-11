@@ -1,0 +1,35 @@
+{
+  "hands": 20000.0,
+  "actions_probed": 424720.0,
+  "integer_targets_probed": 177428.0,
+  "by_seats": [
+    {
+      "actions_probed": 73479,
+      "hands": 5000,
+      "integer_bet_raise_targets_probed": 34549,
+      "seats": 3,
+      "turns": 15703
+    },
+    {
+      "actions_probed": 99598,
+      "hands": 5000,
+      "integer_bet_raise_targets_probed": 44271,
+      "seats": 4,
+      "turns": 22468
+    },
+    {
+      "actions_probed": 117890,
+      "hands": 5000,
+      "integer_bet_raise_targets_probed": 48014,
+      "seats": 5,
+      "turns": 28608
+    },
+    {
+      "actions_probed": 133753,
+      "hands": 5000,
+      "integer_bet_raise_targets_probed": 50594,
+      "seats": 6,
+      "turns": 34427
+    }
+  ]
+}

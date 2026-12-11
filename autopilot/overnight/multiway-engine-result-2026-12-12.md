@@ -46,6 +46,8 @@ All 555615 actions were legal. Every hand conserved chips and matched its fixed 
 The E5 watcher records starts, progress, exits, and the resource preflight
 under `C:/Users/kokfu/AppData/Local/Temp/poker-1212-engine`.
 
+An additional short-stack audit replayed every advertised integer bet and raise target across 20000 seeded hands. It checked 177428 integer targets and 424720 total action alternatives. [Exhaustive audit summary](jobs/dec12-13c-exhaustive.json)
+
 ## Reproduce the verified checks
 
 From the worktree’s `backend` folder:
