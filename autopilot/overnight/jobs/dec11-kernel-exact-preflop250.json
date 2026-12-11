@@ -1,0 +1,17 @@
+{
+  "numba": "0.68.1",
+  "numpy": "1.26.4",
+  "seed": 7,
+  "cases": 5,
+  "solvers": {
+    "node": {
+      "exact": 5,
+      "differs": []
+    },
+    "fused": {
+      "exact": 5,
+      "differs": []
+    }
+  },
+  "seconds": 26.0
+}

@@ -63,30 +63,76 @@ from solver.tree import POSTFLOP_MENU, StreetState, StreetTree  # noqa: E402
 
 # --------------------------------------------------------------- kernels
 @njit(cache=CACHE)
-def _pairwise(a, s, n):
-    """NumPy 1.26's float64 pairwise sum of a[s:s+n] (contiguous)."""
+def _block(a, s, n):
+    """NumPy 1.26's float64 pairwise sum of a[s:s+n] for n <= 128 (contiguous)."""
     if n < 8:
         res = 0.0
         for i in range(n):
             res += a[s + i]
         return res
+    r0 = a[s]; r1 = a[s + 1]; r2 = a[s + 2]; r3 = a[s + 3]
+    r4 = a[s + 4]; r5 = a[s + 5]; r6 = a[s + 6]; r7 = a[s + 7]
+    i = 8
+    stop = n - (n % 8)
+    while i < stop:
+        r0 += a[s + i]; r1 += a[s + i + 1]; r2 += a[s + i + 2]; r3 += a[s + i + 3]
+        r4 += a[s + i + 4]; r5 += a[s + i + 5]; r6 += a[s + i + 6]; r7 += a[s + i + 7]
+        i += 8
+    res = ((r0 + r1) + (r2 + r3)) + ((r4 + r5) + (r6 + r7))
+    while i < n:
+        res += a[s + i]
+        i += 1
+    return res
+
+
+@njit(cache=CACHE)
+def _pairwise(a, s, n):
+    """NumPy 1.26's float64 pairwise sum of a[s:s+n] (contiguous).
+
+    Above 128 terms NumPy splits at n2 = n // 2 rounded down to a multiple of
+    8 and adds the halves' sums (left + right). The same tree is evaluated
+    here with an explicit stack: numba's ``cache=True`` crashed (access
+    violation) when it loaded a cached self-recursive function."""
     if n <= 128:
-        r0 = a[s]; r1 = a[s + 1]; r2 = a[s + 2]; r3 = a[s + 3]
-        r4 = a[s + 4]; r5 = a[s + 5]; r6 = a[s + 6]; r7 = a[s + 7]
-        i = 8
-        stop = n - (n % 8)
-        while i < stop:
-            r0 += a[s + i]; r1 += a[s + i + 1]; r2 += a[s + i + 2]; r3 += a[s + i + 3]
-            r4 += a[s + i + 4]; r5 += a[s + i + 5]; r6 += a[s + i + 6]; r7 += a[s + i + 7]
-            i += 8
-        res = ((r0 + r1) + (r2 + r3)) + ((r4 + r5) + (r6 + r7))
-        while i < n:
-            res += a[s + i]
-            i += 1
-        return res
-    n2 = n // 2
-    n2 -= n2 % 8
-    return _pairwise(a, s, n2) + _pairwise(a, s + n2, n - n2)
+        return _block(a, s, n)
+    start = np.empty(64, np.int64)
+    size = np.empty(64, np.int64)
+    stage = np.empty(64, np.int64)
+    values = np.empty(64)
+    top = 0
+    depth = 0
+    start[0] = s
+    size[0] = n
+    stage[0] = 0
+    while depth >= 0:
+        m = size[depth]
+        if m <= 128:
+            values[top] = _block(a, start[depth], m)
+            top += 1
+            depth -= 1
+            continue
+        half = m // 2
+        half -= half % 8
+        if stage[depth] == 0:
+            stage[depth] = 1
+            depth += 1
+            start[depth] = start[depth - 1]
+            size[depth] = half
+            stage[depth] = 0
+        elif stage[depth] == 1:
+            stage[depth] = 2
+            depth += 1
+            start[depth] = start[depth - 1] + half
+            size[depth] = m - half
+            stage[depth] = 0
+        else:
+            right = values[top - 1]
+            left = values[top - 2]
+            top -= 2
+            values[top] = left + right
+            top += 1
+            depth -= 1
+    return values[0]
 
 
 @njit(cache=CACHE)
