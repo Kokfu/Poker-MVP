@@ -1,0 +1,47 @@
+# Multiway Hold’em engine
+
+The standalone engine covers three to six ordered seats. Its rules and
+acceptance criteria come from [the design](DESIGN_MULTIWAY_ENGINE.md).
+
+## Modules and API
+
+- `multiway_engine.engine` owns the hand and private deal. Construct
+  `MultiwayHand(stacks, small_blind, big_blind, button, *, deck_seed)` with
+  stacks in clockwise seat order. Seat IDs are zero-based. The first
+  snapshot shows the blinds posted. `next_button(button, seat_count)`
+  rotates to the next fixed seat.
+- `hand.state` provides an immutable public snapshot and current
+  revision. `hand.legal_actions(seat)` advertises the actor’s actions and
+  inclusive street-total bounds. `hand.apply(seat, action, revision)`
+  shares the existing `Action` type. Failed actions leave state intact.
+- `hand.settle()` returns the terminal result and is safe to call again.
+  Settlement runs automatically when betting resolves. The settlement
+  module calculates contributions, contenders, awards, refunds and nets.
+- `hand.observe(seat)` supplies the common snapshot, the requested
+  seat’s hole cards, its legal actions if acting, and legitimate showdown
+  reveals. The history module writes and reads `multiway-history 1.0`
+  and reconstructs a frame from a selected transition.
+- `multiway_engine.bots` consumes observations. The evaluation CLI
+  separates deck, policy and statistics streams and checkpoints completed
+  duplicate groups. The practice router owns capabilities, per-table
+  clocks and a separate SQLite history store.
+
+## Acceptance checks
+
+| Item | Evidence |
+| --- | --- |
+| E1 | Scripted blind and turn order for 3–6 seats, skipped players and total-target validation, including stale and out-of-turn submissions |
+| E2 | Exact and short calls, nominal short big blind, reopening at each last-action level and at least 20,000 seeded legal traces |
+| E3 | Fold, automatic runout, side-pot eligibility, refunds, ties, odd chips, the 500/300/100/300 example, repeatable traces and at least 50,000 settlements compared to an independent reference |
+| E4 | Before/after event continuity, strict versioned history, card privacy on every seat and street and backwards replay |
+| E5 | Fixed-deal seat rotation, resume equivalence, independent RNG streams and nine diagnostic runs with at least 10,000 hands each |
+| E6 | Router hands, stale requests, independent timers, SQLite isolation, frontend checks and a 360-pixel browser flow |
+| E7 | Larger sweeps, evaluator cross-check and Coach handoff notes |
+
+## Rule choices
+
+- Ordered, typed actions implement the design’s betting model. The
+  interface offers check when there is no wager to call. [Poker TDA rules](https://www.pokertda.com/view-poker-tda-rules/)
+- At showdown the local engine tables all remaining hands together once
+  the full board is public. An uncontested fold settlement keeps all
+  private cards concealed. [Poker TDA rules 17–18](https://www.pokertda.com/view-poker-tda-rules/)
