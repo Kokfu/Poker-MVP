@@ -716,6 +716,25 @@ def compile_report(args):
         Path(args.out).write_text(json.dumps(results, indent=2), encoding="utf-8")
 
 
+def reference(args):
+    """The 192-spot first-use reference run with every ``RangeSolver`` the Coach builds replaced by a kernel variant.
+
+    The fingerprints must still match byte for byte; the timings are the same
+    first-use measure as ``python -m coach.reference_spots``. Kernels are
+    compiled before the run starts, so the timings exclude JIT compiling."""
+    from coach import reference_spots, solve_disk
+    from solver import bot
+
+    if args.solver != "none":  # "none": the same run in this environment with NumPy's RangeSolver
+        cls = {"node": NodeKernelSolver, "fused": FusedSolver}[args.solver]
+        _time(cls, _street_case(np.random.default_rng(1), "river", 20), 2, 1)  # compile first
+        bot.RangeSolver = cls
+        solve_disk.RangeSolver = cls
+    sys.argv = ["coach.reference_spots", *args.rest]
+    os.chdir(BACKEND)
+    return reference_spots.main()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -735,8 +754,14 @@ def main():
     child.add_argument("--solver", choices=["node", "fused"], required=True)
     report = sub.add_parser("compile")
     report.add_argument("--out")
+    spots = sub.add_parser("reference")
+    spots.add_argument("--solver", choices=["none", "node", "fused"], default="fused")
+    spots.add_argument("rest", nargs=argparse.REMAINDER, help="arguments for coach.reference_spots (never --record)")
     args = parser.parse_args()
-    {"exact": exact, "speed": speed, "compile-child": compile_child, "compile": compile_report}[args.command](args)
+    if args.command == "reference" and "--record" in args.rest:
+        parser.error("--record is forbidden")
+    {"exact": exact, "speed": speed, "compile-child": compile_child, "compile": compile_report,
+     "reference": reference}[args.command](args)
 
 
 if __name__ == "__main__":
