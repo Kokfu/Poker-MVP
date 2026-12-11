@@ -9,7 +9,7 @@ NumPy remains the default. With `POKER_COACH_SOLVER_KERNEL=numba` and numba 0.68
 | Startup self-check | Four fixed trees passed, including a 1,326-combo range and a signed-zero case |
 | Focused solver and Coach regression | 39 passed in 31.67 seconds |
 | Lock cache, kernel and launcher tests after the compatibility fix | 22 passed in 150.73 seconds |
-| Night 12 sweep rerun against the product path | 2,020/2,020 exact in 40.41 seconds, seed 1212 |
+| Night 12 sweep rerun against the product path | 2,020/2,020 exact in 86.05 seconds after fixing lock compatibility, seed 1212 |
 | Real launcher smoke test | Default used NumPy and the page returned HTTP 200. FastSolver used numba and matched the full fingerprint of river-1-02. |
 | 192 reference spots with numba | Pending scheduled validation |
 | Full portable suites, NumPy and numba | Pending scheduled validation |

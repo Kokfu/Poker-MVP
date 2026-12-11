@@ -7,5 +7,5 @@
   "preflop_iterations": 40,
   "exact": 2020,
   "failures": [],
-  "seconds": 40.41
+  "seconds": 86.05
 }
