@@ -1,0 +1,355 @@
+{
+  "kernel": {
+    "solver_kernel": "numba"
+  },
+  "equity_workers": 0,
+  "disk_cache": false,
+  "streets": {
+    "turn": {
+      "street": "turn",
+      "exact": 24,
+      "wall_seconds": 30.736,
+      "exclusive_percent": {
+        "terminal_products_and_setup": 33.85,
+        "equity": 32.15,
+        "profile_building_and_reads": 9.95,
+        "locked_preflop_resolve": 0.33,
+        "fused_passes_and_dispatch": 20.09,
+        "other": 3.63
+      },
+      "inclusive_seconds": {
+        "terminal_products_and_setup": 10.405,
+        "equity": 9.88,
+        "profile_building_and_reads": 3.057,
+        "locked_preflop_resolve": 3.174,
+        "fused_passes_and_dispatch": 16.555
+      },
+      "calls": {
+        "equity": 48,
+        "fused_passes_and_dispatch": 7500,
+        "terminal_products_and_setup": 15024,
+        "profile_building_and_reads": 16,
+        "locked_preflop_resolve": 15
+      },
+      "top_self": [
+        {
+          "file": "cfr.py",
+          "line": 276,
+          "function": "_terminal_values",
+          "calls": 15024,
+          "self_seconds": 9.792,
+          "cumulative_seconds": 10.327
+        },
+        {
+          "file": "equity.py",
+          "line": 66,
+          "function": "equity_matrix",
+          "calls": 48,
+          "self_seconds": 6.177,
+          "cumulative_seconds": 9.669
+        },
+        {
+          "file": "kernel_numba.py",
+          "line": 205,
+          "function": "_player_pass",
+          "calls": 15072,
+          "self_seconds": 4.798,
+          "cumulative_seconds": 4.798
+        },
+        {
+          "file": "equity.py",
+          "line": 25,
+          "function": "rank_vector",
+          "calls": 2612,
+          "self_seconds": 3.094,
+          "cumulative_seconds": 3.592
+        },
+        {
+          "file": "kernel_numba.py",
+          "line": 239,
+          "function": "_backward_update",
+          "calls": 15000,
+          "self_seconds": 0.9,
+          "cumulative_seconds": 0.9
+        },
+        {
+          "file": "combos.py",
+          "line": 30,
+          "function": "compatible",
+          "calls": 48,
+          "self_seconds": 0.464,
+          "cumulative_seconds": 0.472
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'append' of 'list' objects>",
+          "calls": 2947578,
+          "self_seconds": 0.346,
+          "cumulative_seconds": 0.346
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'astype' of 'numpy.ndarray' objects>",
+          "calls": 24597,
+          "self_seconds": 0.27,
+          "cumulative_seconds": 0.27
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'reduce' of 'numpy.ufunc' objects>",
+          "calls": 21552,
+          "self_seconds": 0.25,
+          "cumulative_seconds": 0.25
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method numpy.zeros>",
+          "calls": 20439,
+          "self_seconds": 0.25,
+          "cumulative_seconds": 0.25
+        },
+        {
+          "file": "kernel_numba.py",
+          "line": 338,
+          "function": "iterate",
+          "calls": 7500,
+          "self_seconds": 0.188,
+          "cumulative_seconds": 16.523
+        },
+        {
+          "file": "bot.py",
+          "line": 455,
+          "function": "_solve",
+          "calls": 57,
+          "self_seconds": 0.184,
+          "cumulative_seconds": 24.215
+        },
+        {
+          "file": "kernel_numba.py",
+          "line": 327,
+          "function": "_player",
+          "calls": 30000,
+          "self_seconds": 0.18,
+          "cumulative_seconds": 4.977
+        },
+        {
+          "file": "decision_state.py",
+          "line": 224,
+          "function": "<genexpr>",
+          "calls": 316575,
+          "self_seconds": 0.131,
+          "cumulative_seconds": 0.131
+        },
+        {
+          "file": "decision_state.py",
+          "line": 229,
+          "function": "build_poker_features",
+          "calls": 5258,
+          "self_seconds": 0.123,
+          "cumulative_seconds": 0.554
+        },
+        {
+          "file": "arraysetops.py",
+          "line": 323,
+          "function": "_unique1d",
+          "calls": 1920,
+          "self_seconds": 0.108,
+          "cumulative_seconds": 0.247
+        },
+        {
+          "file": "cfr.py",
+          "line": 142,
+          "function": "__init__",
+          "calls": 72,
+          "self_seconds": 0.098,
+          "cumulative_seconds": 0.318
+        },
+        {
+          "file": "arraysetops.py",
+          "line": 524,
+          "function": "in1d",
+          "calls": 836,
+          "self_seconds": 0.089,
+          "cumulative_seconds": 0.166
+        }
+      ]
+    },
+    "river": {
+      "street": "river",
+      "exact": 24,
+      "wall_seconds": 54.963,
+      "exclusive_percent": {
+        "terminal_products_and_setup": 37.11,
+        "equity": 28.85,
+        "profile_building_and_reads": 10.28,
+        "locked_preflop_resolve": 0.32,
+        "fused_passes_and_dispatch": 19.57,
+        "other": 3.86
+      },
+      "inclusive_seconds": {
+        "terminal_products_and_setup": 20.399,
+        "equity": 15.859,
+        "profile_building_and_reads": 5.65,
+        "locked_preflop_resolve": 5.086,
+        "fused_passes_and_dispatch": 31.129
+      },
+      "calls": {
+        "profile_building_and_reads": 16,
+        "locked_preflop_resolve": 14,
+        "fused_passes_and_dispatch": 9580,
+        "terminal_products_and_setup": 19184,
+        "equity": 72
+      },
+      "top_self": [
+        {
+          "file": "cfr.py",
+          "line": 276,
+          "function": "_terminal_values",
+          "calls": 19184,
+          "self_seconds": 18.801,
+          "cumulative_seconds": 20.16
+        },
+        {
+          "file": "equity.py",
+          "line": 66,
+          "function": "equity_matrix",
+          "calls": 72,
+          "self_seconds": 8.975,
+          "cumulative_seconds": 15.337
+        },
+        {
+          "file": "kernel_numba.py",
+          "line": 205,
+          "function": "_player_pass",
+          "calls": 19259,
+          "self_seconds": 7.401,
+          "cumulative_seconds": 7.401
+        },
+        {
+          "file": "equity.py",
+          "line": 25,
+          "function": "rank_vector",
+          "calls": 2627,
+          "self_seconds": 5.586,
+          "cumulative_seconds": 6.389
+        },
+        {
+          "file": "kernel_numba.py",
+          "line": 239,
+          "function": "_backward_update",
+          "calls": 19160,
+          "self_seconds": 1.867,
+          "cumulative_seconds": 1.867
+        },
+        {
+          "file": "combos.py",
+          "line": 30,
+          "function": "compatible",
+          "calls": 72,
+          "self_seconds": 0.945,
+          "cumulative_seconds": 0.957
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'reduce' of 'numpy.ufunc' objects>",
+          "calls": 27765,
+          "self_seconds": 0.62,
+          "cumulative_seconds": 0.62
+        },
+        {
+          "file": "kernel_numba.py",
+          "line": 327,
+          "function": "_player",
+          "calls": 38320,
+          "self_seconds": 0.585,
+          "cumulative_seconds": 7.986
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'astype' of 'numpy.ndarray' objects>",
+          "calls": 28360,
+          "self_seconds": 0.584,
+          "cumulative_seconds": 0.584
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method numpy.zeros>",
+          "calls": 25973,
+          "self_seconds": 0.583,
+          "cumulative_seconds": 0.583
+        },
+        {
+          "file": "kernel_numba.py",
+          "line": 338,
+          "function": "iterate",
+          "calls": 9580,
+          "self_seconds": 0.579,
+          "cumulative_seconds": 31.042
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'append' of 'list' objects>",
+          "calls": 2974758,
+          "self_seconds": 0.554,
+          "cumulative_seconds": 0.554
+        },
+        {
+          "file": "bot.py",
+          "line": 455,
+          "function": "_solve",
+          "calls": 85,
+          "self_seconds": 0.279,
+          "cumulative_seconds": 43.768
+        },
+        {
+          "file": "arraysetops.py",
+          "line": 323,
+          "function": "_unique1d",
+          "calls": 1968,
+          "self_seconds": 0.235,
+          "cumulative_seconds": 0.475
+        },
+        {
+          "file": "decision_state.py",
+          "line": 229,
+          "function": "build_poker_features",
+          "calls": 5319,
+          "self_seconds": 0.233,
+          "cumulative_seconds": 1.031
+        },
+        {
+          "file": "decision_state.py",
+          "line": 224,
+          "function": "<genexpr>",
+          "calls": 314108,
+          "self_seconds": 0.22,
+          "cumulative_seconds": 0.22
+        },
+        {
+          "file": "engine.py",
+          "line": 164,
+          "function": "_emit_history",
+          "calls": 12207,
+          "self_seconds": 0.19,
+          "cumulative_seconds": 0.503
+        },
+        {
+          "file": "cfr.py",
+          "line": 142,
+          "function": "__init__",
+          "calls": 99,
+          "self_seconds": 0.186,
+          "cumulative_seconds": 0.603
+        }
+      ]
+    }
+  }
+}
