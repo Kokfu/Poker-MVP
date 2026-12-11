@@ -110,11 +110,13 @@ the preflop re-solve. The float32 BLAS products stay in NumPy.
 - **Exactness:** byte for byte against `RangeSolver` on every iteration
   for 248 random and preflop trees, 5 full preflop re-solves and 40 large
   trees. Also with the kernels loaded from cache, and on all 192 reference
-  spots with the kernel patched in (four runs). It is exact only because it
+  spots with the kernel patched in (eight runs), plus 2,020 more random
+  and preflop trees. It is exact only because it
   copies NumPy's pairwise summation order; `fastmath` breaks it.
 - **Speed in process (fused):** flop 26.9%, turn 41.7%, river 62.0% and
-  preflop re-solve 76.7% faster (0.503 -> 0.079 s). In one indicative
-  end-to-end ABBA set, turn medians were 8-22% faster and river 18-27%.
+  preflop re-solve 76.7% faster (0.503 -> 0.079 s). In two indicative
+  end-to-end sets (ABBA, then BAAB), turn medians were 8-28% faster and
+  river 18-38% in every pair.
 - **Cost:** wheels exist for cp311 Windows and Linux. Install adds 149 MB
   (about 45 MB download). The first solve after a start compiles for 3-4 s,
   or loads in about 0.3 s from `cache=True`. CI's AVX-512 runners are a

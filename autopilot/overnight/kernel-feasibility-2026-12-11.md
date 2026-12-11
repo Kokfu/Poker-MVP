@@ -35,7 +35,8 @@ the final policy, as raw bytes against `RangeSolver`.
 | 5 preflop chart trees at the full 250 iterations | 5/5 | 5/5 |
 | 40 trees with 400-1,326 combos | 40/40 | 40/40 |
 | Same three checks again with kernels loaded from numba's on-disk cache | all exact | all exact |
-| 192 reference spots with every `RangeSolver` the Coach builds replaced (`kernel_feasibility.py reference`) | not run | 192/192 fingerprints, four runs |
+| 2,000 more random trees + 20 preflop trees (seed 1212, 00:07 Dec 12) | 2,020/2,020 | 2,020/2,020 |
+| 192 reference spots with every `RangeSolver` the Coach builds replaced (`kernel_feasibility.py reference`) | not run | 192/192 fingerprints, eight runs |
 
 Where it differs, and why:
 
@@ -92,8 +93,10 @@ iteration, which compiled loops remove. Flop gains least because the BLAS
 products, which stay in NumPy, are a larger share there.
 
 **End to end** (extra, indicative only): the first-use 192 reference spots
-in the numba venv, NumPy solver against the fused kernel, ABBA order, one
-run each, 22:52-23:00. All four runs matched 192/192.
+in the numba venv, NumPy solver against the fused kernel, one run each.
+Set 1 ran in ABBA order (22:52-23:00 Dec 11); set 2 in BAAB order after a
+new quiet check (00:01-00:07 Dec 12, `cpu_time` 16%). All eight runs
+matched 192/192.
 
 | Median (p95), ms | NumPy (A) | Fused (A) | Fused (B) | NumPy (B) |
 |---|---|---|---|---|
@@ -102,12 +105,27 @@ run each, 22:52-23:00. All four runs matched 192/192.
 | Turn | 919 (1,618) | 721 (1,374) | 545 (991) | 593 (1,102) |
 | River | 1,107 (2,239) | 806 (1,739) | 623 (1,085) | 762 (1,703) |
 
-Within each adjacent pair the fused kernel was faster on turn (21.5% and
-8.2%) and river (27.2% and 18.2%). Flop barely changed (0.3% and 2.4%).
-The preflop median is a cache hit either way. The preflop p95, which
-includes the locked re-solves, was lower with the kernel in both pairs.
-Runs drifted (NumPy A against NumPy B differs by 30% on flop), so these
-are one ABBA set, not a paired measure by the plan's rule.
+| Set 2, median (p95), ms | Fused (C) | NumPy (C) | NumPy (D) | Fused (D) |
+|---|---|---|---|---|
+| Preflop | 16.3 (229) | 14.0 (376) | 16.6 (424) | 18.5 (115) |
+| Flop | 266 (452) | 365 (694) | 362 (592) | 292 (521) |
+| Turn | 398 (759) | 550 (1,035) | 521 (1,076) | 417 (797) |
+| River | 501 (1,009) | 807 (1,537) | 727 (1,365) | 483 (965) |
+
+Median speed-up of the fused kernel within each adjacent pair (A, B, C, D):
+
+| Street | A | B | C | D |
+|---|---:|---:|---:|---:|
+| Flop | 0.3% | 2.4% | 26.9% | 19.3% |
+| Turn | 21.5% | 8.2% | 27.5% | 19.8% |
+| River | 27.2% | 18.2% | 37.9% | 33.5% |
+
+Turn and river were faster in all four pairs; flop in all four, but by
+very different amounts. The preflop median is a cache hit either way
+(14-21 ms; the kernel's was 0.5-2.3 ms higher in all four pairs). The preflop
+p95, which includes the locked re-solves, was lower with the kernel in all
+four pairs. Runs drifted (NumPy A against NumPy B differs by 30% on flop),
+so these are two indicative sets, not a paired measure by the plan's rule.
 
 ## Cost
 
@@ -151,8 +169,8 @@ are one ABBA set, not a paired measure by the plan's rule.
 **Adopt, as an optional dependency behind a setting (off by default), as
 a later night's item.** The fused kernel is exact byte for byte on every
 check run here, including all 192 reference spots. It makes the solve loop
-27-77% faster, and in one indicative end-to-end set it made turn and river
-first-use medians about 8-27% faster. That is the clear, exact path the
+27-77% faster, and in two indicative end-to-end sets it made turn
+first-use medians 8-28% faster and river 18-38% faster. That is the clear, exact path the
 brief asks for, on turn, river and the preflop re-solve. Flop gains are
 small because the BLAS products dominate there.
 
