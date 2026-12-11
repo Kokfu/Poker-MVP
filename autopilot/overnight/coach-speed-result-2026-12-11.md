@@ -95,9 +95,30 @@ first answer after a logged hand comes back in about 11 ms instead of
 about 590 ms when there are 2 s or more between logging and the next
 request.
 
-Against the 1.0 s target (first-use p95, same code, both runs): preflop
-and flop are under 1.0 s; turn is at or above it (1.0-1.7 s); river
-misses it (1.3-2.3 s). With a 600 ms speculative lead, every street is
+The same measures were run again with the branch first (23:41-00:15, quiet
+gate passed at 23:41 and 00:13). This time the two arms were close:
+
+| p95 (median), ms, branch first | Preflop | Flop | Turn | River |
+| --- | ---: | ---: | ---: | ---: |
+| First-use 192, branch | 429 (16) | 546 (328) | 1,056 (574) | 1,335 (725) |
+| First-use 192, `main` | 434 (17) | 537 (328) | 1,004 (536) | 1,307 (733) |
+| With `--prefetch-ms 600`, branch | 416 (16) | 44 (10) | 364 (15) | 747 (70) |
+| With `--prefetch-ms 600`, `main` | 344 (15) | 39 (10) | 367 (13) | 724 (65) |
+| `time_coach_sequence.py first-use`, branch | | 981 (450) | 1,374 (484) | 1,387 (926) |
+| `time_coach_sequence.py first-use`, `main` | | 1,277 (491) | 1,294 (475) | 1,334 (952) |
+| `time_coach_sequence.py sequence`, branch | | 515 (339) | 608 (332) | 433 (281) |
+| `time_coach_sequence.py sequence`, `main` | | 527 (350) | 715 (321) | 470 (279) |
+
+In the first try of this order, the branch's `sequence` run exited with
+an error after its requests had run. It could not delete its temporary
+folder because Windows reported `synthetic.exact-solves.sqlite` still in
+use (WinError 32), and no numbers were printed. Re-run once after a new
+quiet check, both arms passed. The same run on `main` and on the branch
+had passed at 23:20. This is listed under what is still open.
+
+Against the 1.0 s target (first-use 192 p95, same code, all four runs):
+preflop and flop are under 1.0 s; turn is at or above it (1.0-1.7 s);
+river misses it (1.3-2.3 s). With a 600 ms speculative lead, every street is
 under 1.0 s.
 
 ### Item 5: compiled-kernel feasibility: adopt later, behind a setting
@@ -134,9 +155,20 @@ the preflop re-solve. The float32 BLAS products stay in NumPy.
   preflop re-solve (0.3-0.5 s). Item 5's kernel targets exactly these.
 - **Cold turn requests:** first-use p95 1.0-1.7 s.
 - **First requests after a new card in a fresh process**
-  (`time_coach_sequence.py first-use`): turn p95 1.18-1.24 s, river
-  1.29-1.38 s.
+  (`time_coach_sequence.py first-use`): turn p95 1.18-1.37 s, river
+  1.29-1.39 s.
 - **A request right after logging a hand** (no gap) is about 6% slower at
   the median with the rebuild on: 606 -> 646 ms.
-- **Flop:** the BLAS products dominate there, so a compiled kernel would
-  barely help.
+- **Flop:** the BLAS products dominate the flop solve. In process, the kernel
+  helped flop least (27%), and end to end its gain varied from 0% to 27%.
+
+## Still open
+
+- `time_coach_sequence.py` failed once (WinError 32) while deleting its
+  temporary folder: the scratch exact-cache SQLite file was still in use
+  at exit. One re-run passed. It may be another process scanning the
+  file, or a connection the server keeps open after the driver's last
+  request. Not investigated tonight. It affects only the timing driver's
+  clean-up, not answers.
+- The compiled kernel: adopting it is a decision for the owner and would
+  be a later night's item (see the report's conditions).
