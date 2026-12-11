@@ -55,3 +55,31 @@ acceptance criteria come from [the design](DESIGN_MULTIWAY_ENGINE.md).
 - When only one seat with chips remains, its call target is capped at
   the largest opposing live street commitment. This resolves a short
   big blind at the amount that can still be contested.
+
+## Reproducing seat-rotation diagnostics
+
+Run from `backend` using the project interpreter.
+
+```powershell
+python -m multiway_engine.evaluate --seats 6 --candidate equity --hands 10000 --seed 1212 --output multiway-equity-6.json
+```
+
+Use `--resume` with the same arguments after interruption. The CLI saves
+complete duplicate groups to the report’s sibling checkpoint file. Each
+group uses the same complete deal across all seat orientations. The
+candidate and roster rotate together, keeping the relative order of
+opponents fixed. Each position gets the same number of hands. Requested
+hand counts round up to a complete group.
+
+The diagnostic roster repeats legal-random, tight and equity in that
+order. Each starts with 50 big blinds. The equity baseline uses twelve
+samples per decision and caps the pot for its price calculation by the
+seat’s contribution plus its call price. Reports give bb/100 and 95%
+intervals from resampling complete deal groups. The development seed
+results describe this roster and schedule.
+
+To run the focused backend checks from `backend` in PowerShell:
+
+```powershell
+python -m pytest -q -p no:cacheprovider (Get-ChildItem -Name 'test_multiway_engine_*.py')
+```
