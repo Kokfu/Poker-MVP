@@ -39,6 +39,7 @@ def main():
     os.environ["POKER_COACH_SOLVE_DISK_CACHE"] = "1"
 
     from fastapi.testclient import TestClient
+    from coach import solve_disk
     from coach.reference_spots import REFERENCE, fingerprint
     from coach.service import _replay
     from coach.store import HandStore
@@ -75,6 +76,9 @@ def main():
                     raise ValueError(f"advice changed at {spot['id']}")
                 samples[spot["id"].split("-", 1)[0]].append(elapsed)
                 samples["postflop"].append(elapsed)
+        # Disk-cache writes run after each answer; let them finish before
+        # the scratch folder (and its SQLite files) is deleted.
+        solve_disk.flush()
     for street, times in samples.items():
         print(json.dumps({
             "mode": args.mode, "street": street, "requests": len(times),

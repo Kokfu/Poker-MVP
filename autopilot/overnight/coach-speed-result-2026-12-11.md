@@ -114,7 +114,7 @@ an error after its requests had run. It could not delete its temporary
 folder because Windows reported `synthetic.exact-solves.sqlite` still in
 use (WinError 32), and no numbers were printed. Re-run once after a new
 quiet check, both arms passed. The same run on `main` and on the branch
-had passed at 23:20. This is listed under what is still open.
+had passed at 23:20. See "Still open" below.
 
 Against the 1.0 s target (first-use 192 p95, same code, all four runs):
 preflop and flop are under 1.0 s; turn is at or above it (1.0-1.7 s);
@@ -166,9 +166,12 @@ the preflop re-solve. The float32 BLAS products stay in NumPy.
 
 - `time_coach_sequence.py` failed once (WinError 32) while deleting its
   temporary folder: the scratch exact-cache SQLite file was still in use
-  at exit. One re-run passed. It may be another process scanning the
-  file, or a connection the server keeps open after the driver's last
-  request. Not investigated tonight. It affects only the timing driver's
-  clean-up, not answers.
+  at exit. The likely cause is the driver itself. Disk-cache writes run on
+  a background thread after each answer, and `reference_spots.py` and
+  `time_coach_street_change.py` wait for them (`solve_disk.flush()`)
+  before deleting their folders, but this driver did not. It now does,
+  after the timed requests, so its numbers do not change. Checked with one
+  `sequence` run: rc 0, 48 fingerprints matched, folder removed. It was
+  not reproduced on purpose, so the cause is likely, not proven.
 - The compiled kernel: adopting it is a decision for the owner and would
   be a later night's item (see the report's conditions).
