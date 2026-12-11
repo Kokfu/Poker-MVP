@@ -1,13 +1,14 @@
 """Rebuild an opponent's locked preflop policy after a hand is logged.
 
 A logged hand changes the opponent's profile, so the next hand's first
-request would rebuild the locked preflop policy for its seat. With
-``POKER_COACH_REFRESH_AFTER_LOG=1`` the server starts that work in the
-background once the log response has been sent, at the logged hand's
-stacks and blinds, as the startup warmup does for the two most-used
-opponents. Heads-up seats alternate every hand, so only the next hand's
-seat (the opposite of the logged hand's) is rebuilt.
+request would rebuild the locked preflop policy for its seat. The server
+starts that work in the background once the log response has been sent,
+at the logged hand's stacks and blinds, as the startup warmup does for
+the two most-used opponents. Heads-up seats alternate every hand, so only
+the next hand's seat (the opposite of the logged hand's) is rebuilt.
 The result is the same exact policy under the same cache key.
+On by default since night 12 (it passed night 10's amendment-3 rule);
+``POKER_COACH_REFRESH_AFTER_LOG=0`` turns it off.
 
 Take-over (night 11): a request that arrives while the rebuild runs never
 computes alongside it. If the rebuild is building the profile, the request
@@ -58,7 +59,7 @@ def _busy() -> bool:
 
 
 def enabled() -> bool:
-    return getenv("POKER_COACH_REFRESH_AFTER_LOG", "0") == "1"
+    return getenv("POKER_COACH_REFRESH_AFTER_LOG", "1") == "1"
 
 
 def after_log(spot, opponent: str) -> bool:

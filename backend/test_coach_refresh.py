@@ -79,9 +79,21 @@ def test_refresh_after_log_prepares_the_next_hand_exactly(coach_env, tmp_path, m
     assert fingerprint(warm) == fingerprint(cold)
 
 
-def test_refresh_is_off_by_default(coach_env, monkeypatch):
+def test_refresh_is_on_by_default(coach_env, monkeypatch):
     hands, calls = coach_env
     monkeypatch.delenv("POKER_COACH_REFRESH_AFTER_LOG", raising=False)
+    from main import app
+
+    _clear_memory()
+    with TestClient(app) as client:
+        assert client.post("/api/coach/hands", json={**hands[24], "opponent": OPPONENT}).status_code == 200
+        refresh.wait()
+    assert len(calls) >= 1
+
+
+def test_refresh_can_be_turned_off(coach_env, monkeypatch):
+    hands, calls = coach_env
+    monkeypatch.setenv("POKER_COACH_REFRESH_AFTER_LOG", "0")
     from main import app
 
     _clear_memory()

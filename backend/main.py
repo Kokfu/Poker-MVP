@@ -311,7 +311,7 @@ def coach_log_hand(request: CoachLogRequest, background: BackgroundTasks):
     from coach.service import log_hand
     spot = request.to_spot()
     result = _coach_call(log_hand, spot, request.opponent)
-    # Opt-in (POKER_COACH_REFRESH_AFTER_LOG=1); queued after the response is sent.
+    # On by default (POKER_COACH_REFRESH_AFTER_LOG=0 turns it off); queued after the response is sent.
     background.add_task(refresh.after_log, spot, request.opponent)
     return result
 
