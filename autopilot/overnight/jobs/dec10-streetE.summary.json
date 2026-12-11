@@ -1,0 +1,212 @@
+{
+  "passes": {
+    "pass1": {
+      "turn": {
+        "control": {
+          "median_ms": 396.1,
+          "p95_ms": 694.2
+        },
+        "cE1": {
+          "median_ms": 462.7,
+          "p95_ms": 1124.3
+        },
+        "cE12": {
+          "median_ms": 364.5,
+          "p95_ms": 601.7
+        },
+        "cE1_vs_control": 0.7,
+        "cE12_vs_cE1": 11.63,
+        "cE12_vs_control": 11.04
+      },
+      "river": {
+        "control": {
+          "median_ms": 203.1,
+          "p95_ms": 549.5
+        },
+        "cE1": {
+          "median_ms": 219.0,
+          "p95_ms": 550.3
+        },
+        "cE12": {
+          "median_ms": 192.3,
+          "p95_ms": 519.0
+        },
+        "cE1_vs_control": -9.0,
+        "cE12_vs_cE1": 3.67,
+        "cE12_vs_control": 4.45
+      }
+    },
+    "pass2": {
+      "turn": {
+        "control": {
+          "median_ms": 364.2,
+          "p95_ms": 634.0
+        },
+        "cE1": {
+          "median_ms": 377.2,
+          "p95_ms": 661.6
+        },
+        "cE12": {
+          "median_ms": 348.7,
+          "p95_ms": 592.7
+        },
+        "cE1_vs_control": 6.73,
+        "cE12_vs_cE1": 5.83,
+        "cE12_vs_control": 15.81
+      },
+      "river": {
+        "control": {
+          "median_ms": 177.7,
+          "p95_ms": 466.8
+        },
+        "cE1": {
+          "median_ms": 194.2,
+          "p95_ms": 470.2
+        },
+        "cE12": {
+          "median_ms": 180.6,
+          "p95_ms": 457.2
+        },
+        "cE1_vs_control": -1.45,
+        "cE12_vs_cE1": 4.93,
+        "cE12_vs_control": -3.07
+      }
+    }
+  },
+  "pooled": {
+    "turn": {
+      "control": {
+        "median_ms": 382.9,
+        "p95_ms": 637.6
+      },
+      "cE1": {
+        "median_ms": 429.8,
+        "p95_ms": 850.4
+      },
+      "cE12": {
+        "median_ms": 349.0,
+        "p95_ms": 601.7
+      },
+      "cE1_vs_control": 4.32,
+      "cE12_vs_cE1": 9.48,
+      "cE12_vs_control": 14.72
+    },
+    "river": {
+      "control": {
+        "median_ms": 183.3,
+        "p95_ms": 473.3
+      },
+      "cE1": {
+        "median_ms": 207.2,
+        "p95_ms": 491.6
+      },
+      "cE12": {
+        "median_ms": 186.0,
+        "p95_ms": 496.0
+      },
+      "cE1_vs_control": -6.36,
+      "cE12_vs_cE1": 4.55,
+      "cE12_vs_control": 0.55
+    }
+  },
+  "keep_rule": {
+    "cE1_vs_control": {
+      "qualifying_streets": [],
+      "streets_slower_than_2pct": [
+        "river"
+      ],
+      "keep": false
+    },
+    "cE12_vs_cE1": {
+      "qualifying_streets": [
+        "turn"
+      ],
+      "streets_slower_than_2pct": [],
+      "keep": true
+    },
+    "cE12_vs_control": {
+      "qualifying_streets": [
+        "turn"
+      ],
+      "streets_slower_than_2pct": [],
+      "keep": true
+    }
+  },
+  "answers_identical_across_arms": true,
+  "mismatches": [],
+  "settings": {
+    "arms": {
+      "control": "C:\\Users\\kokfu\\AppData\\Local\\Temp/poker-speed-1210/src/main-66812f8/backend",
+      "cE1": "C:\\Users\\kokfu\\AppData\\Local\\Temp/poker-speed-1210/src/cE1-a2ef970/backend",
+      "cE12": "C:\\Users\\kokfu\\AppData\\Local\\Temp/poker-speed-1210/src/cE12-15240e2/backend"
+    },
+    "comparisons": [
+      [
+        "cE1",
+        "control"
+      ],
+      [
+        "cE12",
+        "cE1"
+      ],
+      [
+        "cE12",
+        "control"
+      ]
+    ],
+    "seed": 1210,
+    "per_street": 24,
+    "passes": 2,
+    "chunk": 12,
+    "hands": [
+      "turn:river-3-11",
+      "turn:river-2-03",
+      "turn:river-3-02",
+      "turn:river-3-01",
+      "turn:turn-2-08",
+      "turn:river-4-04",
+      "turn:river-1-07",
+      "turn:turn-3-06",
+      "turn:river-2-04",
+      "turn:river-2-01",
+      "turn:river-1-02",
+      "turn:river-2-11",
+      "turn:river-3-10",
+      "turn:river-1-05",
+      "turn:turn-4-10",
+      "turn:river-1-10",
+      "turn:turn-3-10",
+      "turn:turn-4-12",
+      "turn:turn-4-02",
+      "turn:turn-1-08",
+      "turn:river-3-05",
+      "turn:river-3-12",
+      "turn:turn-1-09",
+      "turn:river-4-08",
+      "river:river-2-03",
+      "river:river-4-07",
+      "river:river-4-09",
+      "river:river-2-08",
+      "river:river-3-08",
+      "river:river-2-02",
+      "river:river-2-12",
+      "river:river-1-02",
+      "river:river-3-02",
+      "river:river-2-07",
+      "river:river-4-04",
+      "river:river-3-12",
+      "river:river-2-09",
+      "river:river-4-10",
+      "river:river-4-05",
+      "river:river-2-11",
+      "river:river-4-03",
+      "river:river-1-06",
+      "river:river-1-04",
+      "river:river-3-07",
+      "river:river-2-04",
+      "river:river-3-10",
+      "river:river-3-06",
+      "river:river-3-03"
+    ]
+  }
+}

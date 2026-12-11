@@ -1,0 +1,832 @@
+{
+  "spots": [
+    {
+      "id": "flop-3-09",
+      "street": "flop",
+      "seconds": 10.4754,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 1.2524,
+        "CFR": 3.2639,
+        "locks": 1.2679,
+        "replay": 0.0039,
+        "preflop policy": 4.3614,
+        "profile build": 0.217,
+        "disk cache": 0.0038,
+        "explanation": 0.0097
+      }
+    },
+    {
+      "id": "flop-1-11",
+      "street": "flop",
+      "seconds": 13.2616,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 0.7653,
+        "CFR": 2.8987,
+        "locks": 1.1151,
+        "replay": 0.0162,
+        "preflop policy": 7.7468,
+        "profile build": 0.512,
+        "disk cache": 0.0969,
+        "explanation": 0.0114
+      }
+    },
+    {
+      "id": "flop-4-08",
+      "street": "flop",
+      "seconds": 8.5457,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 0.7066,
+        "CFR": 2.2169,
+        "locks": 0.6666,
+        "replay": 0.004,
+        "preflop policy": 4.6451,
+        "profile build": 0.2233,
+        "disk cache": 0.0458,
+        "explanation": -0.052
+      }
+    },
+    {
+      "id": "flop-1-03",
+      "street": "flop",
+      "seconds": 8.0361,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 0.4704,
+        "CFR": 1.108,
+        "locks": 0.6255,
+        "replay": 0.0047,
+        "preflop policy": 4.3193,
+        "profile build": 1.4598,
+        "disk cache": 0.0037,
+        "explanation": 0.0085
+      }
+    },
+    {
+      "id": "flop-3-11",
+      "street": "flop",
+      "seconds": 1.3959,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 0.5831,
+        "CFR": 0.7214,
+        "locks": 0.0,
+        "replay": 0.0056,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0542,
+        "explanation": -0.0016
+      }
+    },
+    {
+      "id": "flop-2-12",
+      "street": "flop",
+      "seconds": 1.5198,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 0.6188,
+        "CFR": 0.8095,
+        "locks": 0.0,
+        "replay": 0.0073,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0621,
+        "explanation": -0.0045
+      }
+    },
+    {
+      "id": "flop-2-09",
+      "street": "flop",
+      "seconds": 3.1949,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 0.652,
+        "CFR": 2.4683,
+        "locks": 0.0,
+        "replay": 0.0097,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0019,
+        "explanation": 0.0278
+      }
+    },
+    {
+      "id": "flop-1-08",
+      "street": "flop",
+      "seconds": 8.9243,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 0.5214,
+        "CFR": 2.0441,
+        "locks": 0.586,
+        "replay": 0.0299,
+        "preflop policy": 5.1202,
+        "profile build": 0.5438,
+        "disk cache": 0.0029,
+        "explanation": 0.0143
+      }
+    },
+    {
+      "id": "flop-4-04",
+      "street": "flop",
+      "seconds": 1.7089,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 0.5459,
+        "CFR": 1.0912,
+        "locks": 0.0,
+        "replay": 0.0263,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0287,
+        "explanation": 0.0098
+      }
+    },
+    {
+      "id": "flop-3-05",
+      "street": "flop",
+      "seconds": 1.044,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 0.4582,
+        "CFR": 0.507,
+        "locks": 0.0,
+        "replay": 0.0063,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0431,
+        "explanation": 0.0062
+      }
+    },
+    {
+      "id": "flop-2-03",
+      "street": "flop",
+      "seconds": 1.2355,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 0.46,
+        "CFR": 0.7385,
+        "locks": 0.0,
+        "replay": 0.0059,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0011,
+        "explanation": 0.0104
+      }
+    },
+    {
+      "id": "flop-3-10",
+      "street": "flop",
+      "seconds": 13.3904,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 0.8192,
+        "CFR": 5.038,
+        "locks": 1.4564,
+        "replay": 0.0026,
+        "preflop policy": 4.9293,
+        "profile build": 1.0413,
+        "disk cache": 0.0088,
+        "explanation": 0.0168
+      }
+    },
+    {
+      "id": "turn-3-10",
+      "street": "turn",
+      "seconds": 22.1677,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 0.9613,
+        "CFR": 7.4276,
+        "locks": 2.466,
+        "replay": 0.0325,
+        "preflop policy": 4.5314,
+        "profile build": 6.3052,
+        "disk cache": 0.2906,
+        "explanation": 0.0105
+      }
+    },
+    {
+      "id": "turn-4-03",
+      "street": "turn",
+      "seconds": 4.5511,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 1.5488,
+        "CFR": 2.3919,
+        "locks": 0.0,
+        "replay": 0.0112,
+        "preflop policy": 0.0,
+        "profile build": 0.4006,
+        "disk cache": 0.1423,
+        "explanation": 0.02
+      }
+    },
+    {
+      "id": "turn-4-06",
+      "street": "turn",
+      "seconds": 12.7695,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 1.2525,
+        "CFR": 3.295,
+        "locks": 2.17,
+        "replay": 0.0112,
+        "preflop policy": 4.0935,
+        "profile build": 1.5802,
+        "disk cache": 0.1749,
+        "explanation": 0.0096
+      }
+    },
+    {
+      "id": "turn-4-10",
+      "street": "turn",
+      "seconds": 4.4128,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 1.4334,
+        "CFR": 2.7972,
+        "locks": 0.0,
+        "replay": 0.0048,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.1317,
+        "explanation": 0.0061
+      }
+    },
+    {
+      "id": "turn-4-04",
+      "street": "turn",
+      "seconds": 3.3025,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 1.1847,
+        "CFR": 1.9454,
+        "locks": 0.0,
+        "replay": 0.0056,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.1001,
+        "explanation": 0.0061
+      }
+    },
+    {
+      "id": "turn-2-05",
+      "street": "turn",
+      "seconds": 11.3198,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 1.5667,
+        "CFR": 3.0631,
+        "locks": 1.8862,
+        "replay": 0.0089,
+        "preflop policy": 3.7992,
+        "profile build": 0.6636,
+        "disk cache": 0.2085,
+        "explanation": 0.0095
+      }
+    },
+    {
+      "id": "turn-4-01",
+      "street": "turn",
+      "seconds": 3.4947,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 0.9519,
+        "CFR": 2.3788,
+        "locks": 0.0,
+        "replay": 0.0072,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.1173,
+        "explanation": -0.0246
+      }
+    },
+    {
+      "id": "turn-3-05",
+      "street": "turn",
+      "seconds": 2.1702,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 1.0679,
+        "CFR": 0.9745,
+        "locks": 0.0,
+        "replay": 0.0093,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0761,
+        "explanation": 0.0037
+      }
+    },
+    {
+      "id": "turn-4-02",
+      "street": "turn",
+      "seconds": 8.8397,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 0.8909,
+        "CFR": 3.0493,
+        "locks": 0.9045,
+        "replay": 0.0038,
+        "preflop policy": 3.553,
+        "profile build": 0.2179,
+        "disk cache": 0.1449,
+        "explanation": 0.0059
+      }
+    },
+    {
+      "id": "turn-3-02",
+      "street": "turn",
+      "seconds": 3.7118,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 1.1841,
+        "CFR": 2.3294,
+        "locks": 0.0,
+        "replay": 0.0065,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.1284,
+        "explanation": 0.0124
+      }
+    },
+    {
+      "id": "turn-2-12",
+      "street": "turn",
+      "seconds": 1.9258,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 0.9004,
+        "CFR": 0.8955,
+        "locks": 0.0,
+        "replay": 0.0067,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0843,
+        "explanation": 0.0058
+      }
+    },
+    {
+      "id": "turn-1-05",
+      "street": "turn",
+      "seconds": 6.9701,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 0.8736,
+        "CFR": 1.7955,
+        "locks": 0.9436,
+        "replay": 0.0111,
+        "preflop policy": 2.946,
+        "profile build": 0.1812,
+        "disk cache": 0.1498,
+        "explanation": 0.0025
+      }
+    },
+    {
+      "id": "river-1-04",
+      "street": "river",
+      "seconds": 3.478,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 0.9035,
+        "CFR": 2.3374,
+        "locks": 0.0,
+        "replay": 0.0111,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.1667,
+        "explanation": 0.0044
+      }
+    },
+    {
+      "id": "river-3-10",
+      "street": "river",
+      "seconds": 11.7219,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 0.9128,
+        "CFR": 4.6635,
+        "locks": 1.7785,
+        "replay": 0.0099,
+        "preflop policy": 3.1449,
+        "profile build": 0.7667,
+        "disk cache": 0.2571,
+        "explanation": 0.0121
+      }
+    },
+    {
+      "id": "river-2-02",
+      "street": "river",
+      "seconds": 17.4359,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 2.7604,
+        "CFR": 5.5138,
+        "locks": 2.0613,
+        "replay": 0.0094,
+        "preflop policy": 4.3832,
+        "profile build": 1.3344,
+        "disk cache": 0.9838,
+        "explanation": -0.0168
+      }
+    },
+    {
+      "id": "river-3-07",
+      "street": "river",
+      "seconds": 12.6016,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 0.85,
+        "CFR": 5.4725,
+        "locks": 2.3107,
+        "replay": 0.011,
+        "preflop policy": 2.9004,
+        "profile build": 0.7935,
+        "disk cache": 0.1289,
+        "explanation": -0.0111
+      }
+    },
+    {
+      "id": "river-1-09",
+      "street": "river",
+      "seconds": 10.6887,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 0.8842,
+        "CFR": 3.8994,
+        "locks": 2.0609,
+        "replay": 0.0122,
+        "preflop policy": 2.7118,
+        "profile build": 0.8343,
+        "disk cache": 0.2043,
+        "explanation": -0.0189
+      }
+    },
+    {
+      "id": "river-2-10",
+      "street": "river",
+      "seconds": 9.2393,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 0.8549,
+        "CFR": 3.172,
+        "locks": 0.9446,
+        "replay": 0.009,
+        "preflop policy": 3.7605,
+        "profile build": 0.1843,
+        "disk cache": 0.2272,
+        "explanation": -0.0043
+      }
+    },
+    {
+      "id": "river-1-06",
+      "street": "river",
+      "seconds": 8.2242,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 0.9506,
+        "CFR": 2.1705,
+        "locks": 1.4609,
+        "replay": 0.0079,
+        "preflop policy": 2.686,
+        "profile build": 0.7315,
+        "disk cache": 0.1415,
+        "explanation": 0.0002
+      }
+    },
+    {
+      "id": "river-1-05",
+      "street": "river",
+      "seconds": 7.7315,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 0.8461,
+        "CFR": 2.471,
+        "locks": 1.2171,
+        "replay": 0.0079,
+        "preflop policy": 2.74,
+        "profile build": 0.1591,
+        "disk cache": 0.2056,
+        "explanation": -0.0012
+      }
+    },
+    {
+      "id": "river-3-05",
+      "street": "river",
+      "seconds": 1.8661,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 0.8737,
+        "CFR": 0.8257,
+        "locks": 0.0,
+        "replay": 0.0078,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.1169,
+        "explanation": 0.0014
+      }
+    },
+    {
+      "id": "river-2-09",
+      "street": "river",
+      "seconds": 3.6533,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 0.9431,
+        "CFR": 2.4828,
+        "locks": 0.0,
+        "replay": 0.0069,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.1587,
+        "explanation": 0.0049
+      }
+    },
+    {
+      "id": "river-4-02",
+      "street": "river",
+      "seconds": 12.8499,
+      "opponent": true,
+      "parts": {
+        "equity matrices": 0.9279,
+        "CFR": 5.6935,
+        "locks": 1.6669,
+        "replay": 0.006,
+        "preflop policy": 3.9779,
+        "profile build": 0.2222,
+        "disk cache": 0.2423,
+        "explanation": 0.005
+      }
+    },
+    {
+      "id": "river-1-10",
+      "street": "river",
+      "seconds": 5.7327,
+      "opponent": false,
+      "parts": {
+        "equity matrices": 0.9248,
+        "CFR": 4.5263,
+        "locks": 0.0,
+        "replay": 0.0092,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.1995,
+        "explanation": 0.0044
+      }
+    }
+  ],
+  "wall_seconds": 263.591,
+  "share_percent": {
+    "equity matrices": 13.01,
+    "CFR": 37.36,
+    "locks": 10.47,
+    "replay": 0.13,
+    "preflop policy": 28.97,
+    "profile build": 6.97,
+    "disk cache": 2.83,
+    "explanation": 0.04,
+    "other": 0.22
+  },
+  "share_percent_by_street": {
+    "flop": {
+      "equity matrices": 10.8,
+      "CFR": 31.49,
+      "locks": 7.86,
+      "replay": 0.17,
+      "preflop policy": 42.79,
+      "profile build": 5.5,
+      "disk cache": 0.49,
+      "explanation": 0.08,
+      "other": 0.82,
+      "wall_seconds": 72.732
+    },
+    "turn": {
+      "equity matrices": 16.13,
+      "CFR": 37.77,
+      "locks": 9.77,
+      "replay": 0.14,
+      "preflop policy": 22.1,
+      "profile build": 10.92,
+      "disk cache": 2.04,
+      "explanation": 0.08,
+      "other": 1.05,
+      "wall_seconds": 85.636
+    },
+    "river": {
+      "equity matrices": 12.01,
+      "CFR": 41.08,
+      "locks": 12.83,
+      "replay": 0.1,
+      "preflop policy": 25.0,
+      "profile build": 4.78,
+      "disk cache": 2.88,
+      "explanation": -0.02,
+      "other": 1.34,
+      "wall_seconds": 105.223
+    }
+  },
+  "top_self": [
+    {
+      "file": "cfr.py",
+      "line": 228,
+      "function": "_terminal_values",
+      "self_seconds": 49.518,
+      "cumulative_seconds": 52.158,
+      "calls": 20796
+    },
+    {
+      "file": "cfr.py",
+      "line": 56,
+      "function": "fit_frequencies_many",
+      "self_seconds": 29.692,
+      "cumulative_seconds": 42.798,
+      "calls": 14968
+    },
+    {
+      "file": "cfr.py",
+      "line": 260,
+      "function": "iterate",
+      "self_seconds": 28.441,
+      "cumulative_seconds": 200.261,
+      "calls": 10380
+    },
+    {
+      "file": "equity.py",
+      "line": 66,
+      "function": "equity_matrix",
+      "self_seconds": 23.043,
+      "cumulative_seconds": 37.463,
+      "calls": 72
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'reduce' of 'numpy.ufunc' objects>",
+      "self_seconds": 22.571,
+      "cumulative_seconds": 22.571,
+      "calls": 1249941
+    },
+    {
+      "file": "equity.py",
+      "line": 25,
+      "function": "rank_vector",
+      "self_seconds": 13.948,
+      "cumulative_seconds": 15.949,
+      "calls": 3281
+    },
+    {
+      "file": "cfr.py",
+      "line": 174,
+      "function": "current",
+      "self_seconds": 12.97,
+      "cumulative_seconds": 16.298,
+      "calls": 166144
+    },
+    {
+      "file": "cfr.py",
+      "line": 348,
+      "function": "_fit_locked_level",
+      "self_seconds": 10.872,
+      "cumulative_seconds": 70.819,
+      "calls": 14968
+    },
+    {
+      "file": "exploit.py",
+      "line": 214,
+      "function": "target_from_aggregate",
+      "self_seconds": 8.448,
+      "cumulative_seconds": 10.771,
+      "calls": 63512
+    },
+    {
+      "file": "cfr.py",
+      "line": 209,
+      "function": "_current_reaches",
+      "self_seconds": 7.082,
+      "cumulative_seconds": 7.437,
+      "calls": 20760
+    },
+    {
+      "file": "cfr.py",
+      "line": 295,
+      "function": "policy",
+      "self_seconds": 6.9,
+      "cumulative_seconds": 106.41,
+      "calls": 20863
+    },
+    {
+      "file": "cfr.py",
+      "line": 27,
+      "function": "fit_frequencies",
+      "self_seconds": 5.364,
+      "cumulative_seconds": 8.458,
+      "calls": 6110
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'sum' of 'numpy.ndarray' objects>",
+      "self_seconds": 4.522,
+      "cumulative_seconds": 28.545,
+      "calls": 1226156
+    },
+    {
+      "file": "_methods.py",
+      "line": 47,
+      "function": "_sum",
+      "self_seconds": 2.171,
+      "cumulative_seconds": 24.022,
+      "calls": 1226156
+    },
+    {
+      "file": "combos.py",
+      "line": 30,
+      "function": "compatible",
+      "self_seconds": 1.725,
+      "cumulative_seconds": 1.757,
+      "calls": 72
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method numpy.zeros>",
+      "self_seconds": 1.656,
+      "cumulative_seconds": 1.656,
+      "calls": 120613
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'append' of 'list' objects>",
+      "self_seconds": 1.489,
+      "cumulative_seconds": 1.489,
+      "calls": 3788297
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'astype' of 'numpy.ndarray' objects>",
+      "self_seconds": 1.185,
+      "cumulative_seconds": 1.185,
+      "calls": 32835
+    },
+    {
+      "file": "shape_base.py",
+      "line": 372,
+      "function": "stack",
+      "self_seconds": 1.078,
+      "cumulative_seconds": 1.562,
+      "calls": 14968
+    },
+    {
+      "file": "bot.py",
+      "line": 455,
+      "function": "_solve",
+      "self_seconds": 0.797,
+      "cumulative_seconds": 166.007,
+      "calls": 84
+    },
+    {
+      "file": "profile_coach_components.py",
+      "line": 37,
+      "function": "measured",
+      "self_seconds": 0.715,
+      "cumulative_seconds": 261.611,
+      "calls": 28998
+    },
+    {
+      "file": "decision_state.py",
+      "line": 176,
+      "function": "build_decision_state",
+      "self_seconds": 0.699,
+      "cumulative_seconds": 2.066,
+      "calls": 6957
+    },
+    {
+      "file": "decision_state.py",
+      "line": 229,
+      "function": "build_poker_features",
+      "self_seconds": 0.683,
+      "cumulative_seconds": 3.086,
+      "calls": 6957
+    },
+    {
+      "file": "arraysetops.py",
+      "line": 524,
+      "function": "in1d",
+      "self_seconds": 0.676,
+      "cumulative_seconds": 1.269,
+      "calls": 1181
+    },
+    {
+      "file": "cfr.py",
+      "line": 374,
+      "function": "<dictcomp>",
+      "self_seconds": 0.666,
+      "cumulative_seconds": 0.666,
+      "calls": 14968
+    }
+  ]
+}

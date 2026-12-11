@@ -7,8 +7,15 @@ background once the log response has been sent, at the logged hand's
 stacks and blinds, as the startup warmup does for the two most-used
 opponents. Heads-up seats alternate every hand, so only the next hand's
 seat (the opposite of the logged hand's) is rebuilt.
-The result is the same exact policy under the same cache key; a request
-that arrives during the rebuild waits for it instead of repeating it.
+The result is the same exact policy under the same cache key.
+
+Take-over (night 11): a request that arrives while the rebuild runs never
+computes alongside it. If the rebuild is building the profile, the request
+waits for that build (``service.profile_for``); if it is solving the locked
+preflop policy, the request waits for that solve (the shared exact-cache
+future). A rebuild that has not started its preflop solve when a request
+is in progress gives way instead (``foreground``): the request does that
+work itself, once, and the rebuild stops.
 """
 
 from concurrent.futures import ThreadPoolExecutor
@@ -20,6 +27,27 @@ _LOG = getLogger(__name__)
 _LOCK = Lock()
 _EXECUTOR: ThreadPoolExecutor | None = None
 _PENDING: dict[str, object] = {}  # opponent -> newest queued spot settings
+_FOREGROUND = 0  # Coach advice requests in progress (confirmed or speculative)
+
+
+class foreground:
+    """Mark a Coach advice request in progress, so a rebuild gives way to it."""
+
+    def __enter__(self):
+        global _FOREGROUND
+        with _LOCK:
+            _FOREGROUND += 1
+        return self
+
+    def __exit__(self, *exc):
+        global _FOREGROUND
+        with _LOCK:
+            _FOREGROUND -= 1
+        return False
+
+
+def _busy() -> bool:
+    return _FOREGROUND > 0
 
 
 def enabled() -> bool:
@@ -48,6 +76,7 @@ def after_log(spot, opponent: str) -> bool:
 
 def _refresh(opponent: str) -> None:
     from .service import Spot, SpotAction, advise
+    from .speculation import StaleSpeculation
 
     with _LOCK:
         logged = _PENDING.pop(opponent, None)
@@ -62,7 +91,11 @@ def _refresh(opponent: str) -> None:
         spot = Spot(["As", "Kd"], hero_position="big_blind", actions=[SpotAction("villain", "raise", opening)],
                     **settings)
     try:
-        advise(spot, opponent=opponent)
+        # A request in progress takes over: the rebuild stops before its own
+        # preflop solve (never during one, so a waiting request is not hurt).
+        advise(spot, opponent=opponent, cancelled=_busy)
+    except StaleSpeculation:
+        pass
     except ValueError:
         pass  # stacks too short for this opening; the request path handles it
     except Exception:

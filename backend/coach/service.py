@@ -8,6 +8,7 @@ target semantics), and board cards are entered as the streets are reached.
 from __future__ import annotations
 
 from collections import OrderedDict
+from concurrent.futures import Future
 from dataclasses import dataclass, field, replace
 from hashlib import sha256
 import json
@@ -29,6 +30,7 @@ HERO, VILLAIN = "a", "b"
 STREET_BOARD = {"flop": 3, "turn": 4, "river": 5}
 _PROFILES = OrderedDict()
 _PROFILES_LOCK = Lock()
+_PROFILES_PENDING: dict[tuple, Future] = {}  # profile builds in flight (see profile_for)
 _MAX_PROFILES = 8
 RECENT_PROFILE_HANDS = 50
 RECENT_MIN_CHANCES = 15
@@ -216,7 +218,7 @@ def advice_profile_window() -> int | None:
 def profile_for(store: HandStore, opponent: str, observer=None, *, through_id: int | None = None,
                 window: int | None = None):
     """Rebuild the opponent model; ``observer`` (a bot) also sees each history."""
-    profile_key = None
+    profile_key = leader = None
     if observer is not None and getattr(observer, "cache_solves", False):
         rows = store.hand_payloads(opponent, through_id=through_id) if through_id is not None else store.hand_payloads(opponent)
         if window is not None:
@@ -229,18 +231,42 @@ def profile_for(store: HandStore, opponent: str, observer=None, *, through_id: i
         # A fresh query catches inserts, deletes and direct database edits. The
         # cache retains derived statistics without storing the original rows.
         profile_key = (window, digest.digest())
+        # With the rebuild after a logged hand on, a request that finds the
+        # same profile being built (by the rebuild) waits for that build
+        # instead of repeating it; the result is the one a cache hit returns.
+        from .refresh import enabled as share_builds
+
+        share = share_builds()
+        waiter = None
         with _PROFILES_LOCK:
             cached = _PROFILES.get(profile_key)
             if cached is not None:
                 _PROFILES.move_to_end(profile_key)
                 model, observer.showdown_model = cached
                 return model
+            if share:
+                waiter = _PROFILES_PENDING.get(profile_key)
+                if waiter is None:
+                    leader = _PROFILES_PENDING[profile_key] = Future()
+        if waiter is not None:
+            try:
+                model, observer.showdown_model = waiter.result()
+                return model
+            except Exception:
+                pass  # the other build failed: build it here
         hands = map(json.loads, rows)
     else:
         hands = store.hands(opponent, through_id=through_id) if through_id is not None else store.hands(opponent)
         if window is not None:
             hands = hands[-window:]
-    model = _build_profile(hands, observer)
+    try:
+        model = _build_profile(hands, observer)
+    except BaseException as error:
+        if leader is not None:
+            with _PROFILES_LOCK:
+                del _PROFILES_PENDING[profile_key]
+            leader.set_exception(error)
+        raise
     if profile_key is not None:
         # Advice reads these models. Training only happens while building a miss.
         with _PROFILES_LOCK:
@@ -248,6 +274,10 @@ def profile_for(store: HandStore, opponent: str, observer=None, *, through_id: i
             _PROFILES.move_to_end(profile_key)
             if len(_PROFILES) > _MAX_PROFILES:
                 _PROFILES.popitem(last=False)
+            if leader is not None:
+                del _PROFILES_PENDING[profile_key]
+        if leader is not None:
+            leader.set_result((model, observer.showdown_model))
     return model
 
 

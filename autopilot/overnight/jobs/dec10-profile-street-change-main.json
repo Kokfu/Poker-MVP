@@ -1,0 +1,655 @@
+{
+  "spots": [
+    {
+      "id": "river-3-11",
+      "street": "turn",
+      "earlier": 3,
+      "seconds": 1.2392,
+      "parts": {
+        "equity matrices": 0.6429,
+        "CFR": 0.5438,
+        "locks": 0.0,
+        "tree": 0.0172,
+        "replay": 0.0076,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0112,
+        "explanation": 0.0045
+      }
+    },
+    {
+      "id": "river-2-03",
+      "street": "turn",
+      "earlier": 2,
+      "seconds": 1.1208,
+      "parts": {
+        "equity matrices": 0.7551,
+        "CFR": 0.3258,
+        "locks": 0.0,
+        "tree": 0.001,
+        "replay": 0.0075,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0121,
+        "explanation": 0.0038
+      }
+    },
+    {
+      "id": "river-3-02",
+      "street": "turn",
+      "earlier": 2,
+      "seconds": 2.0581,
+      "parts": {
+        "equity matrices": 0.7462,
+        "CFR": 1.2348,
+        "locks": 0.0,
+        "tree": 0.0061,
+        "replay": 0.0051,
+        "preflop policy": 0.0005,
+        "profile build": 0.0,
+        "disk cache": 0.0331,
+        "explanation": 0.0076
+      }
+    },
+    {
+      "id": "river-3-01",
+      "street": "turn",
+      "earlier": 2,
+      "seconds": 3.4715,
+      "parts": {
+        "equity matrices": 0.4821,
+        "CFR": 1.8845,
+        "locks": 0.9465,
+        "tree": 0.0042,
+        "replay": 0.0066,
+        "preflop policy": 0.0002,
+        "profile build": 0.0056,
+        "disk cache": 0.0816,
+        "explanation": 0.0118
+      }
+    },
+    {
+      "id": "turn-2-08",
+      "street": "turn",
+      "earlier": 2,
+      "seconds": 3.342,
+      "parts": {
+        "equity matrices": 0.5603,
+        "CFR": 2.0486,
+        "locks": 0.6663,
+        "tree": 0.0024,
+        "replay": 0.006,
+        "preflop policy": 0.0002,
+        "profile build": 0.0026,
+        "disk cache": 0.0095,
+        "explanation": 0.0113
+      }
+    },
+    {
+      "id": "river-4-04",
+      "street": "turn",
+      "earlier": 2,
+      "seconds": 1.8989,
+      "parts": {
+        "equity matrices": 0.5977,
+        "CFR": 1.2514,
+        "locks": 0.0,
+        "tree": 0.0027,
+        "replay": 0.0052,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0135,
+        "explanation": 0.0131
+      }
+    },
+    {
+      "id": "river-1-07",
+      "street": "turn",
+      "earlier": 2,
+      "seconds": 1.9905,
+      "parts": {
+        "equity matrices": 0.6301,
+        "CFR": 1.2511,
+        "locks": 0.0,
+        "tree": 0.0048,
+        "replay": 0.0047,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.056,
+        "explanation": 0.0079
+      }
+    },
+    {
+      "id": "turn-3-06",
+      "street": "turn",
+      "earlier": 3,
+      "seconds": 1.609,
+      "parts": {
+        "equity matrices": 0.5848,
+        "CFR": 0.6139,
+        "locks": 0.3547,
+        "tree": 0.002,
+        "replay": 0.0067,
+        "preflop policy": 0.0002,
+        "profile build": 0.0042,
+        "disk cache": 0.0138,
+        "explanation": 0.0058
+      }
+    },
+    {
+      "id": "river-2-04",
+      "street": "turn",
+      "earlier": 2,
+      "seconds": 3.8482,
+      "parts": {
+        "equity matrices": 0.5031,
+        "CFR": 2.1931,
+        "locks": 1.0881,
+        "tree": 0.004,
+        "replay": 0.005,
+        "preflop policy": 0.0001,
+        "profile build": 0.0018,
+        "disk cache": 0.0265,
+        "explanation": 0.0075
+      }
+    },
+    {
+      "id": "river-2-01",
+      "street": "turn",
+      "earlier": 2,
+      "seconds": 3.5061,
+      "parts": {
+        "equity matrices": 0.5352,
+        "CFR": 1.854,
+        "locks": 0.9648,
+        "tree": 0.0034,
+        "replay": 0.0093,
+        "preflop policy": 0.0002,
+        "profile build": 0.0021,
+        "disk cache": 0.0742,
+        "explanation": 0.0066
+      }
+    },
+    {
+      "id": "river-1-02",
+      "street": "turn",
+      "earlier": 2,
+      "seconds": 2.0881,
+      "parts": {
+        "equity matrices": 0.4031,
+        "CFR": 1.3123,
+        "locks": 0.3374,
+        "tree": 0.0016,
+        "replay": 0.0021,
+        "preflop policy": 0.0002,
+        "profile build": 0.0011,
+        "disk cache": 0.0046,
+        "explanation": 0.0081
+      }
+    },
+    {
+      "id": "river-2-11",
+      "street": "turn",
+      "earlier": 3,
+      "seconds": 1.457,
+      "parts": {
+        "equity matrices": 0.3836,
+        "CFR": 0.6071,
+        "locks": 0.416,
+        "tree": 0.0014,
+        "replay": 0.007,
+        "preflop policy": 0.0001,
+        "profile build": 0.002,
+        "disk cache": 0.0172,
+        "explanation": 0.0062
+      }
+    },
+    {
+      "id": "river-2-03",
+      "street": "river",
+      "earlier": 3,
+      "seconds": 0.2123,
+      "parts": {
+        "equity matrices": 0.0638,
+        "CFR": 0.1299,
+        "locks": 0.0,
+        "tree": 0.0005,
+        "replay": 0.0084,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0049,
+        "explanation": 0.0009
+      }
+    },
+    {
+      "id": "river-4-07",
+      "street": "river",
+      "earlier": 3,
+      "seconds": 0.5148,
+      "parts": {
+        "equity matrices": 0.0575,
+        "CFR": 0.4302,
+        "locks": 0.0,
+        "tree": 0.0033,
+        "replay": 0.0022,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0049,
+        "explanation": 0.0067
+      }
+    },
+    {
+      "id": "river-4-09",
+      "street": "river",
+      "earlier": 3,
+      "seconds": 0.5678,
+      "parts": {
+        "equity matrices": 0.0,
+        "CFR": 0.3217,
+        "locks": 0.0,
+        "tree": 0.0016,
+        "replay": 0.0039,
+        "preflop policy": 0.0,
+        "profile build": 0.2241,
+        "disk cache": 0.0042,
+        "explanation": 0.0007
+      }
+    },
+    {
+      "id": "river-2-08",
+      "street": "river",
+      "earlier": 3,
+      "seconds": 1.2538,
+      "parts": {
+        "equity matrices": 0.0347,
+        "CFR": 0.8655,
+        "locks": 0.3206,
+        "tree": 0.0021,
+        "replay": 0.0032,
+        "preflop policy": 0.0001,
+        "profile build": 0.0017,
+        "disk cache": 0.017,
+        "explanation": 0.0048
+      }
+    },
+    {
+      "id": "river-3-08",
+      "street": "river",
+      "earlier": 3,
+      "seconds": 0.6887,
+      "parts": {
+        "equity matrices": 0.0686,
+        "CFR": 0.5791,
+        "locks": 0.0,
+        "tree": 0.0028,
+        "replay": 0.0064,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0161,
+        "explanation": 0.0044
+      }
+    },
+    {
+      "id": "river-2-02",
+      "street": "river",
+      "earlier": 3,
+      "seconds": 1.1988,
+      "parts": {
+        "equity matrices": 0.0669,
+        "CFR": 0.7784,
+        "locks": 0.3032,
+        "tree": 0.0037,
+        "replay": 0.0021,
+        "preflop policy": 0.0001,
+        "profile build": 0.0016,
+        "disk cache": 0.0117,
+        "explanation": 0.0036
+      }
+    },
+    {
+      "id": "river-2-12",
+      "street": "river",
+      "earlier": 4,
+      "seconds": 0.1674,
+      "parts": {
+        "equity matrices": 0.0371,
+        "CFR": 0.1147,
+        "locks": 0.0,
+        "tree": 0.0026,
+        "replay": 0.0049,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0037,
+        "explanation": 0.001
+      }
+    },
+    {
+      "id": "river-1-02",
+      "street": "river",
+      "earlier": 3,
+      "seconds": 1.684,
+      "parts": {
+        "equity matrices": 0.0588,
+        "CFR": 0.7322,
+        "locks": 0.2895,
+        "tree": 0.0065,
+        "replay": 0.0284,
+        "preflop policy": 0.0001,
+        "profile build": 0.0077,
+        "disk cache": 0.0096,
+        "explanation": 0.0046
+      }
+    },
+    {
+      "id": "river-3-02",
+      "street": "river",
+      "earlier": 3,
+      "seconds": 0.51,
+      "parts": {
+        "equity matrices": 0.0655,
+        "CFR": 0.4204,
+        "locks": 0.0,
+        "tree": 0.0012,
+        "replay": 0.0034,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0104,
+        "explanation": -0.006
+      }
+    },
+    {
+      "id": "river-2-07",
+      "street": "river",
+      "earlier": 3,
+      "seconds": 1.0878,
+      "parts": {
+        "equity matrices": 0.0396,
+        "CFR": 0.7094,
+        "locks": 0.3048,
+        "tree": 0.0026,
+        "replay": 0.0054,
+        "preflop policy": 0.0001,
+        "profile build": 0.0016,
+        "disk cache": 0.0111,
+        "explanation": 0.0015
+      }
+    },
+    {
+      "id": "river-4-04",
+      "street": "river",
+      "earlier": 4,
+      "seconds": 0.3073,
+      "parts": {
+        "equity matrices": 0.0562,
+        "CFR": 0.2319,
+        "locks": 0.0,
+        "tree": 0.0048,
+        "replay": 0.0024,
+        "preflop policy": 0.0,
+        "profile build": 0.0,
+        "disk cache": 0.0059,
+        "explanation": 0.0011
+      }
+    },
+    {
+      "id": "river-3-12",
+      "street": "river",
+      "earlier": 4,
+      "seconds": 0.7504,
+      "parts": {
+        "equity matrices": 0.0975,
+        "CFR": 0.433,
+        "locks": 0.1785,
+        "tree": 0.0013,
+        "replay": 0.0063,
+        "preflop policy": 0.0001,
+        "profile build": 0.0051,
+        "disk cache": 0.0087,
+        "explanation": 0.0011
+      }
+    }
+  ],
+  "wall_seconds": 36.572,
+  "share_percent": {
+    "equity matrices": 20.43,
+    "CFR": 57.06,
+    "locks": 16.87,
+    "tree": 0.23,
+    "replay": 0.41,
+    "preflop policy": 0.01,
+    "profile build": 0.71,
+    "disk cache": 1.26,
+    "explanation": 0.32,
+    "other": 2.7
+  },
+  "share_percent_by_street": {
+    "turn": {
+      "equity matrices": 24.7,
+      "CFR": 54.73,
+      "locks": 17.28,
+      "tree": 0.18,
+      "replay": 0.26,
+      "preflop policy": 0.01,
+      "profile build": 0.07,
+      "disk cache": 1.28,
+      "explanation": 0.34,
+      "other": 1.15,
+      "wall_seconds": 27.629
+    },
+    "river": {
+      "equity matrices": 7.23,
+      "CFR": 64.26,
+      "locks": 15.62,
+      "tree": 0.37,
+      "replay": 0.86,
+      "preflop policy": 0.01,
+      "profile build": 2.7,
+      "disk cache": 1.21,
+      "explanation": 0.27,
+      "other": 7.47,
+      "wall_seconds": 8.943
+    }
+  },
+  "top_self": [
+    {
+      "file": "cfr.py",
+      "line": 228,
+      "function": "_terminal_values",
+      "self_seconds": 8.52,
+      "cumulative_seconds": 8.937,
+      "calls": 4044
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'acquire' of '_thread.lock' objects>",
+      "self_seconds": 7.746,
+      "cumulative_seconds": 7.746,
+      "calls": 166
+    },
+    {
+      "file": "cfr.py",
+      "line": 260,
+      "function": "iterate",
+      "self_seconds": 4.0,
+      "cumulative_seconds": 26.717,
+      "calls": 2010
+    },
+    {
+      "file": "cfr.py",
+      "line": 56,
+      "function": "fit_frequencies_many",
+      "self_seconds": 3.793,
+      "cumulative_seconds": 5.665,
+      "calls": 1962
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'reduce' of 'numpy.ufunc' objects>",
+      "self_seconds": 2.817,
+      "cumulative_seconds": 2.817,
+      "calls": 191256
+    },
+    {
+      "file": "cfr.py",
+      "line": 174,
+      "function": "current",
+      "self_seconds": 2.049,
+      "cumulative_seconds": 2.514,
+      "calls": 34026
+    },
+    {
+      "file": "cfr.py",
+      "line": 348,
+      "function": "_fit_locked_level",
+      "self_seconds": 0.997,
+      "cumulative_seconds": 8.221,
+      "calls": 1962
+    },
+    {
+      "file": "cfr.py",
+      "line": 209,
+      "function": "_current_reaches",
+      "self_seconds": 0.987,
+      "cumulative_seconds": 1.015,
+      "calls": 4020
+    },
+    {
+      "file": "exploit.py",
+      "line": 214,
+      "function": "target_from_aggregate",
+      "self_seconds": 0.703,
+      "cumulative_seconds": 0.921,
+      "calls": 8768
+    },
+    {
+      "file": "cfr.py",
+      "line": 295,
+      "function": "policy",
+      "self_seconds": 0.668,
+      "cumulative_seconds": 12.014,
+      "calls": 4047
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'sum' of 'numpy.ndarray' objects>",
+      "self_seconds": 0.462,
+      "cumulative_seconds": 3.462,
+      "calls": 188628
+    },
+    {
+      "file": "numeric.py",
+      "line": 136,
+      "function": "ones",
+      "self_seconds": 0.309,
+      "cumulative_seconds": 0.319,
+      "calls": 2304
+    },
+    {
+      "file": "cfr.py",
+      "line": 27,
+      "function": "fit_frequencies",
+      "self_seconds": 0.248,
+      "cumulative_seconds": 0.375,
+      "calls": 294
+    },
+    {
+      "file": "_methods.py",
+      "line": 47,
+      "function": "_sum",
+      "self_seconds": 0.231,
+      "cumulative_seconds": 3.0,
+      "calls": 188628
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method numpy.zeros>",
+      "self_seconds": 0.219,
+      "cumulative_seconds": 0.219,
+      "calls": 18000
+    },
+    {
+      "file": "<frozen ntpath>",
+      "line": 674,
+      "function": "realpath",
+      "self_seconds": 0.181,
+      "cumulative_seconds": 0.204,
+      "calls": 24
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method _sqlite3.connect>",
+      "self_seconds": 0.175,
+      "cumulative_seconds": 0.18,
+      "calls": 53
+    },
+    {
+      "file": "bot.py",
+      "line": 455,
+      "function": "_solve",
+      "self_seconds": 0.148,
+      "cumulative_seconds": 34.824,
+      "calls": 27
+    },
+    {
+      "file": "profile_coach_components.py",
+      "line": 37,
+      "function": "measured",
+      "self_seconds": 0.086,
+      "cumulative_seconds": 35.59,
+      "calls": 2991
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'astype' of 'numpy.ndarray' objects>",
+      "self_seconds": 0.08,
+      "cumulative_seconds": 0.08,
+      "calls": 4122
+    },
+    {
+      "file": "shape_base.py",
+      "line": 372,
+      "function": "stack",
+      "self_seconds": 0.079,
+      "cumulative_seconds": 0.114,
+      "calls": 1962
+    },
+    {
+      "file": "cfr.py",
+      "line": 98,
+      "function": "__init__",
+      "self_seconds": 0.077,
+      "cumulative_seconds": 0.211,
+      "calls": 27
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'execute' of 'sqlite3.Connection' objects>",
+      "self_seconds": 0.076,
+      "cumulative_seconds": 0.076,
+      "calls": 118
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method numpy.ascontiguousarray>",
+      "self_seconds": 0.065,
+      "cumulative_seconds": 0.065,
+      "calls": 108
+    },
+    {
+      "file": "decision_state.py",
+      "line": 224,
+      "function": "<genexpr>",
+      "self_seconds": 0.054,
+      "cumulative_seconds": 0.054,
+      "calls": 48329
+    }
+  ]
+}
