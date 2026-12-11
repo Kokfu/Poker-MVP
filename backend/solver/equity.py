@@ -72,6 +72,9 @@ def equity_matrix(board: list[str], rows: np.ndarray, cols: np.ndarray, samples:
     row_pos, col_pos = np.searchsorted(union, rows), np.searchsorted(union, cols)
     shape = (len(rows), len(cols))
     boards = runout_boards(board, samples)
+    if _uses_higher_counts(rows, cols, len(boards)):
+        higher, valid = _higher_counts(boards, union, row_pos)
+        return _finish(board, rows, cols, row_pos, col_pos, True, _signed_tally(higher), valid)
     total = np.zeros(shape, dtype=np.int16 if len(boards) < 30_000 else np.int32)
     valid = np.zeros((len(boards), len(union)), dtype=np.float32)
     # A square matrix with identical combo order is antisymmetric. Visit
@@ -99,6 +102,65 @@ def equity_matrix(board: list[str], rows: np.ndarray, cols: np.ndarray, samples:
         for start in range(block_size, len(rows), block_size):
             end = min(start + block_size, len(rows))
             total[start:end, :start] = -total[:start, start:end].T
+    return _finish(board, rows, cols, row_pos, col_pos, symmetric, total, valid)
+
+
+def _uses_higher_counts(rows: np.ndarray, cols: np.ndarray, boards: int) -> bool:
+    """A square matrix with identical combo order over fewer than 256 runouts."""
+    return len(rows) > 96 and boards < 256 and np.array_equal(rows, cols)
+
+
+def _higher_counts(boards: list[list[str]], union: np.ndarray, order: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """For combos ``union[order]``: per pair, the runouts where the row combo
+    ranks strictly higher (uint8, so under 256 runouts), and each runout's
+    valid combos. Blocked combos rank lowest; ``_finish`` corrects them."""
+    count = len(order)
+    higher = np.zeros((count, count), dtype=np.uint8)
+    above = np.empty((count, count), dtype=bool)
+    ranks = np.empty(count, dtype=np.int16)
+    valid = np.zeros((len(boards), len(union)), dtype=np.float32)
+    for index, full_board in enumerate(boards):
+        ordinal = _ordinal_ranks(full_board, union)
+        valid[index] = ordinal > 0
+        np.take(ordinal, order, out=ranks)
+        np.greater(ranks[:, None], ranks[None, :], out=above)
+        higher += above.view(np.uint8)
+    return higher, valid
+
+
+def _signed_tally(higher: np.ndarray) -> np.ndarray:
+    """Sum over runouts of sign(rank_i - rank_j): runouts higher minus runouts lower."""
+    higher = higher.astype(np.int16)
+    return higher - higher.T
+
+
+def symmetric_tally_part(board: list[str], combos: np.ndarray, samples: int | None, part: int, parts: int):
+    """Exact integer pieces of ``equity_matrix(board, combos, combos, samples)``
+    from every ``parts``-th runout starting at ``part`` (see ``symmetric_equity_from_parts``).
+    Returns None when that matrix does not use the higher-rank counts."""
+    boards = runout_boards(board, samples)
+    if not _uses_higher_counts(combos, combos, len(boards)):
+        return None
+    union = np.union1d(combos, combos)
+    return _higher_counts(boards[part::parts], union, np.searchsorted(union, combos))
+
+
+def symmetric_equity_from_parts(board: list[str], combos: np.ndarray, pieces) -> tuple[np.ndarray, np.ndarray]:
+    """``equity_matrix(board, combos, combos, samples)`` from the pieces of
+    ``symmetric_tally_part`` for parts 0..k-1. The counts are integers, so
+    their sums do not depend on how the runouts were split."""
+    higher = pieces[0][0].copy()
+    for piece in pieces[1:]:
+        higher += piece[0]
+    valid = np.concatenate([piece[1] for piece in pieces])
+    union = np.union1d(combos, combos)
+    position = np.searchsorted(union, combos)
+    return _finish(board, combos, combos, position, position, True, _signed_tally(higher), valid)
+
+
+def _finish(board, rows, cols, row_pos, col_pos, symmetric, total, valid) -> tuple[np.ndarray, np.ndarray]:
+    shape = (len(rows), len(cols))
+    boards = len(valid)
     # Per runout, row_valid * (1 - col_valid) - (1 - row_valid) * col_valid
     # is row_valid - col_valid. The correction needs two counts, not two
     # matrix products. These sums count runouts exactly.
@@ -108,7 +170,7 @@ def equity_matrix(board: list[str], rows: np.ndarray, cols: np.ndarray, samples:
     corrected = total - row_count[:, None] + col_count
     missing = 5 - len(board)
     remaining = len(CARDS) - len(board)
-    if 0 <= missing <= 2 and len(boards) == comb(remaining, missing) and len(set(board)) == len(board):
+    if 0 <= missing <= 2 and boards == comb(remaining, missing) and len(set(board)) == len(board):
         # A compatible pair blocks exactly four additional cards. Only fully
         # enumerated boards have the same denominator for all compatible pairs.
         count = np.float32(comb(remaining - 4, missing))
