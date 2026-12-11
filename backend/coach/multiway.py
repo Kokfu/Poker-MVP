@@ -6,7 +6,8 @@ from os import getenv
 from typing import Any
 
 from poker_analyzer import EVALUATOR, FULL_DECK, detect_draws, multiway_equity, starting_hand_label  # noqa: F401 (re-exported)
-from simulation.range_intelligence import PublicRangeTracker, WeightedRange, heuristic_preflop_range
+from poker_analyzer import MAX_OPPONENTS, MIN_OPPONENTS
+from simulation.range_intelligence import PublicRangeTracker, RangeUpdater, WeightedRange, heuristic_preflop_range
 
 DEFAULT_ITERATIONS = 20_000
 BOARD_AT_STREET = {"preflop": 0, "flop": 3, "turn": 4, "river": 5}
@@ -25,7 +26,12 @@ def ranges_enabled() -> bool:
     return getenv("POKER_COACH_MULTIWAY_RANGES") == "1"
 
 
-def _opponent_ranges(hero, board, opponents, actions):
+def implicit_enabled() -> bool:
+    return getenv("POKER_COACH_MULTIWAY_IMPLICIT") == "1"
+
+
+def _opponent_ranges(hero, board, opponents, actions, *, implicit=False):
+    prior = heuristic_preflop_range(hero, action="call") if implicit else None
     trackers = {}
     previous_count = 0
     for event in actions:
@@ -36,7 +42,10 @@ def _opponent_ranges(hero, board, opponents, actions):
             raise ValueError("actions must be in street order and have the required public board cards")
         previous_count = count
         if event.seat not in trackers:
-            trackers[event.seat] = PublicRangeTracker.uniform(hero)
+            if prior is None:
+                trackers[event.seat] = PublicRangeTracker.uniform(hero)
+            else:
+                trackers[event.seat] = PublicRangeTracker(tuple(hero), prior, RangeUpdater())
         tracker = trackers[event.seat]
         if count == 0 and event.action in ("call", "limp"):
             likelihood = dict(heuristic_preflop_range(hero, action=event.action).weights)
@@ -46,14 +55,26 @@ def _opponent_ranges(hero, board, opponents, actions):
         else:
             tracker.observe(event.action, board[:count], event.pot_fraction)
 
-    distributions = []
-    summary = []
-    for seat, tracker in sorted(trackers.items()):
+    def prepare(tracker):
         tracker.sync_board(board)
         tracker.assert_invariants(board)
         combos, weights = zip(*tracker.weighted_range.weights)
-        distributions.append(([combo.cards for combo in combos], weights))
-        summary.append({"seat": seat, "effective_combos": round(1 / sum(weight**2 for weight in weights), 1)})
+        distribution = ([combo.cards for combo in combos], weights)
+        effective_combos = round(1 / sum(weight**2 for weight in weights), 1)
+        return distribution, effective_combos
+
+    prepared = {seat: prepare(tracker) for seat, tracker in trackers.items()}
+    if prior is not None and len(prepared) < opponents:
+        # Seats without recorded actions share the same board-conditioned prior.
+        unobserved = prepare(PublicRangeTracker(tuple(hero), prior, RangeUpdater()))
+        for seat in range(1, opponents + 1):
+            prepared.setdefault(seat, unobserved)
+
+    distributions = []
+    summary = []
+    for seat, (distribution, effective_combos) in sorted(prepared.items()):
+        distributions.append(distribution)
+        summary.append({"seat": seat, "effective_combos": effective_combos})
     return distributions, summary
 
 
@@ -72,7 +93,11 @@ def advise_multiway(hero: list[str], board: list[str], opponents: int, pot: floa
     if pot < 0 or to_call < 0:
         raise ValueError("pot and amount to call cannot be negative")
 
-    distributions, summary = _opponent_ranges(hero, board, opponents, actions)
+    if not MIN_OPPONENTS <= opponents <= MAX_OPPONENTS:
+        raise ValueError(f"opponents must be {MIN_OPPONENTS}-{MAX_OPPONENTS}")
+
+    implicit = opponents >= 2 and bool(board) and implicit_enabled()
+    distributions, summary = _opponent_ranges(hero, board, opponents, actions, implicit=implicit)
     result = multiway_equity(list(hero), list(board), opponents, iterations, seed, opponent_ranges=distributions)
     equity = result["equity"]
     fair_share = 1 / (opponents + 1)
@@ -101,6 +126,13 @@ def advise_multiway(hero: list[str], board: list[str], opponents: int, pot: floa
     if summary:
         note = ("Recorded actions reweight each opponent's range using public cards available on that street. "
                 "Opponents without recorded actions have uniform ranges. The estimate compares showdown equity with pot odds.")
+    if implicit:
+        note = ("The estimate starts from hands that could have called preflop and compares showdown equity "
+                "with pot odds.")
+        if actions:
+            note = ("The estimate starts from hands that could have called preflop. Recorded actions further "
+                    "adjust each opponent's range using cards visible at the time.")
+
     return {
         "opponents": opponents,
         "equity": equity,
