@@ -10,10 +10,19 @@
 | E3 | Passed | 34 cumulative tests, 50,000 reference comparisons and 512 repeated traces |
 | E4 | Passed | 47 cumulative tests and 13 focused history and privacy tests |
 | E5 | Passed | 62 cumulative tests, nine configurations, 90012 hands and zero fallbacks |
-| E6–E7 | Pending | Practice API, browser checks and deeper checks are pending. |
+| E6 | Passed | 19 targeted backend tests, 18 frontend tests, TypeScript, Vite build and two browser hands |
+| E7 | Pending | Deeper trace, settlement and evaluator checks |
 
 The full CI suite and the 192 heads-up reference fingerprints are pending.
-The practice tab is pending, so there are no screenshots or browser findings.
+## Browser verification
+
+At a 360-pixel viewport the six chairs surrounded the felt. The board,
+pot, dealer badge, active-seat outline, hole cards and action buttons
+fit inside the page. Pressing C called and A went all-in. The settled
+hand showed the board, surviving opponents’ cards, separate pot awards
+and the human net result. Next hand cleared the prior cards. Entering
+125 and pressing B committed a 125-chip raise, then F folded and the
+result recorded a 125-chip loss. The browser reported zero console errors.
 
 ## Evaluation matrix
 

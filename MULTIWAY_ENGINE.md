@@ -83,3 +83,22 @@ To run the focused backend checks from `backend` in PowerShell:
 ```powershell
 python -m pytest -q -p no:cacheprovider (Get-ChildItem -Name 'test_multiway_engine_*.py')
 ```
+
+## Timed practice
+
+Open **6-max practice** to select 3–6 seats, one baseline per bot seat, and
+a turn timer of 1–120 seconds. Each hand starts everyone with 5,000 play
+chips and 25/50 blinds. The button rotates one fixed seat each hand.
+
+The local router lives at `/api/practice/multiway/table`. Open returns a
+capability for the human seat and its table state. Subsequent reads,
+actions, next-hand requests, and close pass that capability as a bearer
+header. Writes require the current table revision. When a turn expires,
+the server checks or folds through the same engine validator as a
+submitted action. Each table owns its own timer and lock.
+
+Completed public histories go into a SQLite database beside the configured
+Coach database. For `coach.sqlite`, the separate file is
+`coach.multiway.sqlite`. `MULTIWAY_HISTORY_DB_PATH` overrides this path
+for a scratch run. An idempotent table-and-hand key preserves one record
+per completed hand.
