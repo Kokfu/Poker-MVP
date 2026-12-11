@@ -247,6 +247,27 @@ The ledger and summary are under `benchmark-results/agent/`. The summary include
 
 Learning reports include early and late bb/100 and the numbers of hands in each profile. Sessions share learning state, so their results are descriptive. [Agent architecture and replay contract](AUTONOMOUS_AGENT.md)
 
+## Faster solver (optional)
+
+Poker Coach normally uses NumPy. To try the faster solver, install numba from the project folder:
+
+```powershell
+backend/.venv/Scripts/python.exe -m pip install -r backend/requirements-kernel.txt
+powershell -ExecutionPolicy Bypass -File scripts/start-coach.ps1 -FastSolver
+```
+
+For a direct server start, set `$env:POKER_COACH_SOLVER_KERNEL = 'numba'`
+before starting the server. Open `/api/coach/storage` on the running Coach
+and look for `"solver_kernel": "numba"`.
+
+Coach checks the kernel at startup and uses NumPy if it cannot load or
+match the regular solver. The storage response then includes
+`solver_kernel_fallback_reason`. The first start can take longer while
+numba compiles and caches the kernel.
+
+To turn it off, restart without `-FastSolver` and clear the setting with
+`Remove-Item Env:POKER_COACH_SOLVER_KERNEL`, or set it to `numpy`.
+
 ## Requirements
 
 - Python 3.11; the accepted Windows environment uses Python 3.11.9.
