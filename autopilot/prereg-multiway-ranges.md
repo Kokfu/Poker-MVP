@@ -53,3 +53,30 @@ The protocol below is copied from the overnight runbook. It is registered before
 - Family checks attribute a facing-a-bet spot to the policy of the opponent who set the amount to call. In descriptions of no-bet spots, use the first opponent to act on that street as the family label. Report counts so the representation of each family is visible.
 - If both fallback arms pass, use the arm with lower primary holdout regret, with B first for an exact tie. When an arm has no usable latency measurement, it cannot pass.
 - The holdout starts at seed 13,000,000 and consumes consecutive seeds. Its fixed size will be recorded with the frozen development choices. Keep the complete paired output in the run folder and report synthetic-policy decision quality.
+
+## Frozen definitions after development — 2026-12-12 MYT
+
+Driver commit `2e91714b496416fb79e0dbab36d968630efe1e60`. The development pilot used seeds 0–639 and 20,000 advice draws. It yielded 241 facing-a-bet spots. The pilot's lower sizing rate subtracts three standard errors from its observed facing-a-bet fraction. Round its sample-size estimate up to the next multiple of 250.
+
+The single holdout will use 19,000 consecutive spots, seeds 13,000,000–13,018,999 inclusive, with the production 20,000 advice draws. Each spot has a separate advice seed and truth stream. Cheap runouts are exact. Preflop truth uses 200,000 draws and carries a per-spot 95% Hoeffding bound of 0.304 percentage points.
+
+### Synthetic table and policy model
+
+Start every seat with 100 big blinds and blinds of 1/2. Draw 2 through 6 active opponents with weights 32, 31, 17, 12, and 8. Draw the decision street uniformly and assign each opponent one of the four policies uniformly. Hero posts the big blind and checks or calls until the decision. The small blind is the designated opener. Other seats can limp or fold before the small blind acts and can call or fold if a raise brings the action back. On completed postflop streets they can check behind or call or fold. The current street stops on Hero's first action. Prior wagering ends one chip short of stack exhaustion, so the sample requires no side pots. The generator conditions each dealt opponent and their policy draws on staying active, excluding every previously dealt card. It conditions on the board at the decision and gives each policy only cards visible when it acts.
+
+The independent preflop score for a pocket pair is 18 + 1.15 × rank. For other hands it is high rank + 0.63 × low rank + 2.25 if suited + 0.55 × max(0, 4 − rank difference). Rank cutoffs use physical combos, keeping tied scores together. The three card-aware policies continue 98% of the time above their cutoff and 1.4% below. Facing a raise, they use 70% of their unraised cutoff fraction and continue 22% of the time in the hands between those two cutoffs. The card-blind policy continues 55% regardless of cards or the raise.
+
+Postflop buckets in the table are strong made hand, draw, pair, and air. Evaluated hands use private card involvement for paired made hands. On the flop and turn, draws are four cards toward a flush or a missing rank in a five-rank straight that uses a hole rank. The card-aware call probabilities below are multiplied by 0.78 against bets larger than 0.8 pot for the draw, pair, and air buckets.
+
+| Policy | Preflop cutoff | Preflop raise when eligible | Postflop bet probabilities | Postflop call probabilities |
+| --- | ---: | ---: | --- | --- |
+| Tight | 15% | 55% | .78, .45, .25, .04 | .98, .77, .35, .015 |
+| Loose-passive | 50% | 12% | .32, .13, .11, .05 | .98, .94, .94, .12 |
+| Aggressive | 35% | 82% | .94, .79, .72, .47 | .99, .87, .72, .20 |
+| Card-blind | 55% fixed continuation | 35% | .37 in every bucket | .55 in every bucket |
+
+A raise adds 4, 6, or 8 chips to the big blind with equal odds. The opener chooses postflop sizing uniformly from 0.35, 0.55, 0.75 and 1.1 pots, then the size is rounded and capped to leave chips behind. All public actions are recorded through the decision.
+
+### Frozen implicit range
+
+The implicit arm uses `heuristic_preflop_range(hero, action="call")` on every active seat postflop. It removes public board blockers. The action arm uses the existing tracker with the supplied street-by-street observations. The combined arm applies those observations on top of the call prior. Both implicit arms use the corresponding original behavior preflop. The dev comparison used these definitions and the holdout uses the same choices.
