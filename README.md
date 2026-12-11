@@ -137,7 +137,8 @@ Since December 12 the Coach prepares the next hand's preflop advice right
 after a hand is logged (on by default; set
 `POKER_COACH_REFRESH_AFTER_LOG=0` to turn it off). A rebuild gives way to
 a request in progress.
-[Speed results](autopilot/overnight/coach-speed-result-2026-12-08.md)
+[Speed results](autopilot/overnight/coach-speed-result-2026-12-08.md),
+[December 11 results](autopilot/overnight/coach-speed-result-2026-12-11.md)
 
 ## Analyzer
 

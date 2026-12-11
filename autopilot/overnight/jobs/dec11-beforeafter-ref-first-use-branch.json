@@ -1,0 +1,48 @@
+{
+  "spots": 192,
+  "milliseconds": {
+    "preflop": {
+      "median": 17.62,
+      "p95": 678.31
+    },
+    "flop": {
+      "median": 395.65,
+      "p95": 788.26
+    },
+    "postflop": {
+      "median": 530.75,
+      "p95": 1144.55
+    },
+    "turn": {
+      "median": 614.47,
+      "p95": 1024.68
+    },
+    "river": {
+      "median": 643.71,
+      "p95": 1282.72
+    }
+  },
+  "preview_agreement": {
+    "flop": {
+      "spots": 48,
+      "same_action": 23,
+      "same_action_and_size": 23
+    },
+    "postflop": {
+      "spots": 144,
+      "same_action": 69,
+      "same_action_and_size": 69
+    },
+    "turn": {
+      "spots": 48,
+      "same_action": 27,
+      "same_action_and_size": 27
+    },
+    "river": {
+      "spots": 48,
+      "same_action": 19,
+      "same_action_and_size": 19
+    }
+  },
+  "exact_matches": 192
+}
