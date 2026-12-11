@@ -1,0 +1,665 @@
+﻿[
+    {
+        "type":  "multiway-rotation-report 1.0",
+        "configuration":  {
+                              "seats":  3,
+                              "candidate":  "legal-random",
+                              "minimum_hands":  10000,
+                              "seed":  1212,
+                              "roster":  [
+                                             "legal-random",
+                                             "tight"
+                                         ],
+                              "starting_stack":  100,
+                              "small_blind":  1,
+                              "big_blind":  2
+                          },
+        "hands":  10002,
+        "groups":  3334,
+        "diagnostics":  {
+                            "actions":  39984,
+                            "illegal_actions":  0,
+                            "fallbacks":  0,
+                            "chip_conservation":  {
+                                                      "passed":  10002,
+                                                      "total":  10002
+                                                  },
+                            "deal_integrity":  {
+                                                   "passed":  10002,
+                                                   "total":  10002
+                                               }
+                        },
+        "valid":  true,
+        "interval_method":  "95% percentile bootstrap of complete deal groups, 1000 resamples",
+        "performance":  {
+                            "BTN":  {
+                                        "bb_per_100":  -125.8548,
+                                        "interval_95":  [
+                                                            -232.9968,
+                                                            -17.8329
+                                                        ]
+                                    },
+                            "SB":  {
+                                       "bb_per_100":  -33.9082,
+                                       "interval_95":  [
+                                                           -142.5292,
+                                                           74.3158
+                                                       ]
+                                   },
+                            "BB":  {
+                                       "bb_per_100":  50.3899,
+                                       "interval_95":  [
+                                                           -63.9626,
+                                                           149.5085
+                                                       ]
+                                   },
+                            "overall":  {
+                                            "bb_per_100":  -36.4577,
+                                            "interval_95":  [
+                                                                -89.1224,
+                                                                12.2428
+                                                            ]
+                                        }
+                        }
+    },
+    {
+        "type":  "multiway-rotation-report 1.0",
+        "configuration":  {
+                              "seats":  3,
+                              "candidate":  "tight",
+                              "minimum_hands":  10000,
+                              "seed":  1212,
+                              "roster":  [
+                                             "legal-random",
+                                             "tight"
+                                         ],
+                              "starting_stack":  100,
+                              "small_blind":  1,
+                              "big_blind":  2
+                          },
+        "hands":  10002,
+        "groups":  3334,
+        "diagnostics":  {
+                            "actions":  35233,
+                            "illegal_actions":  0,
+                            "fallbacks":  0,
+                            "chip_conservation":  {
+                                                      "passed":  10002,
+                                                      "total":  10002
+                                                  },
+                            "deal_integrity":  {
+                                                   "passed":  10002,
+                                                   "total":  10002
+                                               }
+                        },
+        "valid":  true,
+        "interval_method":  "95% percentile bootstrap of complete deal groups, 1000 resamples",
+        "performance":  {
+                            "BTN":  {
+                                        "bb_per_100":  49.88,
+                                        "interval_95":  [
+                                                            15.6704,
+                                                            85.1796
+                                                        ]
+                                    },
+                            "SB":  {
+                                       "bb_per_100":  2.9994,
+                                       "interval_95":  [
+                                                           -33.4088,
+                                                           41.274
+                                                       ]
+                                   },
+                            "BB":  {
+                                       "bb_per_100":  30.7439,
+                                       "interval_95":  [
+                                                           -8.7762,
+                                                           71.4896
+                                                       ]
+                                   },
+                            "overall":  {
+                                            "bb_per_100":  27.8744,
+                                            "interval_95":  [
+                                                                6.9385,
+                                                                47.8597
+                                                            ]
+                                        }
+                        }
+    },
+    {
+        "type":  "multiway-rotation-report 1.0",
+        "configuration":  {
+                              "seats":  3,
+                              "candidate":  "equity",
+                              "minimum_hands":  10000,
+                              "seed":  1212,
+                              "roster":  [
+                                             "legal-random",
+                                             "tight"
+                                         ],
+                              "starting_stack":  100,
+                              "small_blind":  1,
+                              "big_blind":  2
+                          },
+        "hands":  10002,
+        "groups":  3334,
+        "diagnostics":  {
+                            "actions":  50631,
+                            "illegal_actions":  0,
+                            "fallbacks":  0,
+                            "chip_conservation":  {
+                                                      "passed":  10002,
+                                                      "total":  10002
+                                                  },
+                            "deal_integrity":  {
+                                                   "passed":  10002,
+                                                   "total":  10002
+                                               }
+                        },
+        "valid":  true,
+        "interval_method":  "95% percentile bootstrap of complete deal groups, 1000 resamples",
+        "performance":  {
+                            "BTN":  {
+                                        "bb_per_100":  154.7091,
+                                        "interval_95":  [
+                                                            87.1659,
+                                                            221.6834
+                                                        ]
+                                    },
+                            "SB":  {
+                                       "bb_per_100":  380.084,
+                                       "interval_95":  [
+                                                           263.4898,
+                                                           496.5634
+                                                       ]
+                                   },
+                            "BB":  {
+                                       "bb_per_100":  168.7762,
+                                       "interval_95":  [
+                                                           76.5394,
+                                                           267.5337
+                                                       ]
+                                   },
+                            "overall":  {
+                                            "bb_per_100":  234.5231,
+                                            "interval_95":  [
+                                                                186.6011,
+                                                                282.9044
+                                                            ]
+                                        }
+                        }
+    },
+    {
+        "type":  "multiway-rotation-report 1.0",
+        "configuration":  {
+                              "seats":  4,
+                              "candidate":  "legal-random",
+                              "minimum_hands":  10000,
+                              "seed":  1212,
+                              "roster":  [
+                                             "legal-random",
+                                             "tight",
+                                             "equity"
+                                         ],
+                              "starting_stack":  100,
+                              "small_blind":  1,
+                              "big_blind":  2
+                          },
+        "hands":  10000,
+        "groups":  2500,
+        "diagnostics":  {
+                            "actions":  58634,
+                            "illegal_actions":  0,
+                            "fallbacks":  0,
+                            "chip_conservation":  {
+                                                      "passed":  10000,
+                                                      "total":  10000
+                                                  },
+                            "deal_integrity":  {
+                                                   "passed":  10000,
+                                                   "total":  10000
+                                               }
+                        },
+        "valid":  true,
+        "interval_method":  "95% percentile bootstrap of complete deal groups, 1000 resamples",
+        "performance":  {
+                            "BTN":  {
+                                        "bb_per_100":  -133.68,
+                                        "interval_95":  [
+                                                            -274.7815,
+                                                            -0.452
+                                                        ]
+                                    },
+                            "SB":  {
+                                       "bb_per_100":  -266.28,
+                                       "interval_95":  [
+                                                           -395.7235,
+                                                           -132.951
+                                                       ]
+                                   },
+                            "BB":  {
+                                       "bb_per_100":  -139.36,
+                                       "interval_95":  [
+                                                           -288.431,
+                                                           19.7215
+                                                       ]
+                                   },
+                            "CO":  {
+                                       "bb_per_100":  -254.48,
+                                       "interval_95":  [
+                                                           -405.134,
+                                                           -101.5905
+                                                       ]
+                                   },
+                            "overall":  {
+                                            "bb_per_100":  -198.45,
+                                            "interval_95":  [
+                                                                -259.2757,
+                                                                -136.578
+                                                            ]
+                                        }
+                        }
+    },
+    {
+        "type":  "multiway-rotation-report 1.0",
+        "configuration":  {
+                              "seats":  4,
+                              "candidate":  "tight",
+                              "minimum_hands":  10000,
+                              "seed":  1212,
+                              "roster":  [
+                                             "legal-random",
+                                             "tight",
+                                             "equity"
+                                         ],
+                              "starting_stack":  100,
+                              "small_blind":  1,
+                              "big_blind":  2
+                          },
+        "hands":  10000,
+        "groups":  2500,
+        "diagnostics":  {
+                            "actions":  57990,
+                            "illegal_actions":  0,
+                            "fallbacks":  0,
+                            "chip_conservation":  {
+                                                      "passed":  10000,
+                                                      "total":  10000
+                                                  },
+                            "deal_integrity":  {
+                                                   "passed":  10000,
+                                                   "total":  10000
+                                               }
+                        },
+        "valid":  true,
+        "interval_method":  "95% percentile bootstrap of complete deal groups, 1000 resamples",
+        "performance":  {
+                            "BTN":  {
+                                        "bb_per_100":  58.92,
+                                        "interval_95":  [
+                                                            16.2725,
+                                                            100.993
+                                                        ]
+                                    },
+                            "SB":  {
+                                       "bb_per_100":  -5.74,
+                                       "interval_95":  [
+                                                           -54.0635,
+                                                           45.81
+                                                       ]
+                                   },
+                            "BB":  {
+                                       "bb_per_100":  6.2,
+                                       "interval_95":  [
+                                                           -45.348,
+                                                           61.3035
+                                                       ]
+                                   },
+                            "CO":  {
+                                       "bb_per_100":  26.22,
+                                       "interval_95":  [
+                                                           -12.9845,
+                                                           65.4805
+                                                       ]
+                                   },
+                            "overall":  {
+                                            "bb_per_100":  21.4,
+                                            "interval_95":  [
+                                                                0.3614,
+                                                                42.9667
+                                                            ]
+                                        }
+                        }
+    },
+    {
+        "type":  "multiway-rotation-report 1.0",
+        "configuration":  {
+                              "seats":  4,
+                              "candidate":  "equity",
+                              "minimum_hands":  10000,
+                              "seed":  1212,
+                              "roster":  [
+                                             "legal-random",
+                                             "tight",
+                                             "equity"
+                                         ],
+                              "starting_stack":  100,
+                              "small_blind":  1,
+                              "big_blind":  2
+                          },
+        "hands":  10000,
+        "groups":  2500,
+        "diagnostics":  {
+                            "actions":  71511,
+                            "illegal_actions":  0,
+                            "fallbacks":  0,
+                            "chip_conservation":  {
+                                                      "passed":  10000,
+                                                      "total":  10000
+                                                  },
+                            "deal_integrity":  {
+                                                   "passed":  10000,
+                                                   "total":  10000
+                                               }
+                        },
+        "valid":  true,
+        "interval_method":  "95% percentile bootstrap of complete deal groups, 1000 resamples",
+        "performance":  {
+                            "BTN":  {
+                                        "bb_per_100":  231.74,
+                                        "interval_95":  [
+                                                            149.019,
+                                                            316.5435
+                                                        ]
+                                    },
+                            "SB":  {
+                                       "bb_per_100":  304.24,
+                                       "interval_95":  [
+                                                           186.5265,
+                                                           422.5545
+                                                       ]
+                                   },
+                            "BB":  {
+                                       "bb_per_100":  154.94,
+                                       "interval_95":  [
+                                                           42.299,
+                                                           272.9245
+                                                       ]
+                                   },
+                            "CO":  {
+                                       "bb_per_100":  134.4,
+                                       "interval_95":  [
+                                                           71.425,
+                                                           192.6065
+                                                       ]
+                                   },
+                            "overall":  {
+                                            "bb_per_100":  206.33,
+                                            "interval_95":  [
+                                                                164.0962,
+                                                                251.808
+                                                            ]
+                                        }
+                        }
+    },
+    {
+        "type":  "multiway-rotation-report 1.0",
+        "configuration":  {
+                              "seats":  6,
+                              "candidate":  "legal-random",
+                              "minimum_hands":  10000,
+                              "seed":  1212,
+                              "roster":  [
+                                             "legal-random",
+                                             "tight",
+                                             "equity",
+                                             "legal-random",
+                                             "tight"
+                                         ],
+                              "starting_stack":  100,
+                              "small_blind":  1,
+                              "big_blind":  2
+                          },
+        "hands":  10002,
+        "groups":  1667,
+        "diagnostics":  {
+                            "actions":  78156,
+                            "illegal_actions":  0,
+                            "fallbacks":  0,
+                            "chip_conservation":  {
+                                                      "passed":  10002,
+                                                      "total":  10002
+                                                  },
+                            "deal_integrity":  {
+                                                   "passed":  10002,
+                                                   "total":  10002
+                                               }
+                        },
+        "valid":  true,
+        "interval_method":  "95% percentile bootstrap of complete deal groups, 1000 resamples",
+        "performance":  {
+                            "BTN":  {
+                                        "bb_per_100":  -10.2879,
+                                        "interval_95":  [
+                                                            -197.7684,
+                                                            197.0786
+                                                        ]
+                                    },
+                            "SB":  {
+                                       "bb_per_100":  2.0996,
+                                       "interval_95":  [
+                                                           -195.5031,
+                                                           201.5079
+                                                       ]
+                                   },
+                            "BB":  {
+                                       "bb_per_100":  42.6215,
+                                       "interval_95":  [
+                                                           -160.5496,
+                                                           258.8137
+                                                       ]
+                                   },
+                            "UTG":  {
+                                        "bb_per_100":  -321.7756,
+                                        "interval_95":  [
+                                                            -515.1365,
+                                                            -120.3209
+                                                        ]
+                                    },
+                            "HJ":  {
+                                       "bb_per_100":  -238.7522,
+                                       "interval_95":  [
+                                                           -445.9231,
+                                                           -23.567
+                                                       ]
+                                   },
+                            "CO":  {
+                                       "bb_per_100":  -223.5153,
+                                       "interval_95":  [
+                                                           -438.5258,
+                                                           8.0151
+                                                       ]
+                                   },
+                            "overall":  {
+                                            "bb_per_100":  -124.935,
+                                            "interval_95":  [
+                                                                -197.4893,
+                                                                -45.3283
+                                                            ]
+                                        }
+                        }
+    },
+    {
+        "type":  "multiway-rotation-report 1.0",
+        "configuration":  {
+                              "seats":  6,
+                              "candidate":  "tight",
+                              "minimum_hands":  10000,
+                              "seed":  1212,
+                              "roster":  [
+                                             "legal-random",
+                                             "tight",
+                                             "equity",
+                                             "legal-random",
+                                             "tight"
+                                         ],
+                              "starting_stack":  100,
+                              "small_blind":  1,
+                              "big_blind":  2
+                          },
+        "hands":  10002,
+        "groups":  1667,
+        "diagnostics":  {
+                            "actions":  79899,
+                            "illegal_actions":  0,
+                            "fallbacks":  0,
+                            "chip_conservation":  {
+                                                      "passed":  10002,
+                                                      "total":  10002
+                                                  },
+                            "deal_integrity":  {
+                                                   "passed":  10002,
+                                                   "total":  10002
+                                               }
+                        },
+        "valid":  true,
+        "interval_method":  "95% percentile bootstrap of complete deal groups, 1000 resamples",
+        "performance":  {
+                            "BTN":  {
+                                        "bb_per_100":  175.9748,
+                                        "interval_95":  [
+                                                            83.4756,
+                                                            265.8758
+                                                        ]
+                                    },
+                            "SB":  {
+                                       "bb_per_100":  19.2861,
+                                       "interval_95":  [
+                                                           -50.5106,
+                                                           92.6665
+                                                       ]
+                                   },
+                            "BB":  {
+                                       "bb_per_100":  23.3953,
+                                       "interval_95":  [
+                                                           -64.5538,
+                                                           112.5585
+                                                       ]
+                                   },
+                            "UTG":  {
+                                        "bb_per_100":  -10.5879,
+                                        "interval_95":  [
+                                                            -80.7708,
+                                                            60.5939
+                                                        ]
+                                    },
+                            "HJ":  {
+                                       "bb_per_100":  52.7295,
+                                       "interval_95":  [
+                                                           -31.0348,
+                                                           135.9126
+                                                       ]
+                                   },
+                            "CO":  {
+                                       "bb_per_100":  123.8152,
+                                       "interval_95":  [
+                                                           40.4229,
+                                                           219.6198
+                                                       ]
+                                   },
+                            "overall":  {
+                                            "bb_per_100":  64.1022,
+                                            "interval_95":  [
+                                                                34.1515,
+                                                                97.3028
+                                                            ]
+                                        }
+                        }
+    },
+    {
+        "type":  "multiway-rotation-report 1.0",
+        "configuration":  {
+                              "seats":  6,
+                              "candidate":  "equity",
+                              "minimum_hands":  10000,
+                              "seed":  1212,
+                              "roster":  [
+                                             "legal-random",
+                                             "tight",
+                                             "equity",
+                                             "legal-random",
+                                             "tight"
+                                         ],
+                              "starting_stack":  100,
+                              "small_blind":  1,
+                              "big_blind":  2
+                          },
+        "hands":  10002,
+        "groups":  1667,
+        "diagnostics":  {
+                            "actions":  83577,
+                            "illegal_actions":  0,
+                            "fallbacks":  0,
+                            "chip_conservation":  {
+                                                      "passed":  10002,
+                                                      "total":  10002
+                                                  },
+                            "deal_integrity":  {
+                                                   "passed":  10002,
+                                                   "total":  10002
+                                               }
+                        },
+        "valid":  true,
+        "interval_method":  "95% percentile bootstrap of complete deal groups, 1000 resamples",
+        "performance":  {
+                            "BTN":  {
+                                        "bb_per_100":  176.4247,
+                                        "interval_95":  [
+                                                            60.2017,
+                                                            287.4355
+                                                        ]
+                                    },
+                            "SB":  {
+                                       "bb_per_100":  175.135,
+                                       "interval_95":  [
+                                                           22.2428,
+                                                           323.2513
+                                                       ]
+                                   },
+                            "BB":  {
+                                       "bb_per_100":  310.4679,
+                                       "interval_95":  [
+                                                           123.3143,
+                                                           511.3145
+                                                       ]
+                                   },
+                            "UTG":  {
+                                        "bb_per_100":  27.2046,
+                                        "interval_95":  [
+                                                            -16.2875,
+                                                            75.7738
+                                                        ]
+                                    },
+                            "HJ":  {
+                                       "bb_per_100":  99.3101,
+                                       "interval_95":  [
+                                                           17.2151,
+                                                           180.8098
+                                                       ]
+                                   },
+                            "CO":  {
+                                       "bb_per_100":  233.7133,
+                                       "interval_95":  [
+                                                           137.9049,
+                                                           336.1645
+                                                       ]
+                                   },
+                            "overall":  {
+                                            "bb_per_100":  170.3759,
+                                            "interval_95":  [
+                                                                122.2329,
+                                                                215.7587
+                                                            ]
+                                        }
+                        }
+    }
+]

@@ -9,8 +9,8 @@
 | E2 | Passed | 26 cumulative tests and 20,000 short-stack traces across 3–6 seats |
 | E3 | Passed | 34 cumulative tests, 50,000 reference comparisons and 512 repeated traces |
 | E4 | Passed | 47 cumulative tests and 13 focused history and privacy tests |
-| E5 | Implementation and focused tests passed | 62 cumulative tests. The diagnostic matrix is queued for the allowed heavy-job window. |
-| E6–E7 | Pending | Practice API, browser checks and deeper checks follow the E5 matrix. |
+| E5 | Passed | 62 cumulative tests, nine configurations, 90012 hands and zero fallbacks |
+| E6–E7 | Pending | Practice API, browser checks and deeper checks are pending. |
 
 The full CI suite and the 192 heads-up reference fingerprints are pending.
 The practice tab is pending, so there are no screenshots or browser findings.
@@ -20,11 +20,19 @@ The practice tab is pending, so there are no screenshots or browser findings.
 Every cell requests a minimum of 10,000 played hands with seed 1212.
 The evaluator rounds up to complete seat rotations.
 
-| Seats | Legal-random | Tight | Equity |
-| --- | --- | --- | --- |
-| 3 | Queued | Queued | Queued |
-| 4 | Queued | Queued | Queued |
-| 6 | Queued | Queued | Queued |
+| Seats | Candidate | Hands | Overall bb/100 | 95% interval |
+| --- | --- | ---: | ---: | --- |
+| 3 | legal-random | 10002 | -36.4577 | -89.1224 to 12.2428 |
+| 3 | tight | 10002 | 27.8744 | 6.9385 to 47.8597 |
+| 3 | equity | 10002 | 234.5231 | 186.6011 to 282.9044 |
+| 4 | legal-random | 10000 | -198.45 | -259.2757 to -136.578 |
+| 4 | tight | 10000 | 21.4 | 0.3614 to 42.9667 |
+| 4 | equity | 10000 | 206.33 | 164.0962 to 251.808 |
+| 6 | legal-random | 10002 | -124.935 | -197.4893 to -45.3283 |
+| 6 | tight | 10002 | 64.1022 | 34.1515 to 97.3028 |
+| 6 | equity | 10002 | 170.3759 | 122.2329 to 215.7587 |
+
+All 555615 actions were legal. Every hand conserved chips and matched its fixed deal schedule. See the [diagnostic JSON](jobs/dec12-13c-e5-summary.json) for all position estimates and intervals.
 
 The E5 watcher records starts, progress, exits, and the resource preflight
 under `C:/Users/kokfu/AppData/Local/Temp/poker-1212-engine`.
