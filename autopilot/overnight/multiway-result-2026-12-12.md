@@ -16,7 +16,7 @@ True equity used exact enumeration wherever cheap. The 4,751 preflop estimates u
 | C | 2.536 | 12.45 | 22.46 | 90.95 | 166 | 75 |
 | D | 1.954 | 11.81 | 17.64 | 90.65 | 1,057 | 587 |
 
-Grouped cells show regret in big blinds, absolute equity error in percentage points, and decision error as a percentage, in that order. Regret and decision error use only spots facing a bet. The family label in those spots follows the opponent who set the price.
+Grouped cells show regret in big blinds, absolute equity error in percentage points, and decision error as a percentage, in that order. Regret and decision error use only spots facing a bet. The family label in those spots follows the opponent who set the price. Other opponents still mixed policies, so a card-blind opener could share a table with players whose actions carried information.
 
 ### Policy family
 
@@ -54,13 +54,15 @@ Grouped cells show regret in big blinds, absolute equity error in percentage poi
 | B | -0.6127 | [-0.7889, -0.4244] | Pass | None | Fail |
 | C | -0.0493 | [-0.0944, -0.0059] | Pass | None | Fail |
 
-No arm passed the pre-registered rule. Both optional flags remain off by default.
+All three arms met the registered accuracy checks. D lowered mean regret by 24.4%. After it failed the latency check, B and C both passed the Holm fallback, with one-sided bootstrap p-values of 0.00010 and 0.01610. All three arms failed latency. Both settings are opt-in.
 
 ## M4 latency tests
 
 The Windows host checks classified the timing pass as **quiet**. Arm A used the archived main checkout at d8a16f1. The adapter reused the repository's synthetic fixtures and expanded their seat patterns to five opponents. It timed the normal API in-process with engine warmup off.
 
-The typical-history limits were 1,500 ms at two and three opponents and 110% of the baseline p95 at five. The 32-action results are descriptive.
+The host passed its last two quiet checks at 01:56 and 02:01 MYT. CPU time was 25% and 4%, with 1,975 MiB and 1,886 MiB free. The typical-history limits were 1,500 ms at two and three opponents and 110% of baseline p95 at five. The five-opponent limit was 1,260.42 ms. Even C, the fastest range arm at that count, took 1,682.51 ms. B and D also exceeded the three-opponent limit.
+
+The maximum-history cohort is descriptive. B and D received all 32 action entries. A and C used the same boards and pot sizes with no action entries, matching how those arms accept input.
 
 | Arm | Opponents | Typical median (ms) | Typical p95 (ms) | 32-action median (ms) | 32-action p95 (ms) | 32-action requests rejected |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
