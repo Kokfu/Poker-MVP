@@ -520,7 +520,12 @@ without risking different floating-point results.
 
 ## Project status and how to resume autopilot
 
-**Status (2026-11-14).** Phase 5 is COMPLETE under the revised, owner-set criterion (ROADMAP "Current status"); the original pool-score criterion is unmet and is kept as history. Bots: `random`, `tight`, `aggressive`, `equity`, `expert`, `adaptive`, `range_expert`, `solver`, `solver_adaptive` (the strongest, adaptive default) and `solver_adaptive_gated` (experimental, off by default). Proposal A (gated locking) failed its pre-registered T1 (pooled paired -12.5 [-30.1, +4.8] bb/100) and was not adopted. Proposal B (bet-size-conditioned reads) passed the offline gate T0 (`autopilot/reports/step-14.md`), which is necessary but weak; a build would cost about 50 h and can only detect gains of roughly 22 bb/100 or more, so it is not built. Live Slumbot runs cannot resolve effects under about 200 bb/100 per 1,000 hands.
+**Status (2026-12-12).** Phase 5 met the revised owner-set criterion in the [roadmap](ROADMAP.md). The original pool-score criterion remains unmet. `solver_adaptive` remains the adaptive default. Both experimental variants are available and off by default.
+
+- Proposal A, gated locking (`solver_adaptive_gated`), failed its pre-registered T1 test. The pooled paired difference was -12.5 bb/100 with a 95% interval of [-30.1, +4.8].
+- Proposal B, bet-size-conditioned reads (`solver_adaptive_sized`), passed [offline T0](autopilot/reports/step-14.md) and was [built in step 18](autopilot/reports/step-18.md). It failed T1a, T1b and T1c in [step 19](autopilot/reports/step-19.md). The pooled paired difference was -92.4 bb/100 with a 95% interval of [-123.4, -62.1]. [Step 20](autopilot/reports/step-20.md) kept the base strategy.
+
+Live Slumbot runs cannot resolve effects under about 200 bb/100 per 1,000 hands.
 
 **Running things.** Tests: `cd backend; .\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider` (full suite takes several minutes; a count is recorded in the latest `autopilot/reports/`). Frontend: `cd frontend; npm.cmd ci; npm.cmd run build`. Benchmarks: see "Phase 5 workflows" above (`simulation.duplicate_cli`, `simulation.slumbot_cli`); results go under `benchmark-results/` (mostly git-ignored; force-add what must be kept).
 
