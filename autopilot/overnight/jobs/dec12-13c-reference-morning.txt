@@ -1,0 +1,5 @@
+December 13, 2026 morning fingerprint repeat (MYT)
+Watcher armed at 06:30. No fingerprint process started.
+Required available RAM: 2 GiB.
+Observed available bytes: 480624640, 835284992, 799371264, 518356992, 746008576
+06:55 cutoff reached. The early December 12 reference run verified 192/192 exact matches on the same backend tree.

@@ -1,6 +1,6 @@
 # Multiway engine overnight results
 
-## Progress through the first evaluation checkpoint
+## Acceptance results
 
 | Item | Status | Evidence |
 | --- | --- | --- |
@@ -58,10 +58,10 @@ $env:COACH_DB_PATH = 'C:/Users/kokfu/AppData/Local/Temp/poker-1212-engine/coach-
 & $python -m pytest -q -p no:cacheprovider (Get-ChildItem -Name 'test_multiway_engine_*.py')
 ```
 
-The most recent full focused run reported **62 passed, 7 warnings in 60.69 s**.
+The E5 focused run reported **62 passed, 7 warnings in 60.69 s**. The E6 and E7 evidence is listed above.
 The seven warnings are from eval7’s calls to deprecated Pyparsing APIs.
 
-## Proposed README paragraph after E6 acceptance
+## Proposed README paragraph
 
 Open **6-max practice** to play timed, no-limit Hold’em hands with play chips
 against two to five local bots. Choose the table size, use the visible action
@@ -73,3 +73,42 @@ the hand. The table saves its completed histories in a dedicated local store.
 `overnight/2026-12-12-engine` is attached at
 `C:/Users/kokfu/.codex/worktrees/poker-1212-engine/poker-analyzer-mvp`.
 All committed changes so far are new files within this task’s scope.
+
+## Morning verification and close-out
+
+At 06:30 MYT on December 13, TypeScript, all 18 Node tests and the Vite
+production build passed again. The backend diff against CI commit
+`c00a850` was empty. The scheduled heads-up repeat never started because
+available RAM remained below 2 GiB. The early run remains the verified
+192/192 comparison on the same backend tree. This is the only morning
+check without a fresh result. [Frontend log summary](jobs/dec12-13c-frontend-morning.txt), [Fingerprint watcher summary](jobs/dec12-13c-reference-morning.txt)
+
+Run the backend checks from `backend` with the interpreter and scratch
+`COACH_DB_PATH` above.
+
+```powershell
+& $python -m pytest -q -p no:cacheprovider -m "not machine_exact"
+& $python -m coach.reference_spots
+foreach ($size in 3, 4, 6) {
+    foreach ($candidate in 'legal-random', 'tight', 'equity') {
+        & $python -m multiway_engine.evaluate --seats $size --candidate $candidate --hands 10000 --seed 1212 --output "C:/Users/kokfu/AppData/Local/Temp/poker-1212-engine/reproduce-$size-$candidate.json"
+    }
+}
+```
+
+Run from `frontend`.
+
+```powershell
+npm.cmd ci
+npx.cmd tsc -b
+node --test (Get-ChildItem -Path 'test/*.test.mjs' -Name | ForEach-Object { Join-Path 'test' $_ })
+npx.cmd vite build
+```
+
+The attached Codex worktree path differs from the prompt’s temporary
+checkout path. Job output and SQLite scratch files use the requested
+temporary directory. Practice defaults are 25/50 blinds and fresh
+5,000-chip stacks each hand. Coach review is documented as a future
+follow-up using per-seat ranges and eligible pot layers.
+
+Stopped at 2026-12-13 07:00:24 MYT. The worktree was left available for review.
