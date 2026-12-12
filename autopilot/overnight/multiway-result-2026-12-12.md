@@ -1,6 +1,7 @@
 # Multiway range calibration — December 12–13, 2026 MYT
 
 The opponents are synthetic. These results measure decision quality against the driver's policies only.
+The small blind was the designated opener. Each policy saw its own cards and the board available when it acted.
 
 ## M3 holdout
 
@@ -49,13 +50,32 @@ Grouped cells show regret in big blinds, absolute equity error in percentage poi
 
 | Arm | Paired difference (bb) | 95% interval (bb) | Holm fallback | Family guard failures | Latency |
 | --- | ---: | --- | --- | --- | --- |
-| D | -0.6317 | [-0.8089, -0.4435] | — | None | Pending |
+| D | -0.6317 | [-0.8089, -0.4435] | — | None | Fail |
+| B | -0.6127 | [-0.7889, -0.4244] | Pass | None | Fail |
+| C | -0.0493 | [-0.0944, -0.0059] | Pass | None | Fail |
 
-The gate outcome was **D is awaiting latency**. The defaults still use uniform hands.
+No arm passed the pre-registered rule. Both optional flags remain off by default.
 
 ## M4 latency tests
 
-The latency comparison is scheduled for 01:00–02:30 MYT on December 13. The registered default decision is pending.
+The Windows host checks classified the timing pass as **quiet**. Arm A used the archived main checkout at d8a16f1. The adapter reused the repository's synthetic fixtures and expanded their seat patterns to five opponents. It timed the normal API in-process with engine warmup off.
+
+The typical-history limits were 1,500 ms at two and three opponents and 110% of the baseline p95 at five. The 32-action results are descriptive.
+
+| Arm | Opponents | Typical median (ms) | Typical p95 (ms) | 32-action median (ms) | 32-action p95 (ms) | 32-action requests rejected |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 2 | 614.43 | 832.44 | 208.49 | 288.21 | 0 |
+| A | 3 | 731.49 | 848.06 | 274.99 | 309.65 | 0 |
+| A | 5 | 1050.39 | 1145.84 | 361.92 | 377.65 | 0 |
+| B | 2 | 1079.48 | 1469.23 | 1190.21 | 1872.44 | 0 |
+| B | 3 | 1322.28 | 1862.97 | 1527.36 | 2116.50 | 0 |
+| B | 5 | 1790.85 | 2109.73 | 1610.38 | 5908.37 | 0 |
+| C | 2 | 557.87 | 901.85 | 216.37 | 282.04 | 0 |
+| C | 3 | 929.03 | 1108.72 | 279.34 | 347.19 | 0 |
+| C | 5 | 1354.55 | 1682.51 | 554.25 | 618.56 | 0 |
+| D | 2 | 1125.84 | 1380.78 | 1220.77 | 1681.89 | 0 |
+| D | 3 | 1322.57 | 1733.63 | 1355.64 | 1921.13 | 0 |
+| D | 5 | 1813.02 | 2022.63 | 1341.36 | 4201.63 | 0 |
 
 ## M5 largest-regret spots
 
@@ -90,3 +110,25 @@ Test separate priors for the player who opened, the players who called, and thei
 ## Evidence
 
 The [registration](../prereg-multiway-ranges.md) includes the frozen policy definitions and seed range. The [development tables](jobs/dec12-13a-dev.json) include family by opponent count. The [accuracy tables](jobs/dec12-13a-holdout-accuracy.json) and [error study](jobs/dec12-13a-holdout-study.json) summarize the single holdout. The paired journal and logs are in the overnight Temp folder.
+
+The [latency summary](jobs/dec12-13a-latency.json) includes the quiet-host checks, per-street distributions and rejected maximum-history requests. The [final gate](jobs/dec12-13a-holdout-final.json) records the decision.
+
+### Reproduction
+
+Use the frozen worktree and its archived main baseline. The PowerShell commands below use a fresh filename for each output. The report command reads the original holdout journal and applies the latency decision without dealing new spots.
+
+```powershell
+$python = 'C:/Users/kokfu/OneDrive/Documents/Poker/poker-analyzer-mvp/backend/.venv/Scripts/python.exe'
+$scratch = 'C:/Users/kokfu/AppData/Local/Temp/poker-1212-multiway'
+$env:COACH_DB_PATH = Join-Path $scratch 'repro-scratch.sqlite'
+& $python -B autopilot/overnight/multiway_calibration.py run --start 0 --spots 640 --workers 4 --output $scratch/dev-new.jsonl
+& $python -B autopilot/overnight/multiway_calibration.py report $scratch/dev-new.jsonl --output $scratch/dev-new.json
+& $python -B autopilot/overnight/multiway_calibration.py report $scratch/holdout.jsonl --latency $scratch/latency.json --output $scratch/gate-copy.json
+& $python -B autopilot/overnight/jobs/dec12-13a-timing.py --repo $scratch/main-archive --arm A --output $scratch/a-typical-copy.json --db $scratch/a-timing-copy.sqlite
+& $python -B autopilot/overnight/jobs/dec12-13a-timing.py --repo . --arm D --max-history --output $scratch/d-maximum-copy.json --db $scratch/d-timing-copy.sqlite
+Set-Location backend
+& $python -B -m coach.reference_spots --progress
+& $python -B -m pytest -q -p no:cacheprovider -m 'not machine_exact'
+```
+
+For each timing arm, run the adapter with and without the maximum-history option. Use the archived checkout for arm A and the worktree for B, C, and D.
