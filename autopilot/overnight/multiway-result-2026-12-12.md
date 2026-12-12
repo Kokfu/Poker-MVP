@@ -141,3 +141,5 @@ For each timing arm, run the adapter with and without the maximum-history option
 Full backend CI finished with 1,281 passed, 2 skipped and 5 deselected. The extra heads-up verification at 02:33 MYT on December 13 matched all 192 checked-in fingerprints with defaults. The worktree contained the same backend code for both checks.
 
 The scheduled 06:30 repeat waited for the 2 GiB free-memory requirement. The first reading was 781 MiB.
+
+The scheduled attempt and one late retry both exited before starting the reference command. The final memory reading before cutoff was 684 MiB. The earlier run supplies the 192 exact matches.
