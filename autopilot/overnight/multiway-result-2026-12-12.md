@@ -143,3 +143,7 @@ Full backend CI finished with 1,281 passed, 2 skipped and 5 deselected. The extr
 The scheduled 06:30 repeat waited for the 2 GiB free-memory requirement. The first reading was 781 MiB.
 
 The scheduled attempt and one late retry both exited before starting the reference command. The final memory reading before cutoff was 684 MiB. The earlier run supplies the 192 exact matches.
+
+## Morning checks
+
+The morning heads-up reference check remains unverified. The default flags continue to use the backend revision validated in M1.
