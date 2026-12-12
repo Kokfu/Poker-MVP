@@ -1,0 +1,51 @@
+{
+  "launcher": [
+    {
+      "case": "numpy",
+      "spot": "river-1-02",
+      "fingerprint_matches": true,
+      "solver_kernel": "numpy",
+      "launch_to_first_ms": 43393.64689998911,
+      "launch_to_ready_ms": 18775.23649999057,
+      "first_request_ms": 24618.41039999854
+    },
+    {
+      "case": "numba-empty",
+      "spot": "river-1-02",
+      "fingerprint_matches": true,
+      "solver_kernel": "numba",
+      "launch_to_first_ms": 39875.18599999021,
+      "launch_to_ready_ms": 34914.77719999966,
+      "first_request_ms": 4960.408799990546
+    },
+    {
+      "case": "numba-warm",
+      "spot": "river-1-02",
+      "fingerprint_matches": true,
+      "solver_kernel": "numba",
+      "launch_to_first_ms": 19692.984499997692,
+      "launch_to_ready_ms": 15230.586999998195,
+      "first_request_ms": 4462.397499999497
+    }
+  ],
+  "warmup": [
+    {
+      "case": "numpy",
+      "ready_ms": 81.06479997513816,
+      "with_profile_warmup_ms": 9780.680299998494,
+      "solver_kernel": "numpy"
+    },
+    {
+      "case": "numba-empty",
+      "ready_ms": 15522.71479999763,
+      "with_profile_warmup_ms": 18063.0603999889,
+      "solver_kernel": "numba"
+    },
+    {
+      "case": "numba-warm",
+      "ready_ms": 2070.2218000078574,
+      "with_profile_warmup_ms": 4463.267300016014,
+      "solver_kernel": "numba"
+    }
+  ]
+}

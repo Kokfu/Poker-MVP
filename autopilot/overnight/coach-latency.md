@@ -449,4 +449,5 @@ the default, and startup falls back to NumPy if the kernel cannot load or
 pass the exactness check. The product kernel matched all 2,020 cases in
 the fixed-seed sweep. The 24 turn and 24 river profiles point to terminal
 BLAS products and equity construction as the largest remaining costs.
-[Results and timing status](kernel-result-2026-12-12.md)
+Cold numba p95 was 1011.3 / 2440.4 / 4246.8 / 5257.6 ms in street order.
+[Results and methods](kernel-result-2026-12-12.md)

@@ -11,9 +11,9 @@ NumPy remains the default. With `POKER_COACH_SOLVER_KERNEL=numba` and numba 0.68
 | Lock cache, kernel and launcher tests after the compatibility fix | 22 passed in 150.73 seconds |
 | Night 12 sweep rerun against the product path | 2,020/2,020 exact in 86.05 seconds after fixing lock compatibility, seed 1212 |
 | Real launcher smoke test | Default used NumPy and the page returned HTTP 200. FastSolver used numba and matched the full fingerprint of river-1-02. |
-| 192 reference spots with numba | Pending scheduled validation |
-| Full portable suites, NumPy and numba | Pending scheduled validation |
-| Morning default reference check | Pending at 06:30 MYT |
+| 192 reference spots with numba | 192/192 exact |
+| Full portable suites, NumPy and numba | NumPy: 1277 passed, 8 skipped, 5 deselected, 8 warnings in 771.53s (0:12:51). numba: 1283 passed, 2 skipped, 5 deselected, 9 warnings in 694.67s (0:11:34). |
+| Morning default reference check | Did not start. Free memory checks were 343–789 MiB. The overnight prompt requires 2,048 MiB. |
 
 The opt-in regression found that compiled lock tables could stay stale when a caller cleared the solver lock dictionary. The solver now retains its current values and continues with NumPy when those tables are stale. The existing cache regression and a new test covering a mid-solve lock change both passed.
 
@@ -21,7 +21,59 @@ The sweep reused night 12's data generator. It covered 2,000 randomized trees an
 
 ## Paired timings and startup
 
-The paired cold and street-change runs are scheduled for the 22:00–01:00 MYT quiet-host window. The target is p95 at or below 1.0 seconds for preflop, flop, turn and river. The startup timings cover the first real launcher answer and the warmup total with NumPy, a new numba cache and an existing numba cache.
+The paired runs use the same backend snapshot and Python environment in both arms. The 1.0 s target applies to advice latency. [Host checks](jobs/dec12-13b-host-checks.json)
+
+### Cold advice (quiet)
+
+Pooled numba p95 exceeded the 1.0 s target on preflop, flop, turn, river.
+
+Each cell is median / p95 in milliseconds.
+
+| Pass | Street | NumPy | numba | Paired median gain | numba p95 ≤ 1.0 s |
+| --- | --- | ---: | ---: | ---: | --- |
+| pass1 | preflop | 170.4 / 3359.4 | 206.3 / 996.6 | 25.54% | Yes |
+| pass1 | flop | 4475.2 / 5486.5 | 1547.7 / 2405.8 | 54.99% | No |
+| pass1 | turn | 6188.8 / 8301.4 | 2433.7 / 4157.0 | 54.65% | No |
+| pass1 | river | 6758.2 / 10774.4 | 2340.3 / 4830.1 | 56.50% | No |
+| pass2 | preflop | 245.5 / 3217.3 | 218.3 / 1013.3 | 26.48% | No |
+| pass2 | flop | 4504.9 / 5718.4 | 1463.5 / 2440.4 | 55.44% | No |
+| pass2 | turn | 6238.9 / 8299.4 | 2457.4 / 4297.2 | 54.78% | No |
+| pass2 | river | 6656.1 / 10631.8 | 2333.8 / 5257.6 | 52.56% | No |
+| pooled | preflop | 218.1 / 3229.8 | 218.2 / 1011.3 | 26.41% | No |
+| pooled | flop | 4492.3 / 5718.4 | 1479.4 / 2440.4 | 55.13% | No |
+| pooled | turn | 6188.8 / 8301.4 | 2433.7 / 4246.8 | 54.78% | No |
+| pooled | river | 6656.1 / 10774.4 | 2333.8 / 5257.6 | 55.68% | No |
+
+Every timed request matched the checked-in fingerprint. [cold summary](jobs/dec12-13b-cold.json)
+
+### After a new board card (quiet)
+
+Pooled numba p95 exceeded the 1.0 s target on turn, river.
+
+Each cell is median / p95 in milliseconds.
+
+| Pass | Street | NumPy | numba | Paired median gain | numba p95 ≤ 1.0 s |
+| --- | --- | ---: | ---: | ---: | --- |
+| pass1 | turn | 2063.2 / 3176.0 | 1151.9 / 2045.3 | 34.70% | No |
+| pass1 | river | 832.8 / 2520.1 | 400.1 / 1286.3 | 51.96% | No |
+| pass2 | turn | 2064.1 / 3088.0 | 1182.7 / 2019.2 | 31.24% | No |
+| pass2 | river | 837.0 / 2630.7 | 390.2 / 1430.8 | 49.92% | No |
+| pooled | turn | 2064.1 / 3176.0 | 1162.5 / 2045.3 | 31.97% | No |
+| pooled | river | 835.0 / 2630.7 | 390.4 / 1311.7 | 50.95% | No |
+
+Timed fingerprints: all matched across arms. [street-change summary](jobs/dec12-13b-street-change.json)
+
+### Launcher and warmup (quiet)
+
+Launcher measurements use the same saved river spot and a new server process for each mode.
+
+| Mode | Launcher to ready | First request | Launcher to first answer | Lifespan to ready | Warmup incl. profiles |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| numpy | 18775.2 ms | 24618.4 ms | 43393.6 ms | 81.1 ms | 9780.7 ms |
+| numba-empty | 34914.8 ms | 4960.4 ms | 39875.2 ms | 15522.7 ms | 18063.1 ms |
+| numba-warm | 15230.6 ms | 4462.4 ms | 19693.0 ms | 2070.2 ms | 4463.3 ms |
+
+[startup summary](jobs/dec12-13b-startup.json)
 
 ## Where the time goes
 
@@ -72,3 +124,7 @@ Remove-Item Env:POKER_COACH_SOLVER_KERNEL
 ```
 
 The job scripts in the scratch folder are `sweep.py`, `cold_advice_profile.py`, `launcher-bench.py` and `timing-controller.py`. The timing controller calls the product checkout's existing drivers with two identical backend snapshots. A scratch Python startup hook selects and warms the requested kernel before the timed requests. The street-change driver has no per-arm setting switch, so the hook selects that arm from its snapshot path.
+
+## Outstanding
+
+- default references

@@ -1,0 +1,30 @@
+[
+  {
+    "when": "2026-12-12T22:41:28.150004+08:00",
+    "cpu_time": 6.7,
+    "free_mb": 3159,
+    "source": "performance counter",
+    "quiet": true
+  },
+  {
+    "when": "2026-12-12T22:46:35.040827+08:00",
+    "cpu_time": 7.0,
+    "free_mb": 3024,
+    "source": "performance counter",
+    "quiet": true
+  },
+  {
+    "when": "2026-12-12T22:47:32.251633+08:00",
+    "cpu_time": 6.8,
+    "free_mb": 3004,
+    "source": "performance counter",
+    "quiet": true
+  },
+  {
+    "when": "2026-12-12T22:52:39.168482+08:00",
+    "cpu_time": 9.5,
+    "free_mb": 2897,
+    "source": "performance counter",
+    "quiet": true
+  }
+]

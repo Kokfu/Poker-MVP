@@ -1,0 +1,154 @@
+{
+  "passes": {
+    "pass1": {
+      "turn": {
+        "numpy": {
+          "median_ms": 2063.2,
+          "p95_ms": 3176.0
+        },
+        "numba": {
+          "median_ms": 1151.9,
+          "p95_ms": 2045.3
+        },
+        "numba_vs_numpy": 34.7
+      },
+      "river": {
+        "numpy": {
+          "median_ms": 832.8,
+          "p95_ms": 2520.1
+        },
+        "numba": {
+          "median_ms": 400.1,
+          "p95_ms": 1286.3
+        },
+        "numba_vs_numpy": 51.96
+      }
+    },
+    "pass2": {
+      "turn": {
+        "numpy": {
+          "median_ms": 2064.1,
+          "p95_ms": 3088.0
+        },
+        "numba": {
+          "median_ms": 1182.7,
+          "p95_ms": 2019.2
+        },
+        "numba_vs_numpy": 31.24
+      },
+      "river": {
+        "numpy": {
+          "median_ms": 837.0,
+          "p95_ms": 2630.7
+        },
+        "numba": {
+          "median_ms": 390.2,
+          "p95_ms": 1430.8
+        },
+        "numba_vs_numpy": 49.92
+      }
+    }
+  },
+  "pooled": {
+    "turn": {
+      "numpy": {
+        "median_ms": 2064.1,
+        "p95_ms": 3176.0
+      },
+      "numba": {
+        "median_ms": 1162.5,
+        "p95_ms": 2045.3
+      },
+      "numba_vs_numpy": 31.97
+    },
+    "river": {
+      "numpy": {
+        "median_ms": 835.0,
+        "p95_ms": 2630.7
+      },
+      "numba": {
+        "median_ms": 390.4,
+        "p95_ms": 1311.7
+      },
+      "numba_vs_numpy": 50.95
+    }
+  },
+  "keep_rule": {
+    "numba_vs_numpy": {
+      "qualifying_streets": [
+        "turn",
+        "river"
+      ],
+      "streets_slower_than_2pct": [],
+      "keep": true
+    }
+  },
+  "answers_identical_across_arms": true,
+  "mismatches": [],
+  "settings": {
+    "arms": {
+      "numpy": "C:\\Users\\kokfu\\AppData\\Local\\Temp\\poker-1212-kernel\\source\\numpy-arm\\backend",
+      "numba": "C:\\Users\\kokfu\\AppData\\Local\\Temp\\poker-1212-kernel\\source\\numba-arm\\backend"
+    },
+    "comparisons": [
+      [
+        "numba",
+        "numpy"
+      ]
+    ],
+    "seed": 1210,
+    "per_street": 24,
+    "passes": 2,
+    "chunk": 12,
+    "hands": [
+      "turn:river-3-11",
+      "turn:river-2-03",
+      "turn:river-3-02",
+      "turn:river-3-01",
+      "turn:turn-2-08",
+      "turn:river-4-04",
+      "turn:river-1-07",
+      "turn:turn-3-06",
+      "turn:river-2-04",
+      "turn:river-2-01",
+      "turn:river-1-02",
+      "turn:river-2-11",
+      "turn:river-3-10",
+      "turn:river-1-05",
+      "turn:turn-4-10",
+      "turn:river-1-10",
+      "turn:turn-3-10",
+      "turn:turn-4-12",
+      "turn:turn-4-02",
+      "turn:turn-1-08",
+      "turn:river-3-05",
+      "turn:river-3-12",
+      "turn:turn-1-09",
+      "turn:river-4-08",
+      "river:river-2-03",
+      "river:river-4-07",
+      "river:river-4-09",
+      "river:river-2-08",
+      "river:river-3-08",
+      "river:river-2-02",
+      "river:river-2-12",
+      "river:river-1-02",
+      "river:river-3-02",
+      "river:river-2-07",
+      "river:river-4-04",
+      "river:river-3-12",
+      "river:river-2-09",
+      "river:river-4-10",
+      "river:river-4-05",
+      "river:river-2-11",
+      "river:river-4-03",
+      "river:river-1-06",
+      "river:river-1-04",
+      "river:river-3-07",
+      "river:river-2-04",
+      "river:river-3-10",
+      "river:river-3-06",
+      "river:river-3-03"
+    ]
+  }
+}
