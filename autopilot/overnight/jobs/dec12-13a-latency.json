@@ -1,0 +1,504 @@
+{
+  "quality": "quiet",
+  "quiet_checks": [
+    "2026-12-13T01:00:41.6741057+08:00 quiet-check cpu_time=100 free_mib=2011",
+    "2026-12-13T01:05:43.5881359+08:00 quiet-check cpu_time=68 free_mib=450",
+    "2026-12-13T01:10:46.0153640+08:00 quiet-check cpu_time=67 free_mib=1457",
+    "2026-12-13T01:15:47.6869014+08:00 quiet-check cpu_time=23 free_mib=1614",
+    "2026-12-13T01:20:53.5702398+08:00 quiet-check cpu_time=30 free_mib=1692",
+    "2026-12-13T01:25:56.4312299+08:00 quiet-check cpu_time=97 free_mib=497",
+    "2026-12-13T01:30:58.6368554+08:00 quiet-check cpu_time=16 free_mib=1087",
+    "2026-12-13T01:36:00.6196754+08:00 quiet-check cpu_time=43 free_mib=1550",
+    "2026-12-13T01:41:05.0903546+08:00 quiet-check cpu_time=30 free_mib=3360",
+    "2026-12-13T01:46:07.0182135+08:00 quiet-check cpu_time=0 free_mib=3310",
+    "2026-12-13T01:51:09.2244482+08:00 quiet-check cpu_time=34 free_mib=1695",
+    "2026-12-13T01:56:11.2265596+08:00 quiet-check cpu_time=25 free_mib=1975",
+    "2026-12-13T02:01:15.8262090+08:00 quiet-check cpu_time=4 free_mib=1886"
+  ],
+  "arms": {
+    "A": {
+      "typical": {
+        "arm": "A",
+        "max_history": false,
+        "results": {
+          "2/preflop": {
+            "requests": 8,
+            "median_ms": 776.94,
+            "p95_ms": 837.41
+          },
+          "2/all": {
+            "requests": 32,
+            "median_ms": 614.43,
+            "p95_ms": 832.44
+          },
+          "2/flop": {
+            "requests": 8,
+            "median_ms": 657.91,
+            "p95_ms": 668.53
+          },
+          "2/turn": {
+            "requests": 8,
+            "median_ms": 604.66,
+            "p95_ms": 617.23
+          },
+          "2/river": {
+            "requests": 8,
+            "median_ms": 153.85,
+            "p95_ms": 207.08
+          },
+          "3/preflop": {
+            "requests": 8,
+            "median_ms": 747.38,
+            "p95_ms": 873.44
+          },
+          "3/all": {
+            "requests": 32,
+            "median_ms": 731.49,
+            "p95_ms": 848.06
+          },
+          "5/preflop": {
+            "requests": 8,
+            "median_ms": 1083.21,
+            "p95_ms": 1158.82
+          },
+          "5/all": {
+            "requests": 32,
+            "median_ms": 1050.39,
+            "p95_ms": 1145.84
+          },
+          "3/flop": {
+            "requests": 8,
+            "median_ms": 735.56,
+            "p95_ms": 814.68
+          },
+          "5/flop": {
+            "requests": 8,
+            "median_ms": 1099.14,
+            "p95_ms": 1145.84
+          },
+          "3/turn": {
+            "requests": 8,
+            "median_ms": 793.76,
+            "p95_ms": 836.74
+          },
+          "5/turn": {
+            "requests": 8,
+            "median_ms": 1046.38,
+            "p95_ms": 1120.83
+          },
+          "3/river": {
+            "requests": 8,
+            "median_ms": 175.65,
+            "p95_ms": 286.28
+          },
+          "5/river": {
+            "requests": 8,
+            "median_ms": 286.84,
+            "p95_ms": 335.37
+          }
+        },
+        "rejected": []
+      },
+      "maximum": {
+        "arm": "A",
+        "max_history": true,
+        "results": {
+          "2/river": {
+            "requests": 16,
+            "median_ms": 208.49,
+            "p95_ms": 288.21
+          },
+          "2/all": {
+            "requests": 16,
+            "median_ms": 208.49,
+            "p95_ms": 288.21
+          },
+          "3/river": {
+            "requests": 16,
+            "median_ms": 274.99,
+            "p95_ms": 309.65
+          },
+          "3/all": {
+            "requests": 16,
+            "median_ms": 274.99,
+            "p95_ms": 309.65
+          },
+          "5/river": {
+            "requests": 16,
+            "median_ms": 361.92,
+            "p95_ms": 377.65
+          },
+          "5/all": {
+            "requests": 16,
+            "median_ms": 361.92,
+            "p95_ms": 377.65
+          }
+        },
+        "rejected": []
+      }
+    },
+    "B": {
+      "typical": {
+        "arm": "B",
+        "max_history": false,
+        "results": {
+          "2/preflop": {
+            "requests": 8,
+            "median_ms": 1045.4,
+            "p95_ms": 1320.04
+          },
+          "2/all": {
+            "requests": 32,
+            "median_ms": 1079.48,
+            "p95_ms": 1469.23
+          },
+          "2/flop": {
+            "requests": 8,
+            "median_ms": 1202.49,
+            "p95_ms": 1287.9
+          },
+          "2/turn": {
+            "requests": 8,
+            "median_ms": 1408.33,
+            "p95_ms": 1514.12
+          },
+          "2/river": {
+            "requests": 8,
+            "median_ms": 788.84,
+            "p95_ms": 901.69
+          },
+          "3/preflop": {
+            "requests": 8,
+            "median_ms": 1218.44,
+            "p95_ms": 1394.75
+          },
+          "3/all": {
+            "requests": 32,
+            "median_ms": 1322.28,
+            "p95_ms": 1862.97
+          },
+          "5/preflop": {
+            "requests": 8,
+            "median_ms": 1843.49,
+            "p95_ms": 1961.2
+          },
+          "5/all": {
+            "requests": 32,
+            "median_ms": 1790.85,
+            "p95_ms": 2109.73
+          },
+          "3/flop": {
+            "requests": 8,
+            "median_ms": 1414.63,
+            "p95_ms": 1469.56
+          },
+          "5/flop": {
+            "requests": 8,
+            "median_ms": 1781.79,
+            "p95_ms": 2109.73
+          },
+          "3/turn": {
+            "requests": 8,
+            "median_ms": 1810.5,
+            "p95_ms": 1878.1
+          },
+          "5/turn": {
+            "requests": 8,
+            "median_ms": 1986.43,
+            "p95_ms": 2138.71
+          },
+          "3/river": {
+            "requests": 8,
+            "median_ms": 1074.89,
+            "p95_ms": 1175.86
+          },
+          "5/river": {
+            "requests": 8,
+            "median_ms": 1195.31,
+            "p95_ms": 1257.24
+          }
+        },
+        "rejected": []
+      },
+      "maximum": {
+        "arm": "B",
+        "max_history": true,
+        "results": {
+          "2/river": {
+            "requests": 16,
+            "median_ms": 1190.21,
+            "p95_ms": 1872.44
+          },
+          "2/all": {
+            "requests": 16,
+            "median_ms": 1190.21,
+            "p95_ms": 1872.44
+          },
+          "3/river": {
+            "requests": 16,
+            "median_ms": 1527.36,
+            "p95_ms": 2116.5
+          },
+          "3/all": {
+            "requests": 16,
+            "median_ms": 1527.36,
+            "p95_ms": 2116.5
+          },
+          "5/river": {
+            "requests": 16,
+            "median_ms": 1610.38,
+            "p95_ms": 5908.37
+          },
+          "5/all": {
+            "requests": 16,
+            "median_ms": 1610.38,
+            "p95_ms": 5908.37
+          }
+        },
+        "rejected": []
+      }
+    },
+    "C": {
+      "typical": {
+        "arm": "C",
+        "max_history": false,
+        "results": {
+          "2/preflop": {
+            "requests": 8,
+            "median_ms": 717.92,
+            "p95_ms": 960.77
+          },
+          "2/all": {
+            "requests": 32,
+            "median_ms": 557.87,
+            "p95_ms": 901.85
+          },
+          "2/flop": {
+            "requests": 8,
+            "median_ms": 667.11,
+            "p95_ms": 901.85
+          },
+          "2/turn": {
+            "requests": 8,
+            "median_ms": 543.62,
+            "p95_ms": 776.51
+          },
+          "2/river": {
+            "requests": 8,
+            "median_ms": 150.55,
+            "p95_ms": 230.22
+          },
+          "3/preflop": {
+            "requests": 8,
+            "median_ms": 868.09,
+            "p95_ms": 1001.21
+          },
+          "3/all": {
+            "requests": 32,
+            "median_ms": 929.03,
+            "p95_ms": 1108.72
+          },
+          "5/preflop": {
+            "requests": 8,
+            "median_ms": 1149.06,
+            "p95_ms": 1367.76
+          },
+          "5/all": {
+            "requests": 32,
+            "median_ms": 1354.55,
+            "p95_ms": 1682.51
+          },
+          "3/flop": {
+            "requests": 8,
+            "median_ms": 1085.2,
+            "p95_ms": 1116.99
+          },
+          "5/flop": {
+            "requests": 8,
+            "median_ms": 1528.49,
+            "p95_ms": 1687.31
+          },
+          "3/turn": {
+            "requests": 8,
+            "median_ms": 1079.83,
+            "p95_ms": 1093.4
+          },
+          "5/turn": {
+            "requests": 8,
+            "median_ms": 1580.48,
+            "p95_ms": 1682.51
+          },
+          "3/river": {
+            "requests": 8,
+            "median_ms": 279.17,
+            "p95_ms": 325.86
+          },
+          "5/river": {
+            "requests": 8,
+            "median_ms": 536.36,
+            "p95_ms": 556.51
+          }
+        },
+        "rejected": []
+      },
+      "maximum": {
+        "arm": "C",
+        "max_history": true,
+        "results": {
+          "2/river": {
+            "requests": 16,
+            "median_ms": 216.37,
+            "p95_ms": 282.04
+          },
+          "2/all": {
+            "requests": 16,
+            "median_ms": 216.37,
+            "p95_ms": 282.04
+          },
+          "3/river": {
+            "requests": 16,
+            "median_ms": 279.34,
+            "p95_ms": 347.19
+          },
+          "3/all": {
+            "requests": 16,
+            "median_ms": 279.34,
+            "p95_ms": 347.19
+          },
+          "5/river": {
+            "requests": 16,
+            "median_ms": 554.25,
+            "p95_ms": 618.56
+          },
+          "5/all": {
+            "requests": 16,
+            "median_ms": 554.25,
+            "p95_ms": 618.56
+          }
+        },
+        "rejected": []
+      }
+    },
+    "D": {
+      "typical": {
+        "arm": "D",
+        "max_history": false,
+        "results": {
+          "2/preflop": {
+            "requests": 8,
+            "median_ms": 1080.59,
+            "p95_ms": 1263.69
+          },
+          "2/all": {
+            "requests": 32,
+            "median_ms": 1125.84,
+            "p95_ms": 1380.78
+          },
+          "2/flop": {
+            "requests": 8,
+            "median_ms": 1197.72,
+            "p95_ms": 1354.0
+          },
+          "2/turn": {
+            "requests": 8,
+            "median_ms": 1292.28,
+            "p95_ms": 1383.54
+          },
+          "2/river": {
+            "requests": 8,
+            "median_ms": 774.62,
+            "p95_ms": 891.56
+          },
+          "3/preflop": {
+            "requests": 8,
+            "median_ms": 1305.75,
+            "p95_ms": 1562.33
+          },
+          "3/all": {
+            "requests": 32,
+            "median_ms": 1322.57,
+            "p95_ms": 1733.63
+          },
+          "5/preflop": {
+            "requests": 8,
+            "median_ms": 1872.0,
+            "p95_ms": 1973.15
+          },
+          "5/all": {
+            "requests": 32,
+            "median_ms": 1813.02,
+            "p95_ms": 2022.63
+          },
+          "3/flop": {
+            "requests": 8,
+            "median_ms": 1380.45,
+            "p95_ms": 1641.15
+          },
+          "5/flop": {
+            "requests": 8,
+            "median_ms": 1813.02,
+            "p95_ms": 2003.05
+          },
+          "3/turn": {
+            "requests": 8,
+            "median_ms": 1679.68,
+            "p95_ms": 1824.27
+          },
+          "5/turn": {
+            "requests": 8,
+            "median_ms": 1905.59,
+            "p95_ms": 2187.03
+          },
+          "3/river": {
+            "requests": 8,
+            "median_ms": 907.78,
+            "p95_ms": 1098.34
+          },
+          "5/river": {
+            "requests": 8,
+            "median_ms": 1115.35,
+            "p95_ms": 1173.35
+          }
+        },
+        "rejected": []
+      },
+      "maximum": {
+        "arm": "D",
+        "max_history": true,
+        "results": {
+          "2/river": {
+            "requests": 16,
+            "median_ms": 1220.77,
+            "p95_ms": 1681.89
+          },
+          "2/all": {
+            "requests": 16,
+            "median_ms": 1220.77,
+            "p95_ms": 1681.89
+          },
+          "3/river": {
+            "requests": 16,
+            "median_ms": 1355.64,
+            "p95_ms": 1921.13
+          },
+          "3/all": {
+            "requests": 16,
+            "median_ms": 1355.64,
+            "p95_ms": 1921.13
+          },
+          "5/river": {
+            "requests": 16,
+            "median_ms": 1341.36,
+            "p95_ms": 4201.63
+          },
+          "5/all": {
+            "requests": 16,
+            "median_ms": 1341.36,
+            "p95_ms": 4201.63
+          }
+        },
+        "rejected": []
+      }
+    }
+  }
+}
