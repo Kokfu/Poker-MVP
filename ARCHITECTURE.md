@@ -334,3 +334,16 @@ replay stops at the first open decision and returns either solver advice
 the villain's legal actions, or a request for the next board cards.  Logged
 completed hands live in a local SQLite file and are replayed through the same
 `OpponentModel` to build profiles that `solver_adaptive` exploits.
+
+The host's SQLite file is authoritative for Coach history. The browser keeps
+manual drafts and the original unconfirmed save request per database and hand.
+The ASGI owner boundary protects both route spellings and indirect reads
+through Drills and practice review. LAN tables stay in memory with no owner
+hand store. Compose shares a network namespace for its loopback proxy and
+keeps snapshots in a separate volume.
+
+`coach/portable.py` validates and merges exchange documents by stable hand
+identity. `coach/backups.py` takes consistent online SQLite snapshots, verifies
+them and publishes them outside the project by default. Restore and import
+use the same merge transaction. Existing hand-history, dataset, evaluation
+and research schema versions are unchanged. See [Coach recovery](docs/coach-recovery.md).

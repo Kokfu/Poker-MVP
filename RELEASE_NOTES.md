@@ -41,5 +41,5 @@ See README ("Local development") and DEVELOPMENT.md ("Project status and how to 
 - **Saved data view**: shows where hands are stored and their counts; deletes one opponent or everything.
 - **One-click launcher** (a12a4d7): `Start Poker Coach.cmd` sets up Python and the web packages on first run, starts the engine on this computer only and the page on the local network (only when Windows marks the network Private), and prints the address for friends. `Stop Poker Coach.cmd` stops a copy left running.
 - **Tests**: backend suite 1,098 passed (2026-11-24, about 12 minutes); frontend build and its UI test pass.
-- **Launcher caveats**: it serves the Vite development server, not a production build; everyone on the page shares one saved-hands file, and anyone who can open the page can delete saved hands. Share the address only on a network you trust.
+- **Historical launcher caveat** (superseded in December 2026) — the November launcher shared saved hands. The current launcher serves built files directly. Host-only history, session-only LAN practice and recovery are described in [Coach recovery](docs/coach-recovery.md).
 - The tag `v0.5.0` points at a2f5803 and does not include these changes.

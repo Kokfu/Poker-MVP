@@ -225,7 +225,7 @@ if ($share) {
 Write-Host ""
 Write-Host "  Notes:" -ForegroundColor DarkGray
 Write-Host "  - If Windows Firewall asks, allow Python on Private networks only." -ForegroundColor DarkGray
-Write-Host "  - Everyone shares one saved-hands file, and anyone who can open the page can delete saved hands." -ForegroundColor DarkGray
+Write-Host "  - Open localhost for saved data. LAN practice is session-only." -ForegroundColor DarkGray
 Write-Host "    Only share the address on a network you trust (home Wi-Fi, not public hotspots)." -ForegroundColor DarkGray
 Write-Host "  - Logs: $CoachRunDir" -ForegroundColor DarkGray
 Write-Host ""

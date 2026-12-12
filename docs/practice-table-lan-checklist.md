@@ -12,11 +12,13 @@
 3. On another turn, wait for the timer. The table checks if checking is legal and folds if it faces a bet. Finish the hand and check that the Coach review appears.
 4. Refresh the same browser tab. The practice page should open on the same table, with the same hand number and settlement if you refreshed after the hand finished.
 5. Select **New table**, start **LAN test B**, and switch between the two table buttons. Make an action on B, then verify that A still has its own hand and outcome. Each table's timer runs while the other is selected.
-6. Open **Review last session** on the completed table. When your play differs from the Coach's, the review lists that decision and its estimated cost when the solver's menu provides an EV. In **Coach → Saved data**, check that the hands appear under the names you entered.
+6. Open **Review last session** on the completed table. When your play differs from the Coach's, the review lists that decision and its estimated cost when the solver's menu provides an EV.
+7. On the phone, verify **Guest mode**, anonymous advice and no Saved data controls. Open `/api/coach/access` at the LAN address and check that `owner` is false. Storage, opponents, review, export, backups and My leaks should all return HTTP 403.
+8. On the host, open the launcher's localhost address. Check that neither guest name was logged. Play one host hand with a different synthetic name and verify it appears under **Coach → Saved data → View hands**. Check that the phone still cannot see that opponent or load their reads.
 
 ## If a check fails
 
 - If the page does not load, confirm the second device has the printed LAN address and is connected to the same network as the host. Try the printed address on the host before changing network settings.
-- If the app asks you to wait after repeated requests, wait for the rate limit to clear. The Windows launcher shares a table creation limit across devices connected through its local proxy. Existing tables have their own request limits.
-- A refresh can recover the seat in the same browser tab while the server is running. A closed table, an idle table that expired, or a server restart ends the associated seat. Completed hands remain in Coach.
-- Press Enter in the launcher window after testing to stop both services.
+- If the app asks you to wait after repeated requests, wait for the rate limit to clear. The launcher uses client socket addresses for creation limits. Existing tables have their own request limits.
+- A refresh can recover the seat in the same browser tab while the server is running. A closed table, an idle table that expired, or a server restart ends the associated seat. Only host hands remain in Coach.
+- Press Enter in the launcher window after testing to stop the service.

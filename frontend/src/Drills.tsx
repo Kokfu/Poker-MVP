@@ -3,6 +3,7 @@ import { isTypingTarget } from "./CardInput";
 import DrillAttempts from "./DrillAttempts";
 import { ACTION_NAMES, actionName, CATEGORIES, DrillCards, DrillHistory, drillRequest, type Action, type Category, type Choice, type HistoryEntry } from "./DrillDisplay";
 import MyLeaks from "./MyLeaks";
+import { access } from "./coachRecovery";
 import "./drills.css";
 
 type Spot = {
@@ -75,7 +76,18 @@ function savedTurn(): { id: string; filter: Category | "" } | null {
 
 type View = "drills" | "leaks";
 
-export default function Drills({ view, onViewChange }: { view: View; onViewChange: (view: View) => void }) {
+type DrillProps = { view: View; onViewChange: (view: View) => void };
+
+export default function Drills(props: DrillProps) {
+  const [owner, setOwner] = useState<boolean>();
+  useEffect(() => {
+    access().then(target => setOwner(target !== "guest")).catch(() => setOwner(false));
+  }, []);
+  if (owner === undefined) return <p role="status">Checking access…</p>;
+  return owner ? <OwnerDrills {...props} /> : <p>Open Coach on the host computer to use Drills and My leaks. Guests can play at the practice table.</p>;
+}
+
+function OwnerDrills({ view, onViewChange }: DrillProps) {
   const [restoring, setRestoring] = useState(() => Boolean(savedTurn()));
   const [restoreAttempt, setRestoreAttempt] = useState(0);
   const [category, setCategory] = useState<Category | "">("");

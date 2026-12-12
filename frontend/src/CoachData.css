@@ -1,0 +1,16 @@
+.recovery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.recovery-grid section, .merge-preview { min-width: 0; border: 1px solid var(--line); background: var(--surface-2); padding: 16px; border-radius: 10px; }
+.coach-data, .data-list li { overflow-wrap: anywhere; }
+.coach-data .recovery-grid h4:first-child, .coach-data .merge-preview h4 { margin-top: 0; }
+.recovery-grid input { max-width: 100%; box-sizing: border-box; }
+.recovery-grid label, .recovery-grid .data-list, .merge-preview, .coach-data .danger-solid { display: block; margin-top: 14px; }
+.recovery-grid details { margin-bottom: 12px; }
+.recovery-grid summary { cursor: pointer; }
+.saved-hand-list { grid-column: 1 / -1; max-height: 360px; overflow: auto; }
+.saved-hand-list li { grid-template-columns: minmax(0, 1fr) auto; }
+.recovery-grid .data-list li { grid-template-columns: minmax(0, 1fr) auto; margin-top: 6px; }
+@media (max-width: 520px) {
+  .coach-panel .data-list li { grid-template-columns: 1fr auto; gap: 8px; }
+  .coach-panel .data-list li > span:first-child { grid-column: 1 / -1; }
+  .coach-data .recovery-grid section { padding: 12px; }
+}

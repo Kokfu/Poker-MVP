@@ -30,6 +30,8 @@ Every step of a hand can be entered from the keyboard (on a phone, the same step
 
 Blinds, stacks, opponent name and the Speed options are remembered in the browser between visits.
 
+Manual heads-up drafts and unconfirmed saves stay in this browser. Open the same address and choose **Resume**. Retry a save to reuse its original ID. **Saved data** lets the host export, preview imports, restore verified backups and erase history. Erasing history removes all prior managed backups. Coach then tries to back up any remaining hands immediately. See [Recovering Coach hands](docs/coach-recovery.md) for privacy, retention and recovery steps.
+
 On the opponent's turn, **Recent** records a legal bet or raise from their saved hands in one click. The total is scaled to the current big blind.
 
 The Coach is manual entry for study, review, and practice. Using real-time assistance while playing on a poker site breaks most sites' rules; this project does not automate or assist play on any site.
@@ -192,7 +194,7 @@ Double-click **`Start Poker Coach.cmd`** in this folder.
 - Coach serves the built frontend and API from one process. It opens the local page and prints the address friends can use on the same Wi-Fi, such as `http://192.168.1.20:5173`.
 - Press **Enter** in the window to stop. If you closed the window instead, double-click **`Stop Poker Coach.cmd`** (the next start also cleans up).
 - The page is shared only when Windows marks the network **Private**. On a Public network (cafe, hotspot) it stays on this computer.
-- Everyone shares one saved-hands file, and anyone who can open the page can delete hands, so share the address only on a network you trust.
+- Open localhost on the host to manage saved data. LAN guests can practise and use anonymous advice. Their tables are session-only. Share only on trusted networks.
 - Different ports: set `POKER_API_PORT` / `POKER_WEB_PORT` before starting. Logs are in `.run/`.
 - For a phone home-screen install, see the [HTTPS setup options](docs/https-options.md).
 
@@ -207,7 +209,7 @@ $env:COACH_DB_PATH = Join-Path $env:TEMP ('poker-practice-' + [guid]::NewGuid() 
 
 1. Open **Practice table**, enter a name for the opponent labelled **BOT**, and click **Start practice table**.
 2. The clock starts at 20 seconds on each turn. Set **Seconds per action** before starting to choose a different limit, from 1 to 120 seconds. At expiry, the table checks if possible and otherwise folds. Sized actions use the total committed on the current street.
-3. After each hand, Coach shows what it would have played and saves the hand under the opponent's name. **Review last session** lists differences and the estimated chip cost where the solver provides comparable EVs. Postflop custom sizes can show cost unavailable.
+3. After each hand, Coach shows what it would have played. Host practice saves hands under the opponent's name. Guests keep session review only. **Review last session** lists differences and the estimated chip cost where the solver provides comparable EVs. Postflop custom sizes can show cost unavailable.
 4. Use **New table** to open a second table. Refresh in the same browser tab to reconnect to the selected seat while the server is running. Each table's clock continues while the other table is selected.
 
 Use **F** to fold, **C** to check or call, **B** to bet or raise, and **A** to
@@ -324,6 +326,9 @@ The configured ports bind to localhost. The frontend proxies `/api` requests to 
 - `DELETE /api/coach/hands/{id}` — delete one logged hand (404 if the id does not exist)
 - `DELETE /api/coach/opponents/{name}` — delete every logged hand for that opponent
 - `GET /api/coach/storage` — database file path, size, hand and opponent counts
+- `GET /api/coach/access` — owner status and, for the owner, a target identifier for manual saves
+- `GET /api/coach/export`, `POST /api/coach/import` — owner JSON download and preview or confirmed merge
+- `GET /api/coach/backups`, `POST /api/coach/backups`, `POST /api/coach/backups/{name}/restore`, `DELETE /api/coach/backups?confirm=delete-backups` — list, create, preview or confirm restore, and erase managed copies
 - `DELETE /api/coach/hands?confirm=delete-all` — delete every logged hand for every opponent (the file is compacted afterwards)
 - `POST /api/coach/multiway` — equity vs 1-8 random hands plus pot-odds advice for `hero_cards`, `board`, `opponents`, `pot`, `to_call`
 
@@ -434,7 +439,7 @@ The final Phase 2 backend suite contains 275 passing tests. Retained runtime evi
 - Monte Carlo analysis is approximate and varies unless seeded.
 - The frontend Analyzer has no loading or disabled submission state.
 - Persistent matches have no dataset output, database persistence, or saved-match browser; results exist only in the current frontend session or API/CLI response.
-- History JSON can be returned or written explicitly and replayed in the Replay tab, but there is no server-side history store, lookup endpoint, or cross-process resumption. The only stored data is the Coach hand log (local SQLite).
+- Simulation history JSON can be returned or written explicitly and replayed in the Replay tab. Simulation histories stay separate from Coach hands, backups, browser drafts and drill records.
 - Browser verification covers only the local application.
 - No real-money integration, external poker-site automation, automatic clicking, OCR, screen scraping, screenshot card extraction, or hidden-card extraction.
 
