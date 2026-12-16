@@ -31,10 +31,19 @@ def test_tie_and_odd_chips_are_awarded_independently_per_layer():
     assert main.awards == ((1, 3), (0, 2))
     assert side.awards == ((1, 6), (0, 6))
     layers = layers_for([5, 5, 2, 5, 1], {0, 1, 2})
-    main, middle, side = award_layers(layers, {0: 1, 1: 1, 2: 10}, [1, 2, 3, 4, 0])
-    assert main.awards == ((1, 3), (0, 2))
-    assert middle.awards == ((1, 2), (0, 2))
+    main, side = award_layers(layers, {0: 1, 1: 1, 2: 10}, [1, 2, 3, 4, 0])
+    assert main.layer.amount == 9 and main.layer.contributors == (0, 1, 2, 3, 4)
+    assert main.awards == ((1, 5), (0, 4))
     assert side.awards == ((1, 5), (0, 4))
+
+
+def test_folded_bet_sizes_do_not_split_the_pot():
+    [pot] = award_layers(layers_for([25, 25, 50, 100, 100], {3, 4}), {3: 1, 4: 1}, [0, 1, 2, 3, 4])
+    assert pot.layer.amount == 300 and pot.layer.contributors == (0, 1, 2, 3, 4)
+    assert pot.awards == ((3, 150), (4, 150))
+    pot, refund = award_layers(layers_for([25, 50, 100], {2}), {2: 0}, [0, 1, 2])
+    assert pot.awards == ((2, 125),) and pot.refund_to is None
+    assert refund.awards == ((2, 50),) and refund.refund_to == 2
 
 
 def test_uncontested_hand_pays_and_clears_once_without_runout():
@@ -75,20 +84,19 @@ def test_runout_from_all_in_blinds_settles_side_pot_and_scores_each_hand_once(mo
 
 
 def reference_payouts(contributions, scores, button):
-    # Enumerate physical chip heights, then group equal ownership before splits.
-    groups = Counter(
-        tuple(seat for seat, paid in enumerate(contributions) if paid > height)
-        for height in range(max(contributions))
-    )
+    # Enumerate physical chip heights, then group chips by who can win them.
     payouts = [0] * len(contributions)
-    for owners, height_count in groups.items():
-        award = len(owners) * height_count
+    pots = Counter()
+    for height in range(max(contributions)):
+        owners = [seat for seat, paid in enumerate(contributions) if paid > height]
         if len(owners) == 1:
-            payouts[owners[0]] += award
-            continue
-        low = min(scores[seat] for seat in owners if seat in scores)
+            payouts[owners[0]] += 1
+        else:
+            pots[tuple(seat for seat in owners if seat in scores)] += len(owners)
+    for live, award in pots.items():
+        low = min(scores[seat] for seat in live)
         winners = sorted(
-            [seat for seat in owners if scores.get(seat) == low],
+            [seat for seat in live if scores[seat] == low],
             key=lambda seat: (seat - button - 1) % len(contributions),
         )
         for individual_chip in range(award):

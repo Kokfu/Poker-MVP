@@ -52,6 +52,9 @@ acceptance criteria come from [the design](DESIGN_MULTIWAY_ENGINE.md).
   reaches the full increment. [Poker TDA rules 45 and 49](https://www.pokertda.com/view-poker-tda-rules/)
 - An exact or short all-in call uses the `all_in` action. The reported
   call price is the amount the seat can actually pay.
+- A pot is one group of contenders. A folded seat's smaller contribution
+  joins the pot below it, so odd chips are split once per pot. The design's
+  per-level layers could pay a tied pot unevenly by a chip or two.
 - When only one seat with chips remains, its call target is capped at
   the largest opposing live street commitment. This resolves a short
   big blind at the amount that can still be contested.

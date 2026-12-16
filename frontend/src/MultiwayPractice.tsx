@@ -276,7 +276,7 @@ export default function MultiwayPractice() {
           </div>
           <TableFelt table={table} />
           {table.last_action_timed_out && <p role="status">The previous action timed out.</p>}
-          {!table.result && table.layers.length > 1 && (
+          {!table.result && table.layers.length > 1 && table.state.seats.some(seat => seat.status === "all_in") && (
             <div className="mw-pots" aria-label="Pot detail">
               {table.layers.map((layer, index) => <span key={index}>{layerName(layer, index)} <strong>{chips(layer.amount)}</strong></span>)}
             </div>

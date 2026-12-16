@@ -28,12 +28,21 @@ class Settlement:
 
 
 def layers_for(contributions: Sequence[int], contenders: set[int]) -> tuple[PotLayer, ...]:
-    layers = []
+    """One pot per group of contenders, plus any unmatched top layer.
+
+    A folded seat's smaller contribution adds chips to a pot but never starts a
+    new one, so odd chips are split once per pot."""
+    layers: list[PotLayer] = []
     previous = 0
     for cap in sorted(set(contributions) - {0}):
         contributors = tuple(seat for seat, amount in enumerate(contributions) if amount >= cap)
         eligible = tuple(seat for seat in contributors if seat in contenders)
-        layers.append(PotLayer(cap, (cap - previous) * len(contributors), contributors, eligible))
+        amount = (cap - previous) * len(contributors)
+        if layers and len(contributors) > 1 and layers[-1].eligible == eligible:
+            below = layers.pop()
+            amount += below.amount
+            contributors = below.contributors
+        layers.append(PotLayer(cap, amount, contributors, eligible))
         previous = cap
     return tuple(layers)
 
