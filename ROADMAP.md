@@ -424,3 +424,7 @@ Pre-registered T1 (offset 6,000,000, 48 x 60 hands, paired `solver_adaptive_gate
 
 ### Opponent-model proposal B, sized reads: verdict KEEP BASE (autopilot step 20, 2026-11-16)
 Built in step 18 (`solver_adaptive_sized`, off by default), pre-registered T1 in step 19 (offset 7,000,000, 48 x 60 hands, paired vs a fresh `solver_adaptive`): T1a fail (range_expert -22.0, solver -86.6 lower bounds), T1b fail (pooled paired -92.4 [-123.4, -62.1] bb/100; equity -352.0 and solver -191.9 paired lower bounds below -60), T1c fail (whole interval below zero). Aggressive -554 [-657.6, -449.6], equity -279, solver -123: clear harm. **Both A and B failed their pre-registered no-harm tests.** `solver_adaptive` is unchanged; `solver_adaptive_sized` is available but off by default. Details: `DESIGN_OPPONENT_MODEL.md` section 8, `autopilot/reports/step-19.md`.
+
+## December 12–13, 2026 — Multiway Coach
+
+Both multiway range flags are off by default. The decision used a pre-registered synthetic holdout of 19,000 spots and a timed API check. See the [calibration report](autopilot/overnight/multiway-result-2026-12-12.md).

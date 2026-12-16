@@ -1,0 +1,2794 @@
+{
+  "run": {
+    "start": 0,
+    "spots": 640,
+    "iterations": 20000,
+    "workers": 4,
+    "holdout": false,
+    "facing_bet": 241,
+    "truth_max_95_bound_pp": 0.30368073095415254,
+    "truth_uncertain_facing_spots": 2,
+    "truth_monte_carlo_spots": 169
+  },
+  "tables": {
+    "all": {
+      "spots": 640,
+      "facing_bet": 241,
+      "arms": {
+        "A": {
+          "regret_bb": 2.676688487508361,
+          "equity_error_pp": 12.042144115283781,
+          "decision_error": 0.24066390041493776,
+          "bet_agreement": 0.9122807017543859,
+          "different_action": 0,
+          "different_fold": 0
+        },
+        "B": {
+          "regret_bb": 1.7950782675777877,
+          "equity_error_pp": 11.377827649372119,
+          "decision_error": 0.1825726141078838,
+          "bet_agreement": 0.9122807017543859,
+          "different_action": 31,
+          "different_fold": 16
+        },
+        "C": {
+          "regret_bb": 2.42118097441838,
+          "equity_error_pp": 11.892351549691,
+          "decision_error": 0.23236514522821577,
+          "bet_agreement": 0.9122807017543859,
+          "different_action": 7,
+          "different_fold": 6
+        },
+        "D": {
+          "regret_bb": 1.7637656473976442,
+          "equity_error_pp": 11.359434885235213,
+          "decision_error": 0.18672199170124482,
+          "bet_agreement": 0.9122807017543859,
+          "different_action": 28,
+          "different_fold": 13
+        }
+      }
+    },
+    "family": {
+      "tight": {
+        "spots": 142,
+        "facing_bet": 50,
+        "arms": {
+          "A": {
+            "regret_bb": 1.4160285787595706,
+            "equity_error_pp": 12.395532044794004,
+            "decision_error": 0.26,
+            "bet_agreement": 0.8913043478260869,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "B": {
+            "regret_bb": 0.520035776987699,
+            "equity_error_pp": 11.519483252037466,
+            "decision_error": 0.18,
+            "bet_agreement": 0.8913043478260869,
+            "different_action": 4,
+            "different_fold": 4
+          },
+          "C": {
+            "regret_bb": 1.3294823656658608,
+            "equity_error_pp": 12.309368144726935,
+            "decision_error": 0.26,
+            "bet_agreement": 0.8913043478260869,
+            "different_action": 4,
+            "different_fold": 4
+          },
+          "D": {
+            "regret_bb": 0.520035776987699,
+            "equity_error_pp": 11.566898577322512,
+            "decision_error": 0.18,
+            "bet_agreement": 0.8913043478260869,
+            "different_action": 4,
+            "different_fold": 4
+          }
+        }
+      },
+      "loose-passive": {
+        "spots": 150,
+        "facing_bet": 16,
+        "arms": {
+          "A": {
+            "regret_bb": 0.22392395833333406,
+            "equity_error_pp": 12.095343861800766,
+            "decision_error": 0.25,
+            "bet_agreement": 0.8731343283582089,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "B": {
+            "regret_bb": 0.1671467708333349,
+            "equity_error_pp": 12.216851211007114,
+            "decision_error": 0.1875,
+            "bet_agreement": 0.8656716417910447,
+            "different_action": 3,
+            "different_fold": 1
+          },
+          "C": {
+            "regret_bb": 0.22392395833333406,
+            "equity_error_pp": 11.868816167565177,
+            "decision_error": 0.25,
+            "bet_agreement": 0.8731343283582089,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "D": {
+            "regret_bb": 0.1671467708333349,
+            "equity_error_pp": 12.089986211007117,
+            "decision_error": 0.1875,
+            "bet_agreement": 0.8656716417910447,
+            "different_action": 3,
+            "different_fold": 1
+          }
+        }
+      },
+      "aggressive": {
+        "spots": 188,
+        "facing_bet": 125,
+        "arms": {
+          "A": {
+            "regret_bb": 3.356658447487786,
+            "equity_error_pp": 11.991545109506506,
+            "decision_error": 0.272,
+            "bet_agreement": 0.9206349206349206,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "B": {
+            "regret_bb": 2.0225785441703885,
+            "equity_error_pp": 10.82970737227617,
+            "decision_error": 0.2,
+            "bet_agreement": 0.9523809523809523,
+            "different_action": 22,
+            "different_fold": 11
+          },
+          "C": {
+            "regret_bb": 2.898658447487786,
+            "equity_error_pp": 11.872736842894202,
+            "decision_error": 0.256,
+            "bet_agreement": 0.9206349206349206,
+            "different_action": 3,
+            "different_fold": 2
+          },
+          "D": {
+            "regret_bb": 1.9622078124630713,
+            "equity_error_pp": 10.861608208142432,
+            "decision_error": 0.208,
+            "bet_agreement": 0.9523809523809523,
+            "different_action": 19,
+            "different_fold": 8
+          }
+        }
+      },
+      "card-blind": {
+        "spots": 160,
+        "facing_bet": 50,
+        "arms": {
+          "A": {
+            "regret_bb": 3.0223081456445993,
+            "equity_error_pp": 11.738091397272091,
+            "decision_error": 0.14,
+            "bet_agreement": 0.9727272727272728,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "B": {
+            "regret_bb": 3.0223081456445993,
+            "equity_error_pp": 11.109565038561547,
+            "decision_error": 0.14,
+            "bet_agreement": 0.9636363636363636,
+            "different_action": 2,
+            "different_fold": 0
+          },
+          "C": {
+            "regret_bb": 3.0223081456445993,
+            "equity_error_pp": 11.567361022825802,
+            "decision_error": 0.14,
+            "bet_agreement": 0.9727272727272728,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "D": {
+            "regret_bb": 3.0223081456445993,
+            "equity_error_pp": 11.075365336180594,
+            "decision_error": 0.14,
+            "bet_agreement": 0.9636363636363636,
+            "different_action": 2,
+            "different_fold": 0
+          }
+        }
+      }
+    },
+    "opponents": {
+      "2": {
+        "spots": 220,
+        "facing_bet": 78,
+        "arms": {
+          "A": {
+            "regret_bb": 3.324836691441632,
+            "equity_error_pp": 16.122878913721983,
+            "decision_error": 0.3717948717948718,
+            "bet_agreement": 0.8591549295774648,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "B": {
+            "regret_bb": 0.9916378959025459,
+            "equity_error_pp": 14.673590999698035,
+            "decision_error": 0.2564102564102564,
+            "bet_agreement": 0.8732394366197183,
+            "different_action": 17,
+            "different_fold": 9
+          },
+          "C": {
+            "regret_bb": 2.2126572042621455,
+            "equity_error_pp": 15.929108338367103,
+            "decision_error": 0.3333333333333333,
+            "bet_agreement": 0.8591549295774648,
+            "different_action": 3,
+            "different_fold": 3
+          },
+          "D": {
+            "regret_bb": 0.9916378959025459,
+            "equity_error_pp": 14.676625090607125,
+            "decision_error": 0.2564102564102564,
+            "bet_agreement": 0.8732394366197183,
+            "different_action": 17,
+            "different_fold": 9
+          }
+        }
+      },
+      "3": {
+        "spots": 197,
+        "facing_bet": 77,
+        "arms": {
+          "A": {
+            "regret_bb": 2.07966152914159,
+            "equity_error_pp": 12.146341478890676,
+            "decision_error": 0.2077922077922078,
+            "bet_agreement": 0.925,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "B": {
+            "regret_bb": 2.124205399904973,
+            "equity_error_pp": 12.012744660765133,
+            "decision_error": 0.16883116883116883,
+            "bet_agreement": 0.9166666666666666,
+            "different_action": 10,
+            "different_fold": 5
+          },
+          "C": {
+            "regret_bb": 2.1388078706050044,
+            "equity_error_pp": 12.026493814741444,
+            "decision_error": 0.2077922077922078,
+            "bet_agreement": 0.925,
+            "different_action": 2,
+            "different_fold": 2
+          },
+          "D": {
+            "regret_bb": 2.0262009653151725,
+            "equity_error_pp": 11.972586031323509,
+            "decision_error": 0.18181818181818182,
+            "bet_agreement": 0.9166666666666666,
+            "different_action": 7,
+            "different_fold": 2
+          }
+        }
+      },
+      "4": {
+        "spots": 100,
+        "facing_bet": 43,
+        "arms": {
+          "A": {
+            "regret_bb": 3.7537792910899785,
+            "equity_error_pp": 9.719284105937898,
+            "decision_error": 0.23255813953488372,
+            "bet_agreement": 0.9122807017543859,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "B": {
+            "regret_bb": 2.9652110352760253,
+            "equity_error_pp": 8.980797544534395,
+            "decision_error": 0.18604651162790697,
+            "bet_agreement": 0.9122807017543859,
+            "different_action": 3,
+            "different_fold": 2
+          },
+          "C": {
+            "regret_bb": 4.233277455104666,
+            "equity_error_pp": 9.555806255060709,
+            "decision_error": 0.2558139534883721,
+            "bet_agreement": 0.9122807017543859,
+            "different_action": 2,
+            "different_fold": 1
+          },
+          "D": {
+            "regret_bb": 2.9652110352760253,
+            "equity_error_pp": 8.987405877867731,
+            "decision_error": 0.18604651162790697,
+            "bet_agreement": 0.9122807017543859,
+            "different_action": 3,
+            "different_fold": 2
+          }
+        }
+      },
+      "5": {
+        "spots": 66,
+        "facing_bet": 26,
+        "arms": {
+          "A": {
+            "regret_bb": 2.4691621652421643,
+            "equity_error_pp": 6.616834626292952,
+            "decision_error": 0.11538461538461539,
+            "bet_agreement": 0.975,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "B": {
+            "regret_bb": 2.4691621652421643,
+            "equity_error_pp": 6.244183111141443,
+            "decision_error": 0.11538461538461539,
+            "bet_agreement": 0.975,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "C": {
+            "regret_bb": 2.4691621652421643,
+            "equity_error_pp": 6.490565686899013,
+            "decision_error": 0.11538461538461539,
+            "bet_agreement": 0.975,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "D": {
+            "regret_bb": 2.4691621652421643,
+            "equity_error_pp": 6.183943212151543,
+            "decision_error": 0.11538461538461539,
+            "bet_agreement": 0.975,
+            "different_action": 0,
+            "different_fold": 0
+          }
+        }
+      },
+      "6": {
+        "spots": 57,
+        "facing_bet": 17,
+        "arms": {
+          "A": {
+            "regret_bb": 0.0,
+            "equity_error_pp": 6.2889492191613545,
+            "decision_error": 0.0,
+            "bet_agreement": 1.0,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "B": {
+            "regret_bb": 0.0,
+            "equity_error_pp": 6.6125111878084555,
+            "decision_error": 0.0,
+            "bet_agreement": 0.975,
+            "different_action": 1,
+            "different_fold": 0
+          },
+          "C": {
+            "regret_bb": 0.0,
+            "equity_error_pp": 6.2021739476492375,
+            "decision_error": 0.0,
+            "bet_agreement": 1.0,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "D": {
+            "regret_bb": 0.0,
+            "equity_error_pp": 6.5912371694291725,
+            "decision_error": 0.0,
+            "bet_agreement": 0.975,
+            "different_action": 1,
+            "different_fold": 0
+          }
+        }
+      }
+    },
+    "street": {
+      "preflop": {
+        "spots": 169,
+        "facing_bet": 71,
+        "arms": {
+          "A": {
+            "regret_bb": 0.21781334976525635,
+            "equity_error_pp": 6.575522471118661,
+            "decision_error": 0.30985915492957744,
+            "bet_agreement": 0.9693877551020408,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "B": {
+            "regret_bb": 0.17598344366196997,
+            "equity_error_pp": 6.246589969005412,
+            "decision_error": 0.28169014084507044,
+            "bet_agreement": 0.9693877551020408,
+            "different_action": 6,
+            "different_fold": 2
+          },
+          "C": {
+            "regret_bb": 0.21781334976525635,
+            "equity_error_pp": 6.575522471118661,
+            "decision_error": 0.30985915492957744,
+            "bet_agreement": 0.9693877551020408,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "D": {
+            "regret_bb": 0.17598344366196997,
+            "equity_error_pp": 6.246589969005412,
+            "decision_error": 0.28169014084507044,
+            "bet_agreement": 0.9693877551020408,
+            "different_action": 6,
+            "different_fold": 2
+          }
+        }
+      },
+      "flop": {
+        "spots": 160,
+        "facing_bet": 55,
+        "arms": {
+          "A": {
+            "regret_bb": 0.9008342065433745,
+            "equity_error_pp": 10.631102883502283,
+            "decision_error": 0.2,
+            "bet_agreement": 0.8952380952380953,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "B": {
+            "regret_bb": 0.4889849138432594,
+            "equity_error_pp": 10.027489952140357,
+            "decision_error": 0.12727272727272726,
+            "bet_agreement": 0.9047619047619048,
+            "different_action": 8,
+            "different_fold": 4
+          },
+          "C": {
+            "regret_bb": 0.988639084592155,
+            "equity_error_pp": 10.467821382096062,
+            "decision_error": 0.21818181818181817,
+            "bet_agreement": 0.8952380952380953,
+            "different_action": 1,
+            "different_fold": 1
+          },
+          "D": {
+            "regret_bb": 0.5063241599629933,
+            "equity_error_pp": 9.991857511664167,
+            "decision_error": 0.14545454545454545,
+            "bet_agreement": 0.9047619047619048,
+            "different_action": 7,
+            "different_fold": 3
+          }
+        }
+      },
+      "turn": {
+        "spots": 139,
+        "facing_bet": 55,
+        "arms": {
+          "A": {
+            "regret_bb": 2.2467508417508415,
+            "equity_error_pp": 14.598685584394055,
+            "decision_error": 0.23636363636363636,
+            "bet_agreement": 0.8809523809523809,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "B": {
+            "regret_bb": 1.9495430495430495,
+            "equity_error_pp": 13.687923969979261,
+            "decision_error": 0.16363636363636364,
+            "bet_agreement": 0.8690476190476191,
+            "different_action": 11,
+            "different_fold": 6
+          },
+          "C": {
+            "regret_bb": 2.357540315435052,
+            "equity_error_pp": 14.378137969854107,
+            "decision_error": 0.21818181818181817,
+            "bet_agreement": 0.8809523809523809,
+            "different_action": 4,
+            "different_fold": 3
+          },
+          "D": {
+            "regret_bb": 1.794997594997595,
+            "equity_error_pp": 13.615667889129657,
+            "decision_error": 0.16363636363636364,
+            "bet_agreement": 0.8690476190476191,
+            "different_action": 9,
+            "different_fold": 4
+          }
+        }
+      },
+      "river": {
+        "spots": 172,
+        "facing_bet": 60,
+        "arms": {
+          "A": {
+            "regret_bb": 7.608333333333333,
+            "equity_error_pp": 16.659971968438533,
+            "decision_error": 0.2,
+            "bet_agreement": 0.9017857142857143,
+            "different_action": 0,
+            "different_fold": 0
+          },
+          "B": {
+            "regret_bb": 4.766666666666667,
+            "equity_error_pp": 15.808814922480614,
+            "decision_error": 0.13333333333333333,
+            "bet_agreement": 0.9017857142857143,
+            "different_action": 6,
+            "different_fold": 4
+          },
+          "C": {
+            "regret_bb": 6.4,
+            "equity_error_pp": 16.432727297895898,
+            "decision_error": 0.16666666666666666,
+            "bet_agreement": 0.9017857142857143,
+            "different_action": 2,
+            "different_fold": 2
+          },
+          "D": {
+            "regret_bb": 4.766666666666667,
+            "equity_error_pp": 15.831916182170538,
+            "decision_error": 0.13333333333333333,
+            "bet_agreement": 0.9017857142857143,
+            "different_action": 6,
+            "different_fold": 4
+          }
+        }
+      }
+    },
+    "family_by_opponents": {
+      "tight": {
+        "2": {
+          "spots": 57,
+          "facing_bet": 17,
+          "arms": {
+            "A": {
+              "regret_bb": 2.96968995309752,
+              "equity_error_pp": 15.874334227040473,
+              "decision_error": 0.35294117647058826,
+              "bet_agreement": 0.825,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 0.3505934772978982,
+              "equity_error_pp": 14.64839855452586,
+              "decision_error": 0.17647058823529413,
+              "bet_agreement": 0.825,
+              "different_action": 3,
+              "different_fold": 3
+            },
+            "C": {
+              "regret_bb": 1.2343958354504616,
+              "equity_error_pp": 15.822053525286089,
+              "decision_error": 0.29411764705882354,
+              "bet_agreement": 0.825,
+              "different_action": 1,
+              "different_fold": 1
+            },
+            "D": {
+              "regret_bb": 0.3505934772978982,
+              "equity_error_pp": 14.720971653941064,
+              "decision_error": 0.17647058823529413,
+              "bet_agreement": 0.825,
+              "different_action": 3,
+              "different_fold": 3
+            }
+          }
+        },
+        "3": {
+          "spots": 42,
+          "facing_bet": 19,
+          "arms": {
+            "A": {
+              "regret_bb": 0.907573812580231,
+              "equity_error_pp": 12.601392542586138,
+              "decision_error": 0.2631578947368421,
+              "bet_agreement": 0.9565217391304348,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 0.8931001283697045,
+              "equity_error_pp": 11.580495717189311,
+              "decision_error": 0.21052631578947367,
+              "bet_agreement": 0.9565217391304348,
+              "different_action": 1,
+              "different_fold": 1
+            },
+            "C": {
+              "regret_bb": 1.1472721437740692,
+              "equity_error_pp": 12.431164367982966,
+              "decision_error": 0.2631578947368421,
+              "bet_agreement": 0.9565217391304348,
+              "different_action": 2,
+              "different_fold": 2
+            },
+            "D": {
+              "regret_bb": 0.8931001283697045,
+              "equity_error_pp": 11.5321723044909,
+              "decision_error": 0.21052631578947367,
+              "bet_agreement": 0.9565217391304348,
+              "different_action": 1,
+              "different_fold": 1
+            }
+          }
+        },
+        "4": {
+          "spots": 16,
+          "facing_bet": 5,
+          "arms": {
+            "A": {
+              "regret_bb": 0.20530019999999932,
+              "equity_error_pp": 10.229087643387281,
+              "decision_error": 0.2,
+              "bet_agreement": 0.8181818181818182,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 0.20530019999999932,
+              "equity_error_pp": 9.634983476720617,
+              "decision_error": 0.2,
+              "bet_agreement": 0.8181818181818182,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "C": {
+              "regret_bb": 4.328984410526315,
+              "equity_error_pp": 10.209743893387282,
+              "decision_error": 0.4,
+              "bet_agreement": 0.8181818181818182,
+              "different_action": 1,
+              "different_fold": 1
+            },
+            "D": {
+              "regret_bb": 0.20530019999999932,
+              "equity_error_pp": 9.755973060053952,
+              "decision_error": 0.2,
+              "bet_agreement": 0.8181818181818182,
+              "different_action": 0,
+              "different_fold": 0
+            }
+          }
+        },
+        "5": {
+          "spots": 15,
+          "facing_bet": 5,
+          "arms": {
+            "A": {
+              "regret_bb": 0.4092592592592588,
+              "equity_error_pp": 6.027882499165825,
+              "decision_error": 0.2,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 0.4092592592592588,
+              "equity_error_pp": 5.780271388054733,
+              "decision_error": 0.2,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "C": {
+              "regret_bb": 0.4092592592592588,
+              "equity_error_pp": 5.945965832499159,
+              "decision_error": 0.2,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": 0.4092592592592588,
+              "equity_error_pp": 5.867521388054725,
+              "decision_error": 0.2,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            }
+          }
+        },
+        "6": {
+          "spots": 12,
+          "facing_bet": 4,
+          "arms": {
+            "A": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 5.99886440409498,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 6.1302731342537085,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "C": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 5.951577697745773,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 6.2453822612378325,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            }
+          }
+        }
+      },
+      "loose-passive": {
+        "2": {
+          "spots": 47,
+          "facing_bet": 3,
+          "arms": {
+            "A": {
+              "regret_bb": 0.8914494444444528,
+              "equity_error_pp": 16.106100506192853,
+              "decision_error": 1.0,
+              "bet_agreement": 0.8181818181818182,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 0.8914494444444528,
+              "equity_error_pp": 16.055576190083418,
+              "decision_error": 1.0,
+              "bet_agreement": 0.8181818181818182,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "C": {
+              "regret_bb": 0.8914494444444528,
+              "equity_error_pp": 15.98264305938434,
+              "decision_error": 1.0,
+              "bet_agreement": 0.8181818181818182,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": 0.8914494444444528,
+              "equity_error_pp": 15.982491083700445,
+              "decision_error": 1.0,
+              "bet_agreement": 0.8181818181818182,
+              "different_action": 0,
+              "different_fold": 0
+            }
+          }
+        },
+        "3": {
+          "spots": 48,
+          "facing_bet": 6,
+          "arms": {
+            "A": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 12.21073623814363,
+              "decision_error": 0.0,
+              "bet_agreement": 0.8809523809523809,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 12.495340404810298,
+              "decision_error": 0.0,
+              "bet_agreement": 0.8571428571428571,
+              "different_action": 2,
+              "different_fold": 0
+            },
+            "C": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 11.911378599254741,
+              "decision_error": 0.0,
+              "bet_agreement": 0.8809523809523809,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 12.307944571476966,
+              "decision_error": 0.0,
+              "bet_agreement": 0.8571428571428571,
+              "different_action": 2,
+              "different_fold": 0
+            }
+          }
+        },
+        "4": {
+          "spots": 24,
+          "facing_bet": 5,
+          "arms": {
+            "A": {
+              "regret_bb": 0.18168699999999727,
+              "equity_error_pp": 11.450465488641465,
+              "decision_error": 0.2,
+              "bet_agreement": 0.8421052631578947,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 11.337582849752593,
+              "decision_error": 0.0,
+              "bet_agreement": 0.8421052631578947,
+              "different_action": 1,
+              "different_fold": 1
+            },
+            "C": {
+              "regret_bb": 0.18168699999999727,
+              "equity_error_pp": 11.214359859986507,
+              "decision_error": 0.2,
+              "bet_agreement": 0.8421052631578947,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 11.222888405308154,
+              "decision_error": 0.0,
+              "bet_agreement": 0.8421052631578947,
+              "different_action": 1,
+              "different_fold": 1
+            }
+          }
+        },
+        "5": {
+          "spots": 19,
+          "facing_bet": 2,
+          "arms": {
+            "A": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 7.154059915178336,
+              "decision_error": 0.0,
+              "bet_agreement": 0.9411764705882353,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 6.923643248511668,
+              "decision_error": 0.0,
+              "bet_agreement": 0.9411764705882353,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "C": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 6.816537985353775,
+              "decision_error": 0.0,
+              "bet_agreement": 0.9411764705882353,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 6.732963423950267,
+              "decision_error": 0.0,
+              "bet_agreement": 0.9411764705882353,
+              "different_action": 0,
+              "different_fold": 0
+            }
+          }
+        },
+        "6": {
+          "spots": 12,
+          "facing_bet": 0,
+          "arms": {
+            "A": {
+              "regret_bb": null,
+              "equity_error_pp": 5.038433827697757,
+              "decision_error": null,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": null,
+              "equity_error_pp": 6.207337597539026,
+              "decision_error": null,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "C": {
+              "regret_bb": null,
+              "equity_error_pp": 4.89443085150728,
+              "decision_error": null,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": null,
+              "equity_error_pp": 6.188657041983469,
+              "decision_error": null,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            }
+          }
+        }
+      },
+      "aggressive": {
+        "2": {
+          "spots": 62,
+          "facing_bet": 42,
+          "arms": {
+            "A": {
+              "regret_bb": 4.0297526897115405,
+              "equity_error_pp": 16.654802658998044,
+              "decision_error": 0.38095238095238093,
+              "bet_agreement": 0.8,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 0.7567796905816556,
+              "equity_error_pp": 13.88931609985826,
+              "decision_error": 0.23809523809523808,
+              "bet_agreement": 0.9,
+              "different_action": 13,
+              "different_fold": 6
+            },
+            "C": {
+              "regret_bb": 2.6666574516163024,
+              "equity_error_pp": 16.41073199847577,
+              "decision_error": 0.3333333333333333,
+              "bet_agreement": 0.8,
+              "different_action": 2,
+              "different_fold": 2
+            },
+            "D": {
+              "regret_bb": 0.7567796905816556,
+              "equity_error_pp": 13.932851046094816,
+              "decision_error": 0.23809523809523808,
+              "bet_agreement": 0.9,
+              "different_action": 13,
+              "different_fold": 6
+            }
+          }
+        },
+        "3": {
+          "spots": 62,
+          "facing_bet": 41,
+          "arms": {
+            "A": {
+              "regret_bb": 0.7000780353955979,
+              "equity_error_pp": 10.625702596380794,
+              "decision_error": 0.1951219512195122,
+              "bet_agreement": 0.9523809523809523,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 0.7904409146341465,
+              "equity_error_pp": 10.906041469971136,
+              "decision_error": 0.14634146341463414,
+              "bet_agreement": 0.9523809523809523,
+              "different_action": 7,
+              "different_fold": 4
+            },
+            "C": {
+              "regret_bb": 0.7000780353955979,
+              "equity_error_pp": 10.587799534487273,
+              "decision_error": 0.1951219512195122,
+              "bet_agreement": 0.9523809523809523,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": 0.6063838057703747,
+              "equity_error_pp": 10.895725609756086,
+              "decision_error": 0.17073170731707318,
+              "bet_agreement": 0.9523809523809523,
+              "different_action": 4,
+              "different_fold": 1
+            }
+          }
+        },
+        "4": {
+          "spots": 34,
+          "facing_bet": 23,
+          "arms": {
+            "A": {
+              "regret_bb": 6.9338075442116995,
+              "equity_error_pp": 10.711470407636707,
+              "decision_error": 0.34782608695652173,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 5.499024935516046,
+              "equity_error_pp": 9.262602270381814,
+              "decision_error": 0.30434782608695654,
+              "bet_agreement": 1.0,
+              "different_action": 2,
+              "different_fold": 1
+            },
+            "C": {
+              "regret_bb": 6.9338075442116995,
+              "equity_error_pp": 10.607345407636707,
+              "decision_error": 0.34782608695652173,
+              "bet_agreement": 1.0,
+              "different_action": 1,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": 5.499024935516046,
+              "equity_error_pp": 9.336116976264165,
+              "decision_error": 0.30434782608695654,
+              "bet_agreement": 1.0,
+              "different_action": 2,
+              "different_fold": 1
+            }
+          }
+        },
+        "5": {
+          "spots": 18,
+          "facing_bet": 13,
+          "arms": {
+            "A": {
+              "regret_bb": 4.780916923076921,
+              "equity_error_pp": 7.249113863863842,
+              "decision_error": 0.15384615384615385,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 4.780916923076921,
+              "equity_error_pp": 6.479993493493476,
+              "decision_error": 0.15384615384615385,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "C": {
+              "regret_bb": 4.780916923076921,
+              "equity_error_pp": 7.189576826826805,
+              "decision_error": 0.15384615384615385,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": 4.780916923076921,
+              "equity_error_pp": 6.5101092342342195,
+              "decision_error": 0.15384615384615385,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            }
+          }
+        },
+        "6": {
+          "spots": 12,
+          "facing_bet": 6,
+          "arms": {
+            "A": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 5.6954259453781555,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 5.592038048552761,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "C": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 5.675287056489268,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 5.6667205882353,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            }
+          }
+        }
+      },
+      "card-blind": {
+        "2": {
+          "spots": 54,
+          "facing_bet": 16,
+          "arms": {
+            "A": {
+              "regret_bb": 2.3080357142857144,
+              "equity_error_pp": 15.789107804233085,
+              "decision_error": 0.25,
+              "bet_agreement": 0.9736842105263158,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 2.3080357142857144,
+              "equity_error_pp": 14.397807837045569,
+              "decision_error": 0.25,
+              "bet_agreement": 0.9736842105263158,
+              "different_action": 1,
+              "different_fold": 0
+            },
+            "C": {
+              "regret_bb": 2.3080357142857144,
+              "equity_error_pp": 15.442540292646193,
+              "decision_error": 0.25,
+              "bet_agreement": 0.9736842105263158,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": 2.3080357142857144,
+              "equity_error_pp": 14.347190553094949,
+              "decision_error": 0.25,
+              "bet_agreement": 0.9736842105263158,
+              "different_action": 1,
+              "different_fold": 0
+            }
+          }
+        },
+        "3": {
+          "spots": 45,
+          "facing_bet": 11,
+          "arms": {
+            "A": {
+              "regret_bb": 10.380621441241685,
+              "equity_error_pp": 13.748041869918698,
+              "decision_error": 0.2727272727272727,
+              "bet_agreement": 0.9411764705882353,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 10.380621441241685,
+              "equity_error_pp": 13.426199277326113,
+              "decision_error": 0.2727272727272727,
+              "bet_agreement": 0.9411764705882353,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "C": {
+              "regret_bb": 10.380621441241685,
+              "equity_error_pp": 13.7537918699187,
+              "decision_error": 0.2727272727272727,
+              "bet_agreement": 0.9411764705882353,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": 10.380621441241685,
+              "equity_error_pp": 13.509597425474258,
+              "decision_error": 0.2727272727272727,
+              "bet_agreement": 0.9411764705882353,
+              "different_action": 0,
+              "different_fold": 0
+            }
+          }
+        },
+        "4": {
+          "spots": 26,
+          "facing_bet": 10,
+          "arms": {
+            "A": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 6.510070873559621,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 6.034213586110227,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "C": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 6.2473208735596195,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 5.994912304058946,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            }
+          }
+        },
+        "5": {
+          "spots": 14,
+          "facing_bet": 6,
+          "arms": {
+            "A": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 5.705832850707852,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 5.5159221364221365,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "C": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 5.732945945945948,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 5.358511422136424,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            }
+          }
+        },
+        "6": {
+          "spots": 21,
+          "facing_bet": 7,
+          "arms": {
+            "A": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 7.508448350768878,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "B": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 7.702731063854094,
+              "decision_error": 0.0,
+              "bet_agreement": 0.9285714285714286,
+              "different_action": 1,
+              "different_fold": 0
+            },
+            "C": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 7.393731797480892,
+              "decision_error": 0.0,
+              "bet_agreement": 1.0,
+              "different_action": 0,
+              "different_fold": 0
+            },
+            "D": {
+              "regret_bb": 0.0,
+              "equity_error_pp": 7.547209521903984,
+              "decision_error": 0.0,
+              "bet_agreement": 0.9285714285714286,
+              "different_action": 1,
+              "different_fold": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "worst_spots": {
+    "A": [
+      {
+        "seed": 541,
+        "street": "river",
+        "hero": [
+          "Td",
+          "7d"
+        ],
+        "board": [
+          "7s",
+          "9h",
+          "3h",
+          "2c",
+          "Jh"
+        ],
+        "hand_type": "Pair",
+        "family": "card-blind",
+        "opponents": 3,
+        "pot": 227,
+        "to_call": 119,
+        "truth": 1.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.2201416666666667,
+          "action": "fold"
+        },
+        "baseline_advice": {
+          "equity": 0.2201416666666667,
+          "action": "fold"
+        },
+        "regret_bb": 113.5
+      },
+      {
+        "seed": 236,
+        "street": "river",
+        "hero": [
+          "As",
+          "Jh"
+        ],
+        "board": [
+          "6c",
+          "Js",
+          "4d",
+          "Ad",
+          "Ks"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 4,
+        "pot": 375,
+        "to_call": 155,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.8671416666666666,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.8671416666666666,
+          "action": "raise"
+        },
+        "regret_bb": 77.5
+      },
+      {
+        "seed": 499,
+        "street": "river",
+        "hero": [
+          "6h",
+          "Td"
+        ],
+        "board": [
+          "3c",
+          "Qc",
+          "Kd",
+          "6s",
+          "3s"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 2,
+        "pot": 337,
+        "to_call": 130,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.35064166666666646,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.35064166666666646,
+          "action": "call"
+        },
+        "regret_bb": 65.0
+      },
+      {
+        "seed": 93,
+        "street": "river",
+        "hero": [
+          "4c",
+          "8h"
+        ],
+        "board": [
+          "3c",
+          "4d",
+          "Jh",
+          "2d",
+          "Jc"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 5,
+        "pot": 579,
+        "to_call": 123,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.265925,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.265925,
+          "action": "call"
+        },
+        "regret_bb": 61.5
+      },
+      {
+        "seed": 355,
+        "street": "river",
+        "hero": [
+          "4h",
+          "Tc"
+        ],
+        "board": [
+          "Jd",
+          "Td",
+          "3d",
+          "Ac",
+          "5h"
+        ],
+        "hand_type": "Pair",
+        "family": "aggressive",
+        "opponents": 2,
+        "pot": 164,
+        "to_call": 86,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.3427333333333333,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.3427333333333333,
+          "action": "call"
+        },
+        "regret_bb": 43.0
+      },
+      {
+        "seed": 307,
+        "street": "turn",
+        "hero": [
+          "2h",
+          "Qc"
+        ],
+        "board": [
+          "8s",
+          "Qs",
+          "5h",
+          "Jh"
+        ],
+        "hand_type": "Pair",
+        "family": "aggressive",
+        "opponents": 4,
+        "pot": 232,
+        "to_call": 82,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.3678083333333331,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.3678083333333331,
+          "action": "raise"
+        },
+        "regret_bb": 41.0
+      },
+      {
+        "seed": 506,
+        "street": "river",
+        "hero": [
+          "Ad",
+          "5c"
+        ],
+        "board": [
+          "Ah",
+          "Th",
+          "Ks",
+          "4c",
+          "Qd"
+        ],
+        "hand_type": "Pair",
+        "family": "aggressive",
+        "opponents": 4,
+        "pot": 256,
+        "to_call": 66,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.22533333333333344,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.22533333333333344,
+          "action": "call"
+        },
+        "regret_bb": 33.0
+      },
+      {
+        "seed": 522,
+        "street": "river",
+        "hero": [
+          "Kd",
+          "3h"
+        ],
+        "board": [
+          "Td",
+          "Th",
+          "5s",
+          "Qd",
+          "4s"
+        ],
+        "hand_type": "Pair",
+        "family": "tight",
+        "opponents": 2,
+        "pot": 479,
+        "to_call": 59,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.09929999999999999,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.09929999999999999,
+          "action": "call"
+        },
+        "regret_bb": 29.5
+      },
+      {
+        "seed": 287,
+        "street": "turn",
+        "hero": [
+          "8d",
+          "Jc"
+        ],
+        "board": [
+          "Js",
+          "Ts",
+          "5d",
+          "2h"
+        ],
+        "hand_type": "Pair",
+        "family": "aggressive",
+        "opponents": 3,
+        "pot": 92,
+        "to_call": 48,
+        "truth": 0.075,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.5293166666666667,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.5293166666666667,
+          "action": "raise"
+        },
+        "regret_bb": 18.75
+      },
+      {
+        "seed": 535,
+        "street": "river",
+        "hero": [
+          "4h",
+          "3c"
+        ],
+        "board": [
+          "5d",
+          "3d",
+          "4d",
+          "9h",
+          "Tc"
+        ],
+        "hand_type": "Two Pair",
+        "family": "card-blind",
+        "opponents": 2,
+        "pot": 57,
+        "to_call": 30,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.689225,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.689225,
+          "action": "raise"
+        },
+        "regret_bb": 15.0
+      },
+      {
+        "seed": 505,
+        "street": "turn",
+        "hero": [
+          "Ks",
+          "9d"
+        ],
+        "board": [
+          "6d",
+          "Td",
+          "As",
+          "Qh"
+        ],
+        "hand_type": "High Card",
+        "family": "aggressive",
+        "opponents": 2,
+        "pot": 93,
+        "to_call": 33,
+        "truth": 0.03571428571428571,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.24320833333333344,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.24320833333333344,
+          "action": "call"
+        },
+        "regret_bb": 14.25
+      },
+      {
+        "seed": 284,
+        "street": "turn",
+        "hero": [
+          "9h",
+          "6c"
+        ],
+        "board": [
+          "Ts",
+          "4h",
+          "9d",
+          "4s"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 2,
+        "pot": 105,
+        "to_call": 27,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.4481416666666667,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.4481416666666667,
+          "action": "raise"
+        },
+        "regret_bb": 13.5
+      }
+    ],
+    "B": [
+      {
+        "seed": 541,
+        "street": "river",
+        "hero": [
+          "Td",
+          "7d"
+        ],
+        "board": [
+          "7s",
+          "9h",
+          "3h",
+          "2c",
+          "Jh"
+        ],
+        "hand_type": "Pair",
+        "family": "card-blind",
+        "opponents": 3,
+        "pot": 227,
+        "to_call": 119,
+        "truth": 1.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.06374166666666667,
+          "action": "fold"
+        },
+        "baseline_advice": {
+          "equity": 0.2201416666666667,
+          "action": "fold"
+        },
+        "regret_bb": 113.5
+      },
+      {
+        "seed": 236,
+        "street": "river",
+        "hero": [
+          "As",
+          "Jh"
+        ],
+        "board": [
+          "6c",
+          "Js",
+          "4d",
+          "Ad",
+          "Ks"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 4,
+        "pot": 375,
+        "to_call": 155,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.7805416666666667,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.8671416666666666,
+          "action": "raise"
+        },
+        "regret_bb": 77.5
+      },
+      {
+        "seed": 93,
+        "street": "river",
+        "hero": [
+          "4c",
+          "8h"
+        ],
+        "board": [
+          "3c",
+          "4d",
+          "Jh",
+          "2d",
+          "Jc"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 5,
+        "pot": 579,
+        "to_call": 123,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.190525,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.265925,
+          "action": "call"
+        },
+        "regret_bb": 61.5
+      },
+      {
+        "seed": 307,
+        "street": "turn",
+        "hero": [
+          "2h",
+          "Qc"
+        ],
+        "board": [
+          "8s",
+          "Qs",
+          "5h",
+          "Jh"
+        ],
+        "hand_type": "Pair",
+        "family": "aggressive",
+        "opponents": 4,
+        "pot": 232,
+        "to_call": 82,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.27290833333333325,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.3678083333333331,
+          "action": "raise"
+        },
+        "regret_bb": 41.0
+      },
+      {
+        "seed": 287,
+        "street": "turn",
+        "hero": [
+          "8d",
+          "Jc"
+        ],
+        "board": [
+          "Js",
+          "Ts",
+          "5d",
+          "2h"
+        ],
+        "hand_type": "Pair",
+        "family": "aggressive",
+        "opponents": 3,
+        "pot": 92,
+        "to_call": 48,
+        "truth": 0.075,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.4152333333333333,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.5293166666666667,
+          "action": "raise"
+        },
+        "regret_bb": 18.75
+      },
+      {
+        "seed": 535,
+        "street": "river",
+        "hero": [
+          "4h",
+          "3c"
+        ],
+        "board": [
+          "5d",
+          "3d",
+          "4d",
+          "9h",
+          "Tc"
+        ],
+        "hand_type": "Two Pair",
+        "family": "card-blind",
+        "opponents": 2,
+        "pot": 57,
+        "to_call": 30,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.508575,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.689225,
+          "action": "raise"
+        },
+        "regret_bb": 15.0
+      },
+      {
+        "seed": 284,
+        "street": "turn",
+        "hero": [
+          "9h",
+          "6c"
+        ],
+        "board": [
+          "Ts",
+          "4h",
+          "9d",
+          "4s"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 2,
+        "pot": 105,
+        "to_call": 27,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.2979583333333333,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.4481416666666667,
+          "action": "raise"
+        },
+        "regret_bb": 13.5
+      },
+      {
+        "seed": 201,
+        "street": "turn",
+        "hero": [
+          "Ah",
+          "6d"
+        ],
+        "board": [
+          "7s",
+          "As",
+          "Ks",
+          "Kc"
+        ],
+        "hand_type": "Two Pair",
+        "family": "card-blind",
+        "opponents": 2,
+        "pot": 57,
+        "to_call": 30,
+        "truth": 0.047619047619047616,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.4663833333333333,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.5649666666666668,
+          "action": "raise"
+        },
+        "regret_bb": 12.928571428571429
+      },
+      {
+        "seed": 271,
+        "street": "turn",
+        "hero": [
+          "Th",
+          "Tc"
+        ],
+        "board": [
+          "Qd",
+          "9d",
+          "3d",
+          "3s"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 3,
+        "pot": 70,
+        "to_call": 30,
+        "truth": 0.55,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.272875,
+          "action": "fold"
+        },
+        "baseline_advice": {
+          "equity": 0.30175,
+          "action": "call"
+        },
+        "regret_bb": 12.500000000000004
+      },
+      {
+        "seed": 551,
+        "street": "flop",
+        "hero": [
+          "7c",
+          "8d"
+        ],
+        "board": [
+          "8h",
+          "As",
+          "Th"
+        ],
+        "hand_type": "Pair",
+        "family": "tight",
+        "opponents": 3,
+        "pot": 56,
+        "to_call": 24,
+        "truth": 0.501219512195122,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.19520416666666673,
+          "action": "fold"
+        },
+        "baseline_advice": {
+          "equity": 0.2757583333333333,
+          "action": "fold"
+        },
+        "regret_bb": 8.048780487804876
+      },
+      {
+        "seed": 72,
+        "street": "flop",
+        "hero": [
+          "6c",
+          "Kc"
+        ],
+        "board": [
+          "Kh",
+          "Qc",
+          "Jd"
+        ],
+        "hand_type": "Pair",
+        "family": "aggressive",
+        "opponents": 2,
+        "pot": 38,
+        "to_call": 20,
+        "truth": 0.07308970099667776,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.4206083333333313,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.5962000000000032,
+          "action": "raise"
+        },
+        "regret_bb": 7.880398671096344
+      },
+      {
+        "seed": 305,
+        "street": "river",
+        "hero": [
+          "Kh",
+          "Ah"
+        ],
+        "board": [
+          "Kc",
+          "Jc",
+          "4d",
+          "4c",
+          "9d"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 2,
+        "pot": 42,
+        "to_call": 15,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.6547166666666666,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.6770416666666667,
+          "action": "raise"
+        },
+        "regret_bb": 7.5
+      }
+    ],
+    "C": [
+      {
+        "seed": 541,
+        "street": "river",
+        "hero": [
+          "Td",
+          "7d"
+        ],
+        "board": [
+          "7s",
+          "9h",
+          "3h",
+          "2c",
+          "Jh"
+        ],
+        "hand_type": "Pair",
+        "family": "card-blind",
+        "opponents": 3,
+        "pot": 227,
+        "to_call": 119,
+        "truth": 1.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.208375,
+          "action": "fold"
+        },
+        "baseline_advice": {
+          "equity": 0.2201416666666667,
+          "action": "fold"
+        },
+        "regret_bb": 113.5
+      },
+      {
+        "seed": 236,
+        "street": "river",
+        "hero": [
+          "As",
+          "Jh"
+        ],
+        "board": [
+          "6c",
+          "Js",
+          "4d",
+          "Ad",
+          "Ks"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 4,
+        "pot": 375,
+        "to_call": 155,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.86565,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.8671416666666666,
+          "action": "raise"
+        },
+        "regret_bb": 77.5
+      },
+      {
+        "seed": 499,
+        "street": "river",
+        "hero": [
+          "6h",
+          "Td"
+        ],
+        "board": [
+          "3c",
+          "Qc",
+          "Kd",
+          "6s",
+          "3s"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 2,
+        "pot": 337,
+        "to_call": 130,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.34687499999999993,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.35064166666666646,
+          "action": "call"
+        },
+        "regret_bb": 65.0
+      },
+      {
+        "seed": 93,
+        "street": "river",
+        "hero": [
+          "4c",
+          "8h"
+        ],
+        "board": [
+          "3c",
+          "4d",
+          "Jh",
+          "2d",
+          "Jc"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 5,
+        "pot": 579,
+        "to_call": 123,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.253575,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.265925,
+          "action": "call"
+        },
+        "regret_bb": 61.5
+      },
+      {
+        "seed": 307,
+        "street": "turn",
+        "hero": [
+          "2h",
+          "Qc"
+        ],
+        "board": [
+          "8s",
+          "Qs",
+          "5h",
+          "Jh"
+        ],
+        "hand_type": "Pair",
+        "family": "aggressive",
+        "opponents": 4,
+        "pot": 232,
+        "to_call": 82,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.3560083333333331,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.3678083333333331,
+          "action": "raise"
+        },
+        "regret_bb": 41.0
+      },
+      {
+        "seed": 506,
+        "street": "river",
+        "hero": [
+          "Ad",
+          "5c"
+        ],
+        "board": [
+          "Ah",
+          "Th",
+          "Ks",
+          "4c",
+          "Qd"
+        ],
+        "hand_type": "Pair",
+        "family": "aggressive",
+        "opponents": 4,
+        "pot": 256,
+        "to_call": 66,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.20569166666666705,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.22533333333333344,
+          "action": "call"
+        },
+        "regret_bb": 33.0
+      },
+      {
+        "seed": 599,
+        "street": "turn",
+        "hero": [
+          "4s",
+          "6s"
+        ],
+        "board": [
+          "3d",
+          "2c",
+          "4c",
+          "3c"
+        ],
+        "hand_type": "Two Pair",
+        "family": "tight",
+        "opponents": 4,
+        "pot": 439,
+        "to_call": 114,
+        "truth": 0.13157894736842105,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.19214583333333365,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.18140000000000023,
+          "action": "fold"
+        },
+        "regret_bb": 20.618421052631582
+      },
+      {
+        "seed": 287,
+        "street": "turn",
+        "hero": [
+          "8d",
+          "Jc"
+        ],
+        "board": [
+          "Js",
+          "Ts",
+          "5d",
+          "2h"
+        ],
+        "hand_type": "Pair",
+        "family": "aggressive",
+        "opponents": 3,
+        "pot": 92,
+        "to_call": 48,
+        "truth": 0.075,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.5301833333333333,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.5293166666666667,
+          "action": "raise"
+        },
+        "regret_bb": 18.75
+      },
+      {
+        "seed": 535,
+        "street": "river",
+        "hero": [
+          "4h",
+          "3c"
+        ],
+        "board": [
+          "5d",
+          "3d",
+          "4d",
+          "9h",
+          "Tc"
+        ],
+        "hand_type": "Two Pair",
+        "family": "card-blind",
+        "opponents": 2,
+        "pot": 57,
+        "to_call": 30,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.707875,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.689225,
+          "action": "raise"
+        },
+        "regret_bb": 15.0
+      },
+      {
+        "seed": 284,
+        "street": "turn",
+        "hero": [
+          "9h",
+          "6c"
+        ],
+        "board": [
+          "Ts",
+          "4h",
+          "9d",
+          "4s"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 2,
+        "pot": 105,
+        "to_call": 27,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.4494333333333333,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.4481416666666667,
+          "action": "raise"
+        },
+        "regret_bb": 13.5
+      },
+      {
+        "seed": 201,
+        "street": "turn",
+        "hero": [
+          "Ah",
+          "6d"
+        ],
+        "board": [
+          "7s",
+          "As",
+          "Ks",
+          "Kc"
+        ],
+        "hand_type": "Two Pair",
+        "family": "card-blind",
+        "opponents": 2,
+        "pot": 57,
+        "to_call": 30,
+        "truth": 0.047619047619047616,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.5496166666666668,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.5649666666666668,
+          "action": "raise"
+        },
+        "regret_bb": 12.928571428571429
+      },
+      {
+        "seed": 87,
+        "street": "flop",
+        "hero": [
+          "As",
+          "7h"
+        ],
+        "board": [
+          "Qh",
+          "Td",
+          "Kh"
+        ],
+        "hand_type": "High Card",
+        "family": "tight",
+        "opponents": 2,
+        "pot": 52,
+        "to_call": 22,
+        "truth": 0.053709856035437445,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.30554166666666605,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.3258333333333321,
+          "action": "call"
+        },
+        "regret_bb": 9.012735326688814
+      }
+    ],
+    "D": [
+      {
+        "seed": 541,
+        "street": "river",
+        "hero": [
+          "Td",
+          "7d"
+        ],
+        "board": [
+          "7s",
+          "9h",
+          "3h",
+          "2c",
+          "Jh"
+        ],
+        "hand_type": "Pair",
+        "family": "card-blind",
+        "opponents": 3,
+        "pot": 227,
+        "to_call": 119,
+        "truth": 1.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.06104166666666666,
+          "action": "fold"
+        },
+        "baseline_advice": {
+          "equity": 0.2201416666666667,
+          "action": "fold"
+        },
+        "regret_bb": 113.5
+      },
+      {
+        "seed": 236,
+        "street": "river",
+        "hero": [
+          "As",
+          "Jh"
+        ],
+        "board": [
+          "6c",
+          "Js",
+          "4d",
+          "Ad",
+          "Ks"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 4,
+        "pot": 375,
+        "to_call": 155,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.7905916666666667,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.8671416666666666,
+          "action": "raise"
+        },
+        "regret_bb": 77.5
+      },
+      {
+        "seed": 93,
+        "street": "river",
+        "hero": [
+          "4c",
+          "8h"
+        ],
+        "board": [
+          "3c",
+          "4d",
+          "Jh",
+          "2d",
+          "Jc"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 5,
+        "pot": 579,
+        "to_call": 123,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.178175,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.265925,
+          "action": "call"
+        },
+        "regret_bb": 61.5
+      },
+      {
+        "seed": 307,
+        "street": "turn",
+        "hero": [
+          "2h",
+          "Qc"
+        ],
+        "board": [
+          "8s",
+          "Qs",
+          "5h",
+          "Jh"
+        ],
+        "hand_type": "Pair",
+        "family": "aggressive",
+        "opponents": 4,
+        "pot": 232,
+        "to_call": 82,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.2731999999999999,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.3678083333333331,
+          "action": "raise"
+        },
+        "regret_bb": 41.0
+      },
+      {
+        "seed": 287,
+        "street": "turn",
+        "hero": [
+          "8d",
+          "Jc"
+        ],
+        "board": [
+          "Js",
+          "Ts",
+          "5d",
+          "2h"
+        ],
+        "hand_type": "Pair",
+        "family": "aggressive",
+        "opponents": 3,
+        "pot": 92,
+        "to_call": 48,
+        "truth": 0.075,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.4132166666666666,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.5293166666666667,
+          "action": "raise"
+        },
+        "regret_bb": 18.75
+      },
+      {
+        "seed": 535,
+        "street": "river",
+        "hero": [
+          "4h",
+          "3c"
+        ],
+        "board": [
+          "5d",
+          "3d",
+          "4d",
+          "9h",
+          "Tc"
+        ],
+        "hand_type": "Two Pair",
+        "family": "card-blind",
+        "opponents": 2,
+        "pot": 57,
+        "to_call": 30,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.5215,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.689225,
+          "action": "raise"
+        },
+        "regret_bb": 15.0
+      },
+      {
+        "seed": 284,
+        "street": "turn",
+        "hero": [
+          "9h",
+          "6c"
+        ],
+        "board": [
+          "Ts",
+          "4h",
+          "9d",
+          "4s"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 2,
+        "pot": 105,
+        "to_call": 27,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.29960000000000003,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.4481416666666667,
+          "action": "raise"
+        },
+        "regret_bb": 13.5
+      },
+      {
+        "seed": 201,
+        "street": "turn",
+        "hero": [
+          "Ah",
+          "6d"
+        ],
+        "board": [
+          "7s",
+          "As",
+          "Ks",
+          "Kc"
+        ],
+        "hand_type": "Two Pair",
+        "family": "card-blind",
+        "opponents": 2,
+        "pot": 57,
+        "to_call": 30,
+        "truth": 0.047619047619047616,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.45815833333333295,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.5649666666666668,
+          "action": "raise"
+        },
+        "regret_bb": 12.928571428571429
+      },
+      {
+        "seed": 551,
+        "street": "flop",
+        "hero": [
+          "7c",
+          "8d"
+        ],
+        "board": [
+          "8h",
+          "As",
+          "Th"
+        ],
+        "hand_type": "Pair",
+        "family": "tight",
+        "opponents": 3,
+        "pot": 56,
+        "to_call": 24,
+        "truth": 0.501219512195122,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.19734166666666678,
+          "action": "fold"
+        },
+        "baseline_advice": {
+          "equity": 0.2757583333333333,
+          "action": "fold"
+        },
+        "regret_bb": 8.048780487804876
+      },
+      {
+        "seed": 72,
+        "street": "flop",
+        "hero": [
+          "6c",
+          "Kc"
+        ],
+        "board": [
+          "Kh",
+          "Qc",
+          "Jd"
+        ],
+        "hand_type": "Pair",
+        "family": "aggressive",
+        "opponents": 2,
+        "pot": 38,
+        "to_call": 20,
+        "truth": 0.07308970099667776,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.4180749999999978,
+          "action": "call"
+        },
+        "baseline_advice": {
+          "equity": 0.5962000000000032,
+          "action": "raise"
+        },
+        "regret_bb": 7.880398671096344
+      },
+      {
+        "seed": 305,
+        "street": "river",
+        "hero": [
+          "Kh",
+          "Ah"
+        ],
+        "board": [
+          "Kc",
+          "Jc",
+          "4d",
+          "4c",
+          "9d"
+        ],
+        "hand_type": "Two Pair",
+        "family": "aggressive",
+        "opponents": 2,
+        "pot": 42,
+        "to_call": 15,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.662725,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.6770416666666667,
+          "action": "raise"
+        },
+        "regret_bb": 7.5
+      },
+      {
+        "seed": 335,
+        "street": "river",
+        "hero": [
+          "As",
+          "Qs"
+        ],
+        "board": [
+          "Qd",
+          "Kc",
+          "2h",
+          "4d",
+          "9c"
+        ],
+        "hand_type": "Pair",
+        "family": "card-blind",
+        "opponents": 2,
+        "pot": 42,
+        "to_call": 15,
+        "truth": 0.0,
+        "truth_bound": 0.0,
+        "advice": {
+          "equity": 0.4059,
+          "action": "raise"
+        },
+        "baseline_advice": {
+          "equity": 0.620025,
+          "action": "raise"
+        },
+        "regret_bb": 7.5
+      }
+    ]
+  },
+  "holdout_size_at_dev_facing_rate_minus_3se": 18803
+}

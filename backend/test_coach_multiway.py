@@ -112,15 +112,16 @@ def test_action_ranges_use_only_the_board_visible_at_each_action(monkeypatch):
 
 def test_multiway_action_api_flag_and_validation(store, monkeypatch):
     monkeypatch.delenv("POKER_COACH_MULTIWAY_RANGES", raising=False)
+    monkeypatch.delenv("POKER_COACH_MULTIWAY_IMPLICIT", raising=False)
     client = TestClient(main.app)
     path = "/api/coach/multiway"
     request = {"hero_cards": ["As", "Kd"], "opponents": 3, "pot": 150}
     action = {"seat": 2, "action": "call", "street": "preflop"}
-    assert client.get(path + "/settings").json() == {"opponent_actions": False}
+    assert client.get(path + "/settings").json() == {"opponent_actions": False, "implicit_range": False}
     assert client.post(path, json={**request, "actions": [action]}).status_code == 422
     assert "opponent_ranges" not in client.post(path, json=request).json()
     monkeypatch.setenv("POKER_COACH_MULTIWAY_RANGES", "1")
-    assert client.get(path + "/settings").json() == {"opponent_actions": True}
+    assert client.get(path + "/settings").json() == {"opponent_actions": True, "implicit_range": False}
     assert client.post(path, json={**request, "actions": [{**action, "street": "turn"}]}).status_code == 422
     assert client.post(path, json={**request, "actions": [{**action, "seat": 4}]}).status_code == 422
     assert client.post(path, json={**request, "board": ["2h", "3d", "4c"],

@@ -1,0 +1,415 @@
+{
+  "spots": 19000,
+  "facing": 7646,
+  "uncertain": 24,
+  "arms": {
+    "A": {
+      "regret_total_bb": 19767.167978283756,
+      "folds_wrong": 157,
+      "wrong_fold_bb": 1111.0136216252997,
+      "continues_wrong": 1600,
+      "wrong_continue_bb": 18656.15435665846,
+      "less_regret_than_baseline": 0,
+      "more_regret_than_baseline": 0,
+      "saved_regret_bb": -0.0,
+      "added_regret_bb": 0.0,
+      "by_family": [
+        {
+          "group": "aggressive",
+          "count": 815,
+          "sum_bb": 13292.416358791708
+        },
+        {
+          "group": "tight",
+          "count": 443,
+          "sum_bb": 3543.72165654738
+        },
+        {
+          "group": "card-blind",
+          "count": 357,
+          "sum_bb": 2352.082804937272
+        },
+        {
+          "group": "loose-passive",
+          "count": 142,
+          "sum_bb": 578.9471580074032
+        }
+      ],
+      "by_street": [
+        {
+          "group": "river",
+          "count": 445,
+          "sum_bb": 11950.333333333332
+        },
+        {
+          "group": "turn",
+          "count": 423,
+          "sum_bb": 6057.236696520715
+        },
+        {
+          "group": "flop",
+          "count": 365,
+          "sum_bb": 1361.0547167630484
+        },
+        {
+          "group": "preflop",
+          "count": 524,
+          "sum_bb": 398.5432316666619
+        }
+      ],
+      "by_hand_type": [
+        {
+          "group": "Pair",
+          "count": 665,
+          "sum_bb": 9278.804319307766
+        },
+        {
+          "group": "Two Pair",
+          "count": 310,
+          "sum_bb": 6848.779720872484
+        },
+        {
+          "group": "Trips",
+          "count": 51,
+          "sum_bb": 1079.7376813076087
+        },
+        {
+          "group": "Flush",
+          "count": 31,
+          "sum_bb": 730.8571428571429
+        },
+        {
+          "group": "Straight",
+          "count": 19,
+          "sum_bb": 575.6
+        },
+        {
+          "group": "High Card",
+          "count": 140,
+          "sum_bb": 444.66334258955783
+        },
+        {
+          "group": "Full House",
+          "count": 17,
+          "sum_bb": 410.1825396825397
+        },
+        {
+          "group": "preflop unpaired",
+          "count": 493,
+          "sum_bb": 371.27319983332853
+        },
+        {
+          "group": "preflop pair",
+          "count": 31,
+          "sum_bb": 27.270031833333178
+        }
+      ]
+    },
+    "B": {
+      "regret_total_bb": 15082.715348858223,
+      "folds_wrong": 228,
+      "wrong_fold_bb": 2696.4067299184344,
+      "continues_wrong": 1118,
+      "wrong_continue_bb": 12386.308618939787,
+      "less_regret_than_baseline": 499,
+      "more_regret_than_baseline": 88,
+      "saved_regret_bb": 6609.765827577463,
+      "added_regret_bb": 1925.3131981519284,
+      "by_family": [
+        {
+          "group": "aggressive",
+          "count": 607,
+          "sum_bb": 10055.279631637537
+        },
+        {
+          "group": "tight",
+          "count": 335,
+          "sum_bb": 2631.8602837608737
+        },
+        {
+          "group": "card-blind",
+          "count": 294,
+          "sum_bb": 1956.705067432297
+        },
+        {
+          "group": "loose-passive",
+          "count": 110,
+          "sum_bb": 438.87036602751397
+        }
+      ],
+      "by_street": [
+        {
+          "group": "river",
+          "count": 361,
+          "sum_bb": 9984.583333333332
+        },
+        {
+          "group": "turn",
+          "count": 315,
+          "sum_bb": 3907.701161604993
+        },
+        {
+          "group": "flop",
+          "count": 285,
+          "sum_bb": 924.8426710151371
+        },
+        {
+          "group": "preflop",
+          "count": 385,
+          "sum_bb": 265.58818290475864
+        }
+      ],
+      "by_hand_type": [
+        {
+          "group": "Pair",
+          "count": 473,
+          "sum_bb": 6079.517844111993
+        },
+        {
+          "group": "Two Pair",
+          "count": 272,
+          "sum_bb": 5767.477236058898
+        },
+        {
+          "group": "Trips",
+          "count": 47,
+          "sum_bb": 1015.0676505159388
+        },
+        {
+          "group": "Flush",
+          "count": 29,
+          "sum_bb": 634.3571428571429
+        },
+        {
+          "group": "Straight",
+          "count": 18,
+          "sum_bb": 559.1
+        },
+        {
+          "group": "Full House",
+          "count": 18,
+          "sum_bb": 414.6825396825397
+        },
+        {
+          "group": "High Card",
+          "count": 104,
+          "sum_bb": 346.9247527269552
+        },
+        {
+          "group": "preflop unpaired",
+          "count": 358,
+          "sum_bb": 241.6594147380922
+        },
+        {
+          "group": "preflop pair",
+          "count": 27,
+          "sum_bb": 23.928768166666543
+        }
+      ]
+    },
+    "C": {
+      "regret_total_bb": 19390.278812805504,
+      "folds_wrong": 151,
+      "wrong_fold_bb": 1081.2288054404146,
+      "continues_wrong": 1565,
+      "wrong_continue_bb": 18309.05000736509,
+      "less_regret_than_baseline": 58,
+      "more_regret_than_baseline": 17,
+      "saved_regret_bb": 622.1788416876731,
+      "added_regret_bb": 245.2896762094225,
+      "by_family": [
+        {
+          "group": "aggressive",
+          "count": 797,
+          "sum_bb": 12884.383013811148
+        },
+        {
+          "group": "tight",
+          "count": 433,
+          "sum_bb": 3577.9505520820694
+        },
+        {
+          "group": "card-blind",
+          "count": 347,
+          "sum_bb": 2356.744711274774
+        },
+        {
+          "group": "loose-passive",
+          "count": 139,
+          "sum_bb": 571.2005356375251
+        }
+      ],
+      "by_street": [
+        {
+          "group": "river",
+          "count": 433,
+          "sum_bb": 11781.833333333332
+        },
+        {
+          "group": "turn",
+          "count": 410,
+          "sum_bb": 5926.702213253724
+        },
+        {
+          "group": "flop",
+          "count": 349,
+          "sum_bb": 1283.2000345517886
+        },
+        {
+          "group": "preflop",
+          "count": 524,
+          "sum_bb": 398.5432316666619
+        }
+      ],
+      "by_hand_type": [
+        {
+          "group": "Pair",
+          "count": 637,
+          "sum_bb": 8962.61515507968
+        },
+        {
+          "group": "Two Pair",
+          "count": 308,
+          "sum_bb": 6843.987118034215
+        },
+        {
+          "group": "Trips",
+          "count": 49,
+          "sum_bb": 1076.39987642956
+        },
+        {
+          "group": "Flush",
+          "count": 31,
+          "sum_bb": 730.8571428571429
+        },
+        {
+          "group": "Straight",
+          "count": 18,
+          "sum_bb": 559.1
+        },
+        {
+          "group": "Full House",
+          "count": 17,
+          "sum_bb": 410.1825396825397
+        },
+        {
+          "group": "High Card",
+          "count": 132,
+          "sum_bb": 408.5937490557138
+        },
+        {
+          "group": "preflop unpaired",
+          "count": 493,
+          "sum_bb": 371.27319983332853
+        },
+        {
+          "group": "preflop pair",
+          "count": 31,
+          "sum_bb": 27.270031833333178
+        }
+      ]
+    },
+    "D": {
+      "regret_total_bb": 14937.477025292488,
+      "folds_wrong": 230,
+      "wrong_fold_bb": 2723.5251008672494,
+      "continues_wrong": 1118,
+      "wrong_continue_bb": 12213.951924425237,
+      "less_regret_than_baseline": 498,
+      "more_regret_than_baseline": 89,
+      "saved_regret_bb": 6723.622522092011,
+      "added_regret_bb": 1893.9315691007432,
+      "by_family": [
+        {
+          "group": "aggressive",
+          "count": 608,
+          "sum_bb": 9951.241519875624
+        },
+        {
+          "group": "tight",
+          "count": 337,
+          "sum_bb": 2635.4754430813573
+        },
+        {
+          "group": "card-blind",
+          "count": 294,
+          "sum_bb": 1913.0358757099855
+        },
+        {
+          "group": "loose-passive",
+          "count": 109,
+          "sum_bb": 437.72418662552064
+        }
+      ],
+      "by_street": [
+        {
+          "group": "river",
+          "count": 353,
+          "sum_bb": 9843.083333333332
+        },
+        {
+          "group": "turn",
+          "count": 318,
+          "sum_bb": 3882.5007856651428
+        },
+        {
+          "group": "flop",
+          "count": 292,
+          "sum_bb": 946.3047233892524
+        },
+        {
+          "group": "preflop",
+          "count": 385,
+          "sum_bb": 265.58818290475864
+        }
+      ],
+      "by_hand_type": [
+        {
+          "group": "Pair",
+          "count": 479,
+          "sum_bb": 6081.74954688489
+        },
+        {
+          "group": "Two Pair",
+          "count": 268,
+          "sum_bb": 5620.977236058897
+        },
+        {
+          "group": "Trips",
+          "count": 47,
+          "sum_bb": 1015.0676505159388
+        },
+        {
+          "group": "Flush",
+          "count": 29,
+          "sum_bb": 634.3571428571429
+        },
+        {
+          "group": "Straight",
+          "count": 18,
+          "sum_bb": 559.1
+        },
+        {
+          "group": "Full House",
+          "count": 18,
+          "sum_bb": 414.6825396825397
+        },
+        {
+          "group": "High Card",
+          "count": 104,
+          "sum_bb": 345.9547263883243
+        },
+        {
+          "group": "preflop unpaired",
+          "count": 358,
+          "sum_bb": 241.6594147380922
+        },
+        {
+          "group": "preflop pair",
+          "count": 27,
+          "sum_bb": 23.928768166666543
+        }
+      ]
+    }
+  }
+}

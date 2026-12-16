@@ -3,7 +3,7 @@ from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, StrictInt, field_validator, model_validator
 from starlette.concurrency import run_in_threadpool
-from coach.multiway import MAX_PUBLIC_ACTIONS, PublicAction, advise_multiway, ranges_enabled
+from coach.multiway import MAX_PUBLIC_ACTIONS, PublicAction, advise_multiway, implicit_enabled, ranges_enabled
 from drill_attempts import router as drill_attempts_router
 from drills import router as drills_router
 from my_leaks import ROUTER as leaks_router, study_lifespan
@@ -409,4 +409,4 @@ def coach_multiway(request: CoachMultiwayRequest):
 
 @app.get("/api/coach/multiway/settings")
 def multiway_settings():
-    return {"opponent_actions": ranges_enabled()}
+    return {"opponent_actions": ranges_enabled(), "implicit_range": implicit_enabled()}
