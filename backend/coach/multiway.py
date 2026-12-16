@@ -84,14 +84,22 @@ def advise_multiway(hero: list[str], board: list[str], opponents: int, pot: floa
             f"Your estimated equity against {opponents} {'hand' if opponents == 1 else 'hands'} is {equity:.0%}, "
             f"well above an even share ({fair_share:.0%}). Bet for value." if strong else
             f"Your {equity:.0%} is not far enough above an even share ({fair_share:.0%}) to bet into {opponents} "
-            f"{'player' if opponents == 1 else 'players'}. Check and see the next card."
+            f"{'player' if opponents == 1 else 'players'}. "
+            + ("Check. The board is complete." if len(board) == 5 else "Check and see the next card.")
         )
     elif equity < required - 0.02:
         action = "fold"
         reason = f"Calling {to_call:g} into {pot:g} needs {required:.0%} equity; you have about {equity:.0%}."
     elif equity < required + 0.10:
         action = "call"
-        reason = f"Calling {to_call:g} into {pot:g} needs {required:.0%} equity; your {equity:.0%} is enough to call."
+        if equity < required:
+            reason = (
+                f"Your estimated {equity:.0%} equity is below the {required:.0%} needed to break even "
+                f"when calling {to_call:g} into {pot:g}. The Coach still suggests calling because "
+                "the shortfall is within 2 percentage points."
+            )
+        else:
+            reason = f"Calling {to_call:g} into {pot:g} needs {required:.0%} equity; your {equity:.0%} is enough to call."
     else:
         action = "raise"
         reason = f"Your {equity:.0%} is far above the {required:.0%} a call needs. Raise for value."

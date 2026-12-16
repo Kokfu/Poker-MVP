@@ -88,6 +88,11 @@ class HandStore:
                 "CREATE TABLE IF NOT EXISTS practice_hands (source TEXT PRIMARY KEY, "
                 "hand_id INTEGER NOT NULL REFERENCES hands(id) ON DELETE CASCADE)"
             )
+            # Manual save retries must not classify these hands as practice sessions.
+            connection.execute(
+                "CREATE TABLE IF NOT EXISTS manual_saves (save_id TEXT PRIMARY KEY, "
+                "hand_id INTEGER NOT NULL REFERENCES hands(id) ON DELETE CASCADE)"
+            )
             # Proposal B (bet-size-conditioned reads): a derived cache of the opponent's responses to our
             # bets by size bucket.  Created if missing; the hands table is untouched, and the cache can
             # always be rebuilt by replaying the stored hands.
@@ -104,10 +109,22 @@ class HandStore:
             with connection:
                 yield connection
 
-    def add(self, opponent: str, spot: dict[str, Any], *, practice_source: str | None = None) -> int:
+    def add(self, opponent: str, spot: dict[str, Any], *, practice_source: str | None = None,
+            save_id: str | None = None) -> int:
+        name, payload = normalize_name(opponent), json.dumps(spot, sort_keys=True)
         with self._connect() as connection:
-            if practice_source is not None:
+            if save_id is not None or practice_source is not None:
                 connection.execute("BEGIN IMMEDIATE")
+            if save_id is not None:
+                previous = connection.execute(
+                    "SELECT id, opponent, spot FROM manual_saves JOIN hands ON hand_id = id WHERE save_id = ?",
+                    (save_id,),
+                ).fetchone()
+                if previous:
+                    if previous[1:] != (name, payload):
+                        raise ValueError("this save ID already belongs to a different hand")
+                    return previous[0]
+            if practice_source is not None:
                 previous = connection.execute(
                     "SELECT hand_id FROM practice_hands WHERE source = ?", (practice_source,)
                 ).fetchone()
@@ -115,8 +132,12 @@ class HandStore:
                     return previous[0]
             cursor = connection.execute(
                 "INSERT INTO hands (opponent, created_at, spot) VALUES (?, ?, ?)",
-                (normalize_name(opponent), datetime.now(timezone.utc).isoformat(), json.dumps(spot, sort_keys=True)),
+                (name, datetime.now(timezone.utc).isoformat(), payload),
             )
+            if save_id is not None:
+                connection.execute(
+                    "INSERT INTO manual_saves (save_id, hand_id) VALUES (?, ?)", (save_id, cursor.lastrowid)
+                )
             if practice_source is not None:
                 connection.execute(
                     "INSERT INTO practice_hands (source, hand_id) VALUES (?, ?)", (practice_source, cursor.lastrowid)

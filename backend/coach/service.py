@@ -284,10 +284,18 @@ def profile_for(store: HandStore, opponent: str, observer=None, *, through_id: i
 def _build_profile(hands, observer=None, *, recent_model=None, recent_start=0) -> OpponentModel:
     model = OpponentModel(VILLAIN)
     for index, stored in enumerate(hands):
-        status, payload, _ = _replay(spot_from_dict(stored))
+        spot = spot_from_dict(stored)
+        status, payload, _ = _replay(spot)
         if status != "hand_complete":
             continue
         history = payload["result"]["history"]
+        if payload["result"]["showdown"] and not spot.villain_cards:
+            # _CoachDeck fills the missing pair for settlement. Keep every public
+            # action opportunity, but never teach the observer a synthetic reveal.
+            history = replace(history, events=[
+                replace(event, revealed_hole_cards=None) if event.revealed_hole_cards else event
+                for event in history.events
+            ])
         model.update(history)
         if recent_model is not None and index >= recent_start:
             recent_model.update(history)
@@ -418,12 +426,12 @@ def _observe_river(advisor, engine, profile, started):
         getLogger(__name__).warning("River shadow output failed (%s)", type(error).__name__)
 
 
-def log_hand(spot: Spot, opponent: str, store: HandStore | None = None) -> dict[str, Any]:
+def log_hand(spot: Spot, opponent: str, store: HandStore | None = None, *, save_id: str | None = None) -> dict[str, Any]:
     store = store or HandStore()
     status, payload, _ = _replay(spot)
     if status != "hand_complete":
         raise ValueError("only completed hands can be logged; finish entering the actions")
-    store.add(opponent, spot_to_dict(spot))
+    store.add(opponent, spot_to_dict(spot), save_id=save_id)
     model, recent = _display_models(store, opponent)
     store.save_sized_reads(opponent, {bucket: (v.opportunities, v.folds, v.calls, v.raises) for bucket, v in model.sized_stats.items()})
     return {"logged": True, "opponent_profile": profile_summary(model.snapshot(), recent=recent.snapshot())}

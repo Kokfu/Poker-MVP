@@ -69,7 +69,7 @@ export default function CoachData({ opponents, onChanged }: { opponents: { name:
                 <span className="muted">{item.hands} {item.hands === 1 ? "hand" : "hands"}</span>
                 <button
                   type="button" className="secondary danger" disabled={busy !== null}
-                  onClick={() => remove(`/api/coach/opponents/${encodeURIComponent(item.name)}`, item.name,
+                  onClick={() => remove(`/api/coach/opponent?name=${encodeURIComponent(item.name)}`, item.name,
                     `Delete all ${item.hands} hands logged against ${item.name}? This cannot be undone.`, `Deleted ${item.name}'s hands.`)}
                 >
                   {busy === item.name ? "Deleting…" : "Delete"}

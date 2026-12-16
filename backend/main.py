@@ -252,6 +252,7 @@ class CoachAdviseRequest(CoachSpot):
 
 
 class CoachLogRequest(CoachSpot):
+    save_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{32}$")
     opponent: str = Field(min_length=1, max_length=60)
 
 
@@ -310,7 +311,7 @@ def coach_log_hand(request: CoachLogRequest, background: BackgroundTasks):
     from coach import refresh
     from coach.service import log_hand
     spot = request.to_spot()
-    result = _coach_call(log_hand, spot, request.opponent)
+    result = _coach_call(log_hand, spot, request.opponent, save_id=request.save_id)
     # On by default (POKER_COACH_REFRESH_AFTER_LOG=0 turns it off); queued after the response is sent.
     background.add_task(refresh.after_log, spot, request.opponent)
     return result
@@ -322,6 +323,7 @@ def coach_opponents():
     return [{"name": name, "hands": count} for name, count in HandStore().opponents()]
 
 
+@app.get("/api/coach/opponent")
 @app.get("/api/coach/opponents/{name}")
 def coach_opponent(name: str):
     from coach.service import display_profile_for
@@ -336,6 +338,7 @@ def coach_review(opponent: str | None = None):
     return _coach_call(review, HandStore(), opponent)
 
 
+@app.get("/api/coach/opponent/hands")
 @app.get("/api/coach/opponents/{name}/hands")
 def coach_opponent_hands(name: str):
     from coach.service import hand_result, spot_from_dict
@@ -352,6 +355,7 @@ def coach_delete_hand(hand_id: int):
     return {"deleted": True}
 
 
+@app.delete("/api/coach/opponent")
 @app.delete("/api/coach/opponents/{name}")
 def coach_delete_opponent(name: str):
     from coach.store import HandStore

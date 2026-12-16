@@ -101,6 +101,7 @@ export async function requestCoachAdvice(input: RequestInit, onQuick?: (preview:
     input.signal?.throwIfAborted();
     const response = await fetch("/api/coach/advise", input);
     const body = await response.json();
+    input.signal?.throwIfAborted();
     if (!response.ok) throw new Error(describeError(body, "Coach request failed"));
     return body;
   } finally {
@@ -119,6 +120,30 @@ type RawSpot = {
   actions: SpotAction[];
   villain_cards: string[] | null;
 };
+
+// Use getRandomValues so this also works on a phone over local HTTP.
+export function createHandSave(spot: RawSpot, opponent: string) {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  const save_id = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  const payload = JSON.stringify({ ...spot, opponent, save_id });
+  return async (): Promise<DisplayProfile> => {
+    const response = await fetch("/api/coach/hands", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: payload,
+    });
+    const body = await response.json().catch(() => null);
+    if (!response.ok || body?.logged !== true || !Number.isInteger(body.opponent_profile?.hands_observed)) {
+      throw new Error(describeError(body, "The server did not confirm the save."));
+    }
+    return body.opponent_profile;
+  };
+}
+
+export function carriedStacks(stacks: { hero: string; villain: string }, net?: number) {
+  if (net === undefined) return stacks;
+  const hero = +stacks.hero + net;
+  const villain = +stacks.villain - net;
+  return hero > 0 && villain > 0 ? { hero: String(hero), villain: String(villain) } : stacks;
+}
 
 type HandRecord = { id: number; created_at: string; spot: RawSpot; result?: { showdown: boolean; hero_net: number | null } | null };
 
@@ -312,6 +337,9 @@ export default function Coach() {
   const [heroCards, setHeroCards] = useState<string[]>([]);
   const [handNumber, setHandNumber] = useState(0);
   const [logged, setLogged] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const pendingSave = useRef<ReturnType<typeof createHandSave> | undefined>(undefined);
+  const [settlement, setSettlement] = useState<{ cards: string[]; net?: number; error?: string }>();
   const [position, setPosition] = useState<"button" | "big_blind">("button");
   const [blinds, setBlinds] = useState(prefs.blinds ?? { small: "50", big: "100" });
   const [stacks, setStacks] = useState(prefs.stacks ?? { hero: "10000", villain: "10000" });
@@ -369,6 +397,34 @@ export default function Coach() {
     small_blind: +blinds.small, big_blind: +blinds.big, hero_stack: +stacks.hero, villain_stack: +stacks.villain, actions,
   }), [heroCards, board, position, blinds, stacks, actions]);
 
+  const liveShowdown = !reviewMode && result?.status === "hand_complete" && result.summary.showdown;
+  const shown = liveShowdown && villainCards.length === 2;
+  const currentSettlement = shown && settlement?.cards === villainCards ? settlement : undefined;
+  const heroNet = liveShowdown ? currentSettlement?.net
+    : result?.status === "hand_complete" ? result.summary.hero_net : undefined;
+  const needsResult = shown && heroNet === undefined;
+  const locked = logged || saveFailed;
+
+  // The original replay had no shown cards. Ask the engine again, even without
+  // a name or a save. Editing either card invalidates the old result immediately.
+  useLayoutEffect(() => {
+    if (!shown) return;
+    const request = new AbortController();
+    requestCoachAdvice({
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...spot, villain_cards: villainCards, exploit: false }),
+      signal: request.signal,
+    }).then((body) => {
+      if (body.status !== "hand_complete" || typeof body.summary.hero_net !== "number") {
+        throw new Error("The Coach could not settle this hand.");
+      }
+      setSettlement({ cards: villainCards, net: body.summary.hero_net });
+    }).catch((problem) => {
+      if (!request.signal.aborted) setSettlement({ cards: villainCards, error: problem.message || "Could not refresh the result." });
+    });
+    return () => request.abort();
+  }, [shown, spot, villainCards]);
+
   async function loadOpponents() {
     const request = ++opponentsRequest.current;
     try {
@@ -385,7 +441,7 @@ export default function Coach() {
     const request = ++profileRequest.current;
     if (!cleaned) { setProfile(null); return; }
     try {
-      const response = await fetch(`/api/coach/opponents/${encodeURIComponent(cleaned)}`);
+      const response = await fetch(`/api/coach/opponent?name=${encodeURIComponent(cleaned)}`);
       const profile = response.ok ? (await response.json()).profile : null;
       if (request === profileRequest.current) setProfile(profile);
     } catch {
@@ -400,7 +456,7 @@ export default function Coach() {
     if (!cleaned) { setHistory(undefined); setHistoryLoading(false); return; }
     setHistoryLoading(true); setHistoryError("");
     try {
-      const response = await fetch(`/api/coach/opponents/${encodeURIComponent(cleaned)}/hands`);
+      const response = await fetch(`/api/coach/opponent/hands?name=${encodeURIComponent(cleaned)}`);
       const body = await response.json();
       if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : "Could not load hand history");
       if (request === historyRequest.current) setHistory({ name: cleaned, hands: body });
@@ -483,6 +539,7 @@ export default function Coach() {
       } : undefined);
       if (request.signal.aborted) return;
       if (options.remember && result) setPast((current) => [...current, { actions, board }]);
+      setVillainCards([]); setSettlement(undefined);
       setActions(nextActions); setBoard(nextBoard); setBoardDraft([]); setResult(body);
       setAmount(defaultAmount(body)); setTyped(false);
     } catch (requestError) {
@@ -513,42 +570,50 @@ export default function Coach() {
   }
 
   async function saveHand() {
-    const response = await fetch("/api/coach/hands", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...spot, opponent: opponent.trim(), villain_cards: villainCards.length === 2 ? villainCards : null }),
-    });
-    const body = await response.json();
-    if (!response.ok) throw new Error(describeError(body, "Could not log the hand"));
+    // A lost response may mean the insert already committed. Retry the exact request.
+    pendingSave.current ??= createHandSave({ ...spot, villain_cards: shown ? villainCards : null }, opponent.trim());
+    const savedProfile = await pendingSave.current();
     if (opponent.trim() === selectedOpponent.current) {
       ++profileRequest.current;
-      setProfile(body.opponent_profile);
+      setProfile(savedProfile);
       loadHistory(opponent);
     }
     loadOpponents();
-    const count: number = body.opponent_profile.hands_observed;
+    const count = savedProfile.hands_observed;
     return `${opponent.trim()} now has ${count} ${count === 1 ? "hand" : "hands"} on record.`;
   }
 
-  async function newHand() {
-    if (loading) return;
-    const finished = result?.status === "hand_complete" && !reviewMode ? result : null;
+  async function finishHand(mode: "next" | "log" | "discard" = "next") {
+    if (loading || needsResult) return;
+    const finished = result?.status === "hand_complete" && !reviewMode;
     let savedNote = "";
-    let saveError = "";
-    if (finished && autoSave && !logged && opponent.trim()) {
-      setLoading(true);
-      try { savedNote = `Saved last hand. ${await saveHand()}`; }
-      catch (requestError) { saveError = `Last hand was not saved: ${requestError instanceof Error ? requestError.message : "unknown error"}`; }
-      finally { setLoading(false); }
+    if (mode === "discard" && !window.confirm(
+      "Leave this hand without retrying? Any copy already saved will stay in history."
+    )) return;
+    if (finished && mode !== "discard" && !logged && opponent.trim() && (autoSave || saveFailed || mode === "log")) {
+      setLoading(true); setError("");
+      try {
+        savedNote = await saveHand();
+        setSaveFailed(false);
+        if (mode === "log") {
+          setLogged(true); setNotice(`Logged. ${savedNote}`);
+          return;
+        }
+        savedNote = `Saved last hand. ${savedNote}`;
+      } catch (problem) {
+        setSaveFailed(true);
+        setError(`Hand kept for retry. ${problem instanceof Error ? problem.message : "Save unconfirmed."}`);
+        return;
+      } finally {
+        setLoading(false);
+      }
     }
-    const net = finished?.summary.hero_net;
-    if (finished && carryStacks && typeof net === "number") {
-      const hero = +stacks.hero + net;
-      const villain = +stacks.villain - net;
-      if (hero > 0 && villain > 0) setStacks({ hero: String(hero), villain: String(villain) });
-    }
+    if (finished && carryStacks) setStacks(carriedStacks(stacks, heroNet));
+    pendingSave.current = undefined;
+    setSaveFailed(false); setSettlement(undefined);
     setHeroCards([]); setBoard([]); setBoardDraft([]); setVillainCards([]); setActions([]); setPast([]);
     setResult(undefined); setReviewMode(false); setLogged(false); setAmount(""); setTyped(false);
-    setError(saveError); setNotice(savedNote);
+    setError(""); setNotice(savedNote);
     setPosition((current) => (current === "button" ? "big_blind" : "button"));
     setHandNumber((current) => current + 1);
     blurFocus();
@@ -593,7 +658,7 @@ export default function Coach() {
   }
 
   function undo() {
-    if (loading || reviewMode) return;
+    if (loading || reviewMode || locked) return;
     const previous = past[past.length - 1];
     if (previous) {
       setPast(past.slice(0, -1));
@@ -619,19 +684,6 @@ export default function Coach() {
   function addBoard(event: FormEvent) {
     event.preventDefault();
     submitBoard(boardDraft);
-  }
-
-  async function logHand() {
-    if (!opponent.trim()) { setError("Enter the opponent's name to log this hand."); return; }
-    setError(""); setLoading(true);
-    try {
-      setNotice(`Logged. ${await saveHand()}`);
-      setLogged(true);
-    } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Could not log the hand");
-    } finally {
-      setLoading(false);
-    }
   }
 
   async function viewHand(record: HandRecord) {
@@ -687,7 +739,7 @@ export default function Coach() {
     if (!window.confirm(`Delete all logged hands for ${name}? This cannot be undone.`)) return;
     setDeletingOpponent(true); setHistoryError("");
     try {
-      const response = await fetch(`/api/coach/opponents/${encodeURIComponent(name)}`, { method: "DELETE" });
+      const response = await fetch(`/api/coach/opponent?name=${encodeURIComponent(name)}`, { method: "DELETE" });
       if (!response.ok) {
         const body = await response.json().catch(() => ({}));
         throw new Error(typeof body.detail === "string" ? body.detail : "Could not delete this opponent");
@@ -737,7 +789,7 @@ export default function Coach() {
         else if (key === "p" || key === "P") { event.preventDefault(); setPosition((current) => (current === "button" ? "big_blind" : "button")); }
         return;
       }
-      if ((key === "n" || key === "N") && result.status === "hand_complete") { event.preventDefault(); newHand(); return; }
+      if ((key === "n" || key === "N") && result.status === "hand_complete") { event.preventDefault(); finishHand(); return; }
       if (key === "Backspace" || key === "z" || key === "Z") {
         if (key === "Backspace" && typed && amount) { event.preventDefault(); setAmount(amount.slice(0, -1)); return; }
         if (!reviewMode) { event.preventDefault(); undo(); }
@@ -929,7 +981,7 @@ export default function Coach() {
           <div className="hand-bar-cards">{heroCards.map((card) => <PlayingCard key={card} card={card} />)}</div>
           <span>{position === "button" ? "Button / SB" : "Big blind"} · {blinds.small}/{blinds.big} · stacks {stacks.hero} vs {stacks.villain}{opponent.trim() ? ` · vs ${opponent.trim()}` : ""}</span>
           {reviewMode && <span className="pill">Reviewing a logged hand</span>}
-          <button type="button" className="secondary" onClick={newHand} disabled={loading}>New hand</button>
+          <button type="button" className="secondary" onClick={() => finishHand()} disabled={loading || needsResult}>{saveFailed ? "Retry and continue" : "New hand"}</button>
         </div>
       )}
 
@@ -949,7 +1001,7 @@ export default function Coach() {
                 {displayedActions.map((step, index) => <li key={index}>{describeAction(step)}</li>)}
               </ol>
             )}
-            {!reviewMode && <button type="button" className="link-button" onClick={undo} disabled={loading}>{past.length > 0 ? "Undo last step" : "Back to my cards"} <kbd>Z</kbd></button>}
+            {!reviewMode && !locked && <button type="button" className="link-button" onClick={undo} disabled={loading}>{past.length > 0 ? "Undo last step" : "Back to my cards"} <kbd>Z</kbd></button>}
 
             {error && <p className="error" role="alert">{error}</p>}
 
@@ -1013,22 +1065,39 @@ export default function Coach() {
             {!quick && result.status === "hand_complete" && (
               <div className="coach-advice">
                 <h3>Hand complete</h3>
-                <p>{result.summary.showdown ? "Showdown." : foldedText(actions)} {result.summary.hero_net !== undefined && <strong className={result.summary.hero_net >= 0 ? "positive" : "negative"}>{result.summary.hero_net >= 0 ? "+" : ""}{result.summary.hero_net}</strong>}</p>
+                <p>{result.summary.showdown ? "Showdown." : foldedText(actions)} {heroNet !== undefined && <strong className={heroNet >= 0 ? "positive" : "negative"}>{heroNet >= 0 ? "+" : ""}{heroNet}</strong>}</p>
                 {reviewMode ? (
                   <p className="muted">Loaded from hand history for review. Use "New hand"<span className="key-only"> (or press <kbd>N</kbd>)</span> to enter a new one.</p>
                 ) : (
                   <>
-                    {result.summary.showdown && (
+                    {needsResult && (currentSettlement?.error ? (
+                      <p role="alert" className="error">{currentSettlement.error}{" "}
+                        <button type="button" className="secondary" onClick={() => setVillainCards([...villainCards])}>Retry result</button>
+                      </p>
+                    ) : <p role="status">Updating result…</p>)}
+                    {result.summary.showdown && (locked || loading ? (
+                      <p>Their cards {villainCards.length ? villainCards.map(card => <PlayingCard key={card} card={card} />) : "unknown"}</p>
+                    ) : (
                       <CardInput label="Their shown cards (optional)" slots={["Card 1", "Card 2"]} cards={villainCards} onChange={setVillainCards} usedCards={usedForVillain} keyboard />
-                    )}
+                    ))}
                     <div className="coach-form-actions">
-                      <button type="button" className="primary" onClick={newHand} disabled={loading}>Next hand <kbd>N</kbd></button>
+                      <button type="button" className="primary" onClick={() => finishHand()} disabled={loading || needsResult}>
+                        {saveFailed ? "Retry save and continue" : "Next hand"} <kbd>N</kbd>
+                      </button>
+                      {saveFailed && (
+                        <button type="button" className="secondary danger" disabled={loading} onClick={() => finishHand("discard")}>
+                          Discard and continue
+                        </button>
+                      )}
                       {opponent.trim() && !autoSave && (
-                        <button type="button" className="secondary" onClick={logHand} disabled={loading || logged}>{logged ? "Hand logged" : `Log hand vs ${opponent.trim()}`}</button>
+                        <button type="button" className="secondary" onClick={() => finishHand("log")} disabled={loading || logged || needsResult}>
+                          {logged ? "Hand logged" : saveFailed ? "Retry save" : `Log hand vs ${opponent.trim()}`}
+                        </button>
                       )}
                     </div>
                     <p className="muted"><small>
                       {!opponent.trim() ? "Add an opponent name before the hand to save hands and learn their style."
+                        : saveFailed ? "Retrying will not duplicate this hand. Discard leaves saved history intact."
                         : logged ? "This hand is saved."
                         : autoSave ? `Saved to ${opponent.trim()}'s profile when you start the next hand.`
                         : "Not saved unless you log it."}
@@ -1069,7 +1138,7 @@ export default function Coach() {
                   <ul>
                     {history.map((record) => (
                       <li key={record.id}>
-                        <button type="button" className="coach-history-entry" onClick={() => viewHand(record)} disabled={loading}>
+                        <button type="button" className="coach-history-entry" onClick={() => viewHand(record)} disabled={loading || saveFailed || needsResult}>
                           <span className="coach-history-meta">
                             <span>{record.spot.hero_cards.join(" ")}{record.spot.board.length > 0 && ` · ${record.spot.board.join(" ")}`}</span>
                             <small>
