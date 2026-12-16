@@ -17,10 +17,13 @@
   Start, print the addresses, and return without waiting (stop later with
   "Stop Poker Coach.cmd").
 
+.PARAMETER FastSolver
+  Enable the optional numba solver for this run when installed.
+
   Ports can be changed with the environment variables POKER_API_PORT (default
   8000) and POKER_WEB_PORT (default 5173).
 #>
-param([switch]$NoBrowser, [switch]$NoWait, [switch]$LoopbackOnly)
+param([switch]$NoBrowser, [switch]$NoWait, [switch]$LoopbackOnly, [switch]$FastSolver)
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'coach-common.ps1')
@@ -184,8 +187,22 @@ $publicNetwork = $profiles |
 $coachArguments = @('-m', 'coach.launcher', '--api-port', "$ApiPort", '--web-port', "$WebPort")
 if ($share) { $coachArguments += @('--lan', $lan) }
 Write-Step "Serving the built Coach page and API (web port $WebPort)"
-$api = Start-Process -FilePath $CoachPython -WorkingDirectory $CoachBackend -WindowStyle Hidden -PassThru `
-    -ArgumentList $coachArguments -RedirectStandardOutput $log.apiOut -RedirectStandardError $log.apiErr
+try {
+    $previousKernel = $env:POKER_COACH_SOLVER_KERNEL
+    if ($FastSolver) {
+        & $CoachPython -c "import importlib.util, sys; sys.exit(importlib.util.find_spec('numba') is None)" 2>$null
+        if ($LASTEXITCODE -eq 0) {
+            $env:POKER_COACH_SOLVER_KERNEL = 'numba'
+        } else {
+            Write-Host 'Using NumPy. From the project folder, install numba with: backend/.venv/Scripts/python.exe -m pip install -r backend/requirements-kernel.txt'
+            $env:POKER_COACH_SOLVER_KERNEL = 'numpy'
+        }
+    }
+    $api = Start-Process -FilePath $CoachPython -WorkingDirectory $CoachBackend -WindowStyle Hidden -PassThru `
+        -ArgumentList $coachArguments -RedirectStandardOutput $log.apiOut -RedirectStandardError $log.apiErr
+} finally {
+    if ($FastSolver) { $env:POKER_COACH_SOLVER_KERNEL = $previousKernel }
+}
 
 @{ api = $api.Id; apiStartedUtcTicks = $api.StartTime.ToUniversalTime().Ticks; apiPort = $ApiPort; webPort = $WebPort } |
     ConvertTo-Json | Set-Content -Path $CoachPidFile -Encoding UTF8

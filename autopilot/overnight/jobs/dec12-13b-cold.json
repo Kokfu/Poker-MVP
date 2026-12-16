@@ -1,0 +1,178 @@
+{
+  "passes": {
+    "pass1": {
+      "preflop": {
+        "numpy": {
+          "median_ms": 170.4,
+          "p95_ms": 3359.4
+        },
+        "numba": {
+          "median_ms": 206.3,
+          "p95_ms": 996.6
+        },
+        "numba_vs_numpy": 25.54
+      },
+      "flop": {
+        "numpy": {
+          "median_ms": 4475.2,
+          "p95_ms": 5486.5
+        },
+        "numba": {
+          "median_ms": 1547.7,
+          "p95_ms": 2405.8
+        },
+        "numba_vs_numpy": 54.99
+      },
+      "turn": {
+        "numpy": {
+          "median_ms": 6188.8,
+          "p95_ms": 8301.4
+        },
+        "numba": {
+          "median_ms": 2433.7,
+          "p95_ms": 4157.0
+        },
+        "numba_vs_numpy": 54.65
+      },
+      "river": {
+        "numpy": {
+          "median_ms": 6758.2,
+          "p95_ms": 10774.4
+        },
+        "numba": {
+          "median_ms": 2340.3,
+          "p95_ms": 4830.1
+        },
+        "numba_vs_numpy": 56.5
+      }
+    },
+    "pass2": {
+      "preflop": {
+        "numpy": {
+          "median_ms": 245.5,
+          "p95_ms": 3217.3
+        },
+        "numba": {
+          "median_ms": 218.3,
+          "p95_ms": 1013.3
+        },
+        "numba_vs_numpy": 26.48
+      },
+      "flop": {
+        "numpy": {
+          "median_ms": 4504.9,
+          "p95_ms": 5718.4
+        },
+        "numba": {
+          "median_ms": 1463.5,
+          "p95_ms": 2440.4
+        },
+        "numba_vs_numpy": 55.44
+      },
+      "turn": {
+        "numpy": {
+          "median_ms": 6238.9,
+          "p95_ms": 8299.4
+        },
+        "numba": {
+          "median_ms": 2457.4,
+          "p95_ms": 4297.2
+        },
+        "numba_vs_numpy": 54.78
+      },
+      "river": {
+        "numpy": {
+          "median_ms": 6656.1,
+          "p95_ms": 10631.8
+        },
+        "numba": {
+          "median_ms": 2333.8,
+          "p95_ms": 5257.6
+        },
+        "numba_vs_numpy": 52.56
+      }
+    }
+  },
+  "pooled": {
+    "preflop": {
+      "numpy": {
+        "median_ms": 218.1,
+        "p95_ms": 3229.8
+      },
+      "numba": {
+        "median_ms": 218.2,
+        "p95_ms": 1011.3
+      },
+      "numba_vs_numpy": 26.41
+    },
+    "flop": {
+      "numpy": {
+        "median_ms": 4492.3,
+        "p95_ms": 5718.4
+      },
+      "numba": {
+        "median_ms": 1479.4,
+        "p95_ms": 2440.4
+      },
+      "numba_vs_numpy": 55.13
+    },
+    "turn": {
+      "numpy": {
+        "median_ms": 6188.8,
+        "p95_ms": 8301.4
+      },
+      "numba": {
+        "median_ms": 2433.7,
+        "p95_ms": 4246.8
+      },
+      "numba_vs_numpy": 54.78
+    },
+    "river": {
+      "numpy": {
+        "median_ms": 6656.1,
+        "p95_ms": 10774.4
+      },
+      "numba": {
+        "median_ms": 2333.8,
+        "p95_ms": 5257.6
+      },
+      "numba_vs_numpy": 55.68
+    }
+  },
+  "keep_rule": {
+    "numba_vs_numpy": {
+      "qualifying_streets": [
+        "flop",
+        "turn",
+        "river"
+      ],
+      "streets_slower_than_2pct": [],
+      "keep": true
+    }
+  },
+  "settings": {
+    "arms": {
+      "numpy": "C:\\Users\\kokfu\\AppData\\Local\\Temp\\poker-1212-kernel\\source\\numpy-arm\\backend",
+      "numba": "C:\\Users\\kokfu\\AppData\\Local\\Temp\\poker-1212-kernel\\source\\numba-arm\\backend"
+    },
+    "arm_env": {
+      "numpy": [
+        "POKER_COACH_SOLVER_KERNEL=numpy"
+      ],
+      "numba": [
+        "POKER_COACH_SOLVER_KERNEL=numba"
+      ]
+    },
+    "comparisons": [
+      [
+        "numba",
+        "numpy"
+      ]
+    ],
+    "seed": 1208,
+    "per_street": 24,
+    "passes": 2,
+    "chunk": 12,
+    "disk_cache": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "numba": "0.68.1",
+  "numpy": "1.26.4",
+  "seed": 1212,
+  "random_trees": 2000,
+  "preflop_trees": 20,
+  "preflop_iterations": 40,
+  "exact": 2020,
+  "failures": [],
+  "seconds": 86.05
+}

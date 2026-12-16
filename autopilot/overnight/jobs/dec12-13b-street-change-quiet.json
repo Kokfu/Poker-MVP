@@ -1,0 +1,65 @@
+[
+  {
+    "when": "2026-12-12T23:18:08.843439+08:00",
+    "cpu_time": 12.7,
+    "free_mb": 1754,
+    "source": "performance counter",
+    "quiet": true
+  },
+  {
+    "when": "2026-12-12T23:23:15.679486+08:00",
+    "cpu_time": 21.4,
+    "free_mb": 1216,
+    "source": "performance counter",
+    "quiet": true
+  },
+  {
+    "when": "2026-12-12T23:24:47.586081+08:00",
+    "cpu_time": 51.3,
+    "free_mb": 1237,
+    "source": "performance counter",
+    "quiet": false
+  },
+  {
+    "when": "2026-12-12T23:29:54.406814+08:00",
+    "cpu_time": 14.9,
+    "free_mb": 1142,
+    "source": "performance counter",
+    "quiet": true
+  },
+  {
+    "when": "2026-12-12T23:35:01.429302+08:00",
+    "cpu_time": 36.0,
+    "free_mb": 1911,
+    "source": "performance counter",
+    "quiet": false
+  },
+  {
+    "when": "2026-12-12T23:40:08.547857+08:00",
+    "cpu_time": 23.3,
+    "free_mb": 1541,
+    "source": "performance counter",
+    "quiet": true
+  },
+  {
+    "when": "2026-12-12T23:45:15.997548+08:00",
+    "cpu_time": 34.1,
+    "free_mb": 939,
+    "source": "performance counter",
+    "quiet": false
+  },
+  {
+    "when": "2026-12-12T23:50:23.023311+08:00",
+    "cpu_time": 13.2,
+    "free_mb": 2460,
+    "source": "performance counter",
+    "quiet": true
+  },
+  {
+    "when": "2026-12-12T23:55:30.608452+08:00",
+    "cpu_time": 11.9,
+    "free_mb": 2220,
+    "source": "performance counter",
+    "quiet": true
+  }
+]

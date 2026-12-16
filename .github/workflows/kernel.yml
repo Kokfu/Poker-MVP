@@ -1,0 +1,39 @@
+name: Optional solver kernel
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      POKER_COACH_SOLVER_KERNEL: numba
+      NUMBA_CACHE_DIR: ${{ runner.temp }}/poker-numba-cache
+      COACH_DB_PATH: ${{ runner.temp }}/poker-coach-kernel.sqlite
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            backend/requirements-kernel.txt
+      - run: python -m pip install -r requirements.txt -r requirements-kernel.txt
+      - run: python -m pytest -q -p no:cacheprovider test_solver_kernel_numba.py
+      # GitHub's AVX-512 runners may round differently. The self-check falls back safely.
+      - name: Reference spots (informational)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python -m coach.reference_spots

@@ -365,7 +365,9 @@ def coach_delete_opponent(name: str):
 @app.get("/api/coach/storage")
 def coach_storage():
     from coach.store import HandStore
-    return HandStore().summary()
+    from solver.cfr import solver_kernel_status
+
+    return {**HandStore().summary(), **solver_kernel_status()}
 
 
 @app.delete("/api/coach/hands")

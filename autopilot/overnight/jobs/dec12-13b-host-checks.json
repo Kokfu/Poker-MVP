@@ -1,0 +1,17 @@
+[
+  "2026-12-12T22:00:10+08:00 quiet check cpu_time=100.0% free_mb=1399 source=performance counter",
+  "2026-12-12T22:05:17+08:00 quiet check cpu_time=16.4% free_mb=3772 source=performance counter",
+  "2026-12-12T22:05:24+08:00 quiet check cpu_time=17.5% free_mb=3976 source=performance counter",
+  "2026-12-12T22:10:32+08:00 quiet check cpu_time=40.7% free_mb=2606 source=performance counter",
+  "2026-12-12T22:10:43+08:00 quiet check cpu_time=55.0% free_mb=2603 source=performance counter",
+  "2026-12-12T22:15:51+08:00 quiet check cpu_time=24.5% free_mb=2414 source=performance counter",
+  "2026-12-12T22:15:58+08:00 quiet check cpu_time=20.0% free_mb=2424 source=performance counter",
+  "2026-12-12T22:21:05+08:00 quiet check cpu_time=25.2% free_mb=2658 source=performance counter",
+  "2026-12-12T22:21:05+08:00 start startup attempt=1 mode=quiet pid=42952",
+  "2026-12-12T22:23:45+08:00 quiet check cpu_time=24.2% free_mb=3852 source=performance counter",
+  "2026-12-12T22:28:51+08:00 quiet check cpu_time=20.4% free_mb=2914 source=performance counter",
+  "2026-12-12T22:28:51+08:00 start cold attempt=1 mode=quiet pid=19176",
+  "2026-12-12T23:03:51+08:00 quiet check cpu_time=5.7% free_mb=2874 source=performance counter",
+  "2026-12-12T23:08:58+08:00 quiet check cpu_time=15.3% free_mb=2221 source=performance counter",
+  "2026-12-12T23:08:58+08:00 start street-change attempt=1 mode=quiet pid=21284"
+]
