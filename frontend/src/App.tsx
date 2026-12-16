@@ -7,12 +7,13 @@ import { Simulator } from "./components/Simulator";
 import Coach from "./Coach";
 import Drills from "./Drills";
 import PracticeTable from "./PracticeTable";
+import MultiwayPractice from "./MultiwayPractice";
 import Match from "./Match";
 import Replay from "./Replay";
 import type { Analysis } from "./types";
 
-type Tab = "analyzer" | "coach" | "drills" | "practice" | "simulator" | "match" | "replay";
-const TABS: [Tab, string][] = [["coach", "Coach"], ["drills", "Drills"], ["practice", "Practice table"], ["analyzer", "Equity calculator"], ["simulator", "Bot simulator"], ["match", "Bot match"], ["replay", "Replay"]];
+type Tab = "analyzer" | "coach" | "drills" | "practice" | "multiway" | "simulator" | "match" | "replay";
+const TABS: [Tab, string][] = [["coach", "Coach"], ["drills", "Drills"], ["practice", "Practice table"], ["multiway", "6-max practice"], ["analyzer", "Equity calculator"], ["simulator", "Bot simulator"], ["match", "Bot match"], ["replay", "Replay"]];
 
 type Route = Tab | "drills/leaks";
 
@@ -119,7 +120,7 @@ export default function App() {
 
       {tab === "coach" ? <Coach /> : tab === "drills" ? (
         <Drills view={route === "drills/leaks" ? "leaks" : "drills"} onViewChange={(view) => navigate(view === "leaks" ? "drills/leaks" : "drills")} />
-      ) : tab === "practice" ? <PracticeTable /> : tab === "replay" ? <Replay /> : tab === "match" ? (
+      ) : tab === "practice" ? <PracticeTable /> : tab === "multiway" ? <MultiwayPractice /> : tab === "replay" ? <Replay /> : tab === "match" ? (
         <Match />
       ) : tab === "simulator" ? (
         <Simulator />

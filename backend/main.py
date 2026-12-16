@@ -9,6 +9,7 @@ from drills import router as drills_router
 from my_leaks import ROUTER as leaks_router, study_lifespan
 from poker_analyzer import RANKS, SUITS, analyze
 from practice_table import router as practice_router
+from multiway_practice import router as multiway_practice_router
 from simulation.bots import BOT_TYPES
 from simulation.engine import SimulationRunner
 from simulation.history_service import (
@@ -32,6 +33,7 @@ BotName = Literal[tuple(BOT_TYPES)]
 app = FastAPI(title="Poker Analyzer MVP", openapi_url="/api/openapi.json", docs_url=None, redoc_url=None,
               lifespan=study_lifespan)
 app.include_router(practice_router)
+app.include_router(multiway_practice_router)
 app.include_router(drills_router)
 app.include_router(drill_attempts_router)
 app.include_router(leaks_router)

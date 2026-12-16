@@ -1,0 +1,236 @@
+.mw-practice {
+  display: grid;
+  gap: 14px;
+}
+
+.mw-header,
+.mw-hand-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mw-header h2,
+.mw-header p {
+  margin: 0;
+}
+
+.mw-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  align-items: end;
+  gap: 10px;
+}
+
+.mw-settings label,
+.mw-amount {
+  display: grid;
+  gap: 4px;
+}
+
+.mw-settings select,
+.mw-settings input,
+.mw-amount input {
+  min-width: 0;
+  width: 100%;
+}
+
+.mw-hand-header {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.mw-urgent {
+  color: var(--danger);
+}
+
+.mw-felt {
+  --mw-card-width: 29px;
+  --mw-card-height: 39px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-areas:
+    "upper-left top upper-right"
+    "left community right"
+    "lower-left hero lower-right";
+  grid-template-rows: minmax(76px, auto) minmax(90px, auto) minmax(76px, auto);
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 740px);
+  margin-inline: auto;
+  padding: 16px;
+}
+
+.mw-felt::before {
+  position: absolute;
+  z-index: -1;
+  inset: 19px 5%;
+  content: "";
+  border: 3px solid #315247;
+  border-radius: 45%;
+  background: radial-gradient(ellipse at center, #174538 0%, #102d27 65%, #0e211c 100%);
+}
+
+.mw-community {
+  grid-area: community;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.mw-street {
+  color: #b7d4c8;
+  text-transform: capitalize;
+  font-size: 0.8rem;
+}
+
+.mw-pot {
+  border: 1px solid #4a7466;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.mw-board,
+.mw-hole {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+
+.mw-felt .pcard-sm,
+.mw-card-slot {
+  flex: 0 0 var(--mw-card-width);
+  width: var(--mw-card-width);
+  height: var(--mw-card-height);
+}
+
+.mw-card-slot {
+  border: 1px solid #417461;
+  border-radius: 5px;
+  background: #183e35;
+}
+
+.mw-chair {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  justify-self: center;
+  width: min(100%, 126px);
+  min-width: 0;
+  min-height: 65px;
+  padding: 7px 3px;
+  text-align: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mw-chair--acting {
+  border-color: var(--accent);
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mw-chair--folded {
+  color: var(--text-2);
+}
+
+.mw-chair-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+}
+
+.mw-position {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.7rem;
+}
+
+.mw-policy,
+.mw-wager,
+.mw-seat-status {
+  font-size: 0.7rem;
+}
+
+.mw-policy { color: var(--text-2); }
+.mw-seat-status { color: var(--accent-strong); }
+.mw-chair--top { grid-area: top; }
+.mw-chair--left { grid-area: left; }
+.mw-chair--right { grid-area: right; }
+.mw-chair--upper-left { grid-area: upper-left; }
+.mw-chair--upper-right { grid-area: upper-right; }
+.mw-chair--lower-left { grid-area: lower-left; }
+.mw-chair--lower-right { grid-area: lower-right; }
+.mw-chair--hero { grid-area: hero; }
+
+.mw-actions,
+.mw-pots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mw-actions button {
+  min-height: 44px;
+  padding-inline: 11px;
+}
+
+.mw-pots span {
+  padding: 4px 8px;
+  background: var(--surface-2);
+  border-radius: 5px;
+  color: var(--text-2);
+  font-size: 0.8rem;
+}
+
+.mw-amount {
+  flex: 0 1 136px;
+  font-size: 0.84rem;
+}
+
+.mw-result {
+  margin: 0;
+  padding: 14px;
+}
+
+.mw-result h3,
+.mw-result p {
+  margin: 0 0 6px;
+}
+
+.mw-result ul {
+  margin-block: 8px 12px;
+  padding-inline-start: 20px;
+}
+
+@media (max-width: 480px) {
+  .mw-practice { padding: 10px; }
+  .mw-felt {
+    --mw-card-width: 20px;
+    --mw-card-height: 30px;
+    gap: 5px;
+    padding: 4px 0;
+  }
+  .mw-felt .pcard-sm {
+    gap: 0;
+    padding: 1px;
+    font-size: 0.68rem;
+  }
+  .mw-chair { min-height: 56px; }
+  .mw-amount { flex-basis: 100%; }
+}
