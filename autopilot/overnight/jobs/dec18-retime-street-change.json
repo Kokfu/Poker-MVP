@@ -1,0 +1,229 @@
+{
+ "passes": {
+  "pass1": {
+   "turn": {
+    "numpy": {
+     "median_ms": 642.2,
+     "p95_ms": 932.9
+    },
+    "numba": {
+     "median_ms": 408.5,
+     "p95_ms": 688.6
+    },
+    "numba_vs_numpy": 27.74
+   },
+   "river": {
+    "numpy": {
+     "median_ms": 289.6,
+     "p95_ms": 743.4
+    },
+    "numba": {
+     "median_ms": 154.3,
+     "p95_ms": 524.8
+    },
+    "numba_vs_numpy": 43.53
+   }
+  },
+  "pass2": {
+   "turn": {
+    "numpy": {
+     "median_ms": 590.1,
+     "p95_ms": 997.8
+    },
+    "numba": {
+     "median_ms": 412.4,
+     "p95_ms": 698.4
+    },
+    "numba_vs_numpy": 21.04
+   },
+   "river": {
+    "numpy": {
+     "median_ms": 243.5,
+     "p95_ms": 733.0
+    },
+    "numba": {
+     "median_ms": 135.8,
+     "p95_ms": 403.6
+    },
+    "numba_vs_numpy": 44.85
+   }
+  }
+ },
+ "pooled": {
+  "turn": {
+   "numpy": {
+    "median_ms": 617.9,
+    "p95_ms": 997.8
+   },
+   "numba": {
+    "median_ms": 409.0,
+    "p95_ms": 698.4
+   },
+   "numba_vs_numpy": 25.54
+  },
+  "river": {
+   "numpy": {
+    "median_ms": 264.7,
+    "p95_ms": 743.4
+   },
+   "numba": {
+    "median_ms": 141.1,
+    "p95_ms": 478.1
+   },
+   "numba_vs_numpy": 44.64
+  }
+ },
+ "keep_rule": {
+  "numba_vs_numpy": {
+   "qualifying_streets": [
+    "turn",
+    "river"
+   ],
+   "streets_slower_than_2pct": [],
+   "keep": true
+  }
+ },
+ "answers_identical_across_arms": true,
+ "mismatches": [],
+ "settings": {
+  "arms": {
+   "numpy": "git archive of 94e96f3, numpy copy",
+   "numba": "git archive of 94e96f3, numba copy"
+  },
+  "comparisons": [
+   [
+    "numba",
+    "numpy"
+   ]
+  ],
+  "seed": 1210,
+  "per_street": 24,
+  "passes": 2,
+  "chunk": 12,
+  "hands": [
+   "turn:river-3-11",
+   "turn:river-2-03",
+   "turn:river-3-02",
+   "turn:river-3-01",
+   "turn:turn-2-08",
+   "turn:river-4-04",
+   "turn:river-1-07",
+   "turn:turn-3-06",
+   "turn:river-2-04",
+   "turn:river-2-01",
+   "turn:river-1-02",
+   "turn:river-2-11",
+   "turn:river-3-10",
+   "turn:river-1-05",
+   "turn:turn-4-10",
+   "turn:river-1-10",
+   "turn:turn-3-10",
+   "turn:turn-4-12",
+   "turn:turn-4-02",
+   "turn:turn-1-08",
+   "turn:river-3-05",
+   "turn:river-3-12",
+   "turn:turn-1-09",
+   "turn:river-4-08",
+   "river:river-2-03",
+   "river:river-4-07",
+   "river:river-4-09",
+   "river:river-2-08",
+   "river:river-3-08",
+   "river:river-2-02",
+   "river:river-2-12",
+   "river:river-1-02",
+   "river:river-3-02",
+   "river:river-2-07",
+   "river:river-4-04",
+   "river:river-3-12",
+   "river:river-2-09",
+   "river:river-4-10",
+   "river:river-4-05",
+   "river:river-2-11",
+   "river:river-4-03",
+   "river:river-1-06",
+   "river:river-1-04",
+   "river:river-3-07",
+   "river:river-2-04",
+   "river:river-3-10",
+   "river:river-3-06",
+   "river:river-3-03"
+  ]
+ },
+ "driver_exit": 0,
+ "kernel": {
+  "child_processes": 16,
+  "all_as_requested_at_start_and_exit": true,
+  "numba_loaded_only_in_numba_arm": true
+ },
+ "quiet_gate_pass1": {
+  "quiet": true,
+  "last_two_checks": [
+   {
+    "when": "2026-12-18T02:56:46+08:00",
+    "cpu_pct": 10.8,
+    "clock_pct_of_base": 104.4,
+    "battery_status": 2,
+    "free_mb": 2647,
+    "quiet": true
+   },
+   {
+    "when": "2026-12-18T03:01:52+08:00",
+    "cpu_pct": 14.0,
+    "clock_pct_of_base": 91.8,
+    "battery_status": 2,
+    "free_mb": 2584,
+    "quiet": true
+   }
+  ],
+  "checks_taken": 2
+ },
+ "quiet_gate_pass2": {
+  "quiet": true,
+  "checks": [
+   {
+    "when": "2026-12-18T03:05:23+08:00",
+    "cpu_pct": 8.1,
+    "clock_pct_of_base": 94.7,
+    "battery_status": 2,
+    "free_mb": 2392,
+    "quiet": true
+   },
+   {
+    "when": "2026-12-18T03:10:29+08:00",
+    "cpu_pct": 16.0,
+    "clock_pct_of_base": 119.1,
+    "battery_status": 2,
+    "free_mb": 2667,
+    "quiet": true
+   }
+  ]
+ },
+ "normal_speed": {
+  "pass1": {
+   "turn": {
+    "numpy_median_ms": 642.2,
+    "limit_ms": 696,
+    "normal": true
+   },
+   "river": {
+    "numpy_median_ms": 289.6,
+    "limit_ms": 278,
+    "normal": false
+   }
+  },
+  "pass2": {
+   "turn": {
+    "numpy_median_ms": 590.1,
+    "limit_ms": 696,
+    "normal": true
+   },
+   "river": {
+    "numpy_median_ms": 243.5,
+    "limit_ms": 278,
+    "normal": true
+   }
+  }
+ }
+}

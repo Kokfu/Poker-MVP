@@ -1,0 +1,551 @@
+{
+ "speed_checks": {
+  "before": {
+   "main": {
+    "spots": 24,
+    "median_ms": 1994.1,
+    "p95_ms": 2971.1
+   },
+   "retime-env": {
+    "spots": 24,
+    "median_ms": 2015.4,
+    "p95_ms": 2806.7
+   },
+   "night12-code": {
+    "spots": 24,
+    "median_ms": 1763.6,
+    "p95_ms": 2867.8
+   },
+   "night12_median_ms": 1505.1,
+   "ratio_to_night12": 1.32,
+   "normal": false
+  },
+  "mid": {
+   "main": {
+    "spots": 24,
+    "median_ms": 1566.4,
+    "p95_ms": 2801.3
+   },
+   "night12_median_ms": 1505.1,
+   "ratio_to_night12": 1.04,
+   "normal": true
+  },
+  "after": {
+   "main": {
+    "spots": 24,
+    "median_ms": 1515.0,
+    "p95_ms": 2506.6
+   },
+   "night12_median_ms": 1505.1,
+   "ratio_to_night12": 1.01,
+   "normal": true
+  }
+ },
+ "labels": "normal at most 1881 ms, somewhat slow to 3010 ms, slow above",
+ "jobs": {
+  "speed-before": {
+   "gate": {
+    "quiet": true,
+    "last_two_checks": [
+     {
+      "when": "2026-12-18T02:18:19+08:00",
+      "cpu_pct": 13.5,
+      "clock_pct_of_base": 113.8,
+      "battery_status": 2,
+      "free_mb": 1455,
+      "quiet": true
+     },
+     {
+      "when": "2026-12-18T02:23:25+08:00",
+      "cpu_pct": 13.8,
+      "clock_pct_of_base": 117.3,
+      "battery_status": 2,
+      "free_mb": 2057,
+      "quiet": true
+     }
+    ],
+    "checks_taken": 17
+   },
+   "during": {
+    "samples": 4,
+    "mean_clock_pct_of_base": 177.8,
+    "mean_cpu_pct": 40.9,
+    "min_free_mb": 1411
+   },
+   "after": {
+    "when": "2026-12-18T02:26:07+08:00",
+    "cpu_pct": 35.0,
+    "clock_pct_of_base": 152.9,
+    "battery_status": 2,
+    "free_mb": 1524,
+    "quiet": false
+   }
+  },
+  "cold": {
+   "gate": {
+    "quiet": true,
+    "last_two_checks": [
+     {
+      "when": "2026-12-18T02:38:04+08:00",
+      "cpu_pct": 17.2,
+      "clock_pct_of_base": 123.4,
+      "battery_status": 2,
+      "free_mb": 2657,
+      "quiet": true
+     },
+     {
+      "when": "2026-12-18T02:43:10+08:00",
+      "cpu_pct": 11.4,
+      "clock_pct_of_base": 86.8,
+      "battery_status": 2,
+      "free_mb": 2675,
+      "quiet": true
+     }
+    ],
+    "checks_taken": 4
+   },
+   "during": {
+    "samples": 25,
+    "mean_clock_pct_of_base": 143.1,
+    "mean_cpu_pct": 17.3,
+    "min_free_mb": 1859
+   },
+   "after": {
+    "when": "2026-12-18T02:56:40+08:00",
+    "cpu_pct": 12.9,
+    "clock_pct_of_base": 92.7,
+    "battery_status": 2,
+    "free_mb": 2661,
+    "quiet": true
+   }
+  },
+  "street": {
+   "gate": {
+    "quiet": true,
+    "last_two_checks": [
+     {
+      "when": "2026-12-18T02:56:46+08:00",
+      "cpu_pct": 10.8,
+      "clock_pct_of_base": 104.4,
+      "battery_status": 2,
+      "free_mb": 2647,
+      "quiet": true
+     },
+     {
+      "when": "2026-12-18T03:01:52+08:00",
+      "cpu_pct": 14.0,
+      "clock_pct_of_base": 91.8,
+      "battery_status": 2,
+      "free_mb": 2584,
+      "quiet": true
+     }
+    ],
+    "checks_taken": 2
+   },
+   "during": {
+    "samples": 22,
+    "mean_clock_pct_of_base": 134.5,
+    "mean_cpu_pct": 16.5,
+    "min_free_mb": 2043
+   },
+   "after": {
+    "when": "2026-12-18T03:13:32+08:00",
+    "cpu_pct": 7.0,
+    "clock_pct_of_base": 93.9,
+    "battery_status": 2,
+    "free_mb": 2821,
+    "quiet": true
+   }
+  },
+  "startup": {
+   "gate": {
+    "quiet": true,
+    "last_two_checks": [
+     {
+      "when": "2026-12-18T03:13:45+08:00",
+      "cpu_pct": 9.7,
+      "clock_pct_of_base": 101.7,
+      "battery_status": 2,
+      "free_mb": 2666,
+      "quiet": true
+     },
+     {
+      "when": "2026-12-18T03:18:51+08:00",
+      "cpu_pct": 27.6,
+      "clock_pct_of_base": 96.8,
+      "battery_status": 2,
+      "free_mb": 2713,
+      "quiet": true
+     }
+    ],
+    "checks_taken": 2
+   },
+   "during": {
+    "samples": 4,
+    "mean_clock_pct_of_base": 159.4,
+    "mean_cpu_pct": 17.9,
+    "min_free_mb": 2622
+   },
+   "after": {
+    "when": "2026-12-18T03:21:28+08:00",
+    "cpu_pct": 8.5,
+    "clock_pct_of_base": 99.9,
+    "battery_status": 2,
+    "free_mb": 2922,
+    "quiet": true
+   }
+  },
+  "speed-mid": {
+   "gate": {
+    "quiet": true,
+    "last_two_checks": [
+     {
+      "when": "2026-12-18T03:21:34+08:00",
+      "cpu_pct": 4.1,
+      "clock_pct_of_base": 81.6,
+      "battery_status": 2,
+      "free_mb": 2922,
+      "quiet": true
+     },
+     {
+      "when": "2026-12-18T03:26:40+08:00",
+      "cpu_pct": 9.6,
+      "clock_pct_of_base": 91.3,
+      "battery_status": 2,
+      "free_mb": 2714,
+      "quiet": true
+     }
+    ],
+    "checks_taken": 2
+   },
+   "during": {
+    "samples": 0
+   },
+   "after": {
+    "when": "2026-12-18T03:27:33+08:00",
+    "cpu_pct": 6.9,
+    "clock_pct_of_base": 89.9,
+    "battery_status": 2,
+    "free_mb": 2841,
+    "quiet": true
+   }
+  },
+  "multiway": {
+   "gate": {
+    "quiet": true,
+    "last_two_checks": [
+     {
+      "when": "2026-12-18T03:27:46+08:00",
+      "cpu_pct": 19.1,
+      "clock_pct_of_base": 135.7,
+      "battery_status": 2,
+      "free_mb": 1998,
+      "quiet": true
+     },
+     {
+      "when": "2026-12-18T03:32:52+08:00",
+      "cpu_pct": 8.4,
+      "clock_pct_of_base": 87.1,
+      "battery_status": 2,
+      "free_mb": 2674,
+      "quiet": true
+     }
+    ],
+    "checks_taken": 2
+   },
+   "during": {
+    "samples": 27,
+    "mean_clock_pct_of_base": 155.6,
+    "mean_cpu_pct": 14.9,
+    "min_free_mb": 2191
+   },
+   "after": {
+    "when": "2026-12-18T03:47:11+08:00",
+    "cpu_pct": 10.0,
+    "clock_pct_of_base": 91.8,
+    "battery_status": 2,
+    "free_mb": 2836,
+    "quiet": true
+   }
+  },
+  "speed-after": {
+   "gate": {
+    "quiet": true,
+    "last_two_checks": [
+     {
+      "when": "2026-12-18T03:47:17+08:00",
+      "cpu_pct": 7.8,
+      "clock_pct_of_base": 102.4,
+      "battery_status": 2,
+      "free_mb": 2790,
+      "quiet": true
+     },
+     {
+      "when": "2026-12-18T03:52:23+08:00",
+      "cpu_pct": 9.2,
+      "clock_pct_of_base": 80.5,
+      "battery_status": 2,
+      "free_mb": 2689,
+      "quiet": true
+     }
+    ],
+    "checks_taken": 2
+   },
+   "during": {
+    "samples": 0
+   },
+   "after": {
+    "when": "2026-12-18T03:53:12+08:00",
+    "cpu_pct": 7.6,
+    "clock_pct_of_base": 89.3,
+    "battery_status": 2,
+    "free_mb": 2824,
+    "quiet": true
+   }
+  },
+  "reference": {
+   "gate": {
+    "quiet": true,
+    "last_two_checks": [
+     {
+      "when": "2026-12-18T03:53:18+08:00",
+      "cpu_pct": 8.1,
+      "clock_pct_of_base": 99.5,
+      "battery_status": 2,
+      "free_mb": 2834,
+      "quiet": true
+     },
+     {
+      "when": "2026-12-18T03:58:24+08:00",
+      "cpu_pct": 7.8,
+      "clock_pct_of_base": 79.2,
+      "battery_status": 2,
+      "free_mb": 2673,
+      "quiet": true
+     }
+    ],
+    "checks_taken": 2
+   },
+   "during": {
+    "samples": 3,
+    "mean_clock_pct_of_base": 158.2,
+    "mean_cpu_pct": 16.7,
+    "min_free_mb": 2605
+   },
+   "after": {
+    "when": "2026-12-18T04:00:57+08:00",
+    "cpu_pct": 9.5,
+    "clock_pct_of_base": 107.4,
+    "battery_status": 2,
+    "free_mb": 2670,
+    "quiet": true
+   }
+  },
+  "kernel-use": {
+   "gate": {
+    "quiet": true,
+    "last_two_checks": [
+     {
+      "when": "2026-12-18T04:01:03+08:00",
+      "cpu_pct": 9.6,
+      "clock_pct_of_base": 86.3,
+      "battery_status": 2,
+      "free_mb": 2681,
+      "quiet": true
+     },
+     {
+      "when": "2026-12-18T04:06:09+08:00",
+      "cpu_pct": 10.5,
+      "clock_pct_of_base": 99.9,
+      "battery_status": 2,
+      "free_mb": 2683,
+      "quiet": true
+     }
+    ],
+    "checks_taken": 2
+   },
+   "during": {
+    "samples": 0
+   },
+   "after": {
+    "when": "2026-12-18T04:06:33+08:00",
+    "cpu_pct": 7.4,
+    "clock_pct_of_base": 84.6,
+    "battery_status": 2,
+    "free_mb": 2901,
+    "quiet": true
+   }
+  }
+ },
+ "runner_log": [
+  "2026-12-18T01:01:30+08:00 runner start pid=4856 jobs=['speed-before']",
+  "2026-12-18T01:01:36+08:00 check {\"when\": \"2026-12-18T01:01:36+08:00\", \"cpu_pct\": 61.0, \"clock_pct_of_base\": 145.7, \"battery_status\": 2, \"free_mb\": 1024, \"quiet\": false}",
+  "2026-12-18T01:06:43+08:00 check {\"when\": \"2026-12-18T01:06:43+08:00\", \"cpu_pct\": 44.8, \"clock_pct_of_base\": 176.7, \"battery_status\": 2, \"free_mb\": 713, \"quiet\": false}",
+  "2026-12-18T01:11:50+08:00 check {\"when\": \"2026-12-18T01:11:50+08:00\", \"cpu_pct\": 15.1, \"clock_pct_of_base\": 131.5, \"battery_status\": 2, \"free_mb\": 1044, \"quiet\": true}",
+  "2026-12-18T01:16:57+08:00 check {\"when\": \"2026-12-18T01:16:57+08:00\", \"cpu_pct\": 93.4, \"clock_pct_of_base\": 169.8, \"battery_status\": 2, \"free_mb\": 314, \"quiet\": false}",
+  "2026-12-18T01:22:05+08:00 check {\"when\": \"2026-12-18T01:22:05+08:00\", \"cpu_pct\": 69.5, \"clock_pct_of_base\": 181.5, \"battery_status\": 2, \"free_mb\": 665, \"quiet\": false}",
+  "2026-12-18T01:27:11+08:00 check {\"when\": \"2026-12-18T01:27:11+08:00\", \"cpu_pct\": 74.0, \"clock_pct_of_base\": 172.6, \"battery_status\": 2, \"free_mb\": 1197, \"quiet\": false}",
+  "2026-12-18T01:32:18+08:00 check {\"when\": \"2026-12-18T01:32:18+08:00\", \"cpu_pct\": 48.4, \"clock_pct_of_base\": 181.5, \"battery_status\": 2, \"free_mb\": 1245, \"quiet\": false}",
+  "2026-12-18T01:37:25+08:00 check {\"when\": \"2026-12-18T01:37:25+08:00\", \"cpu_pct\": 58.9, \"clock_pct_of_base\": 150.8, \"battery_status\": 2, \"free_mb\": 938, \"quiet\": false}",
+  "2026-12-18T01:42:32+08:00 check {\"when\": \"2026-12-18T01:42:32+08:00\", \"cpu_pct\": 87.8, \"clock_pct_of_base\": 164.2, \"battery_status\": 2, \"free_mb\": 763, \"quiet\": false}",
+  "2026-12-18T01:47:39+08:00 check {\"when\": \"2026-12-18T01:47:39+08:00\", \"cpu_pct\": 44.2, \"clock_pct_of_base\": 201.6, \"battery_status\": 2, \"free_mb\": 1123, \"quiet\": false}",
+  "2026-12-18T01:52:45+08:00 check {\"when\": \"2026-12-18T01:52:45+08:00\", \"cpu_pct\": 61.4, \"clock_pct_of_base\": 175.9, \"battery_status\": 2, \"free_mb\": 818, \"quiet\": false}",
+  "2026-12-18T01:57:52+08:00 check {\"when\": \"2026-12-18T01:57:52+08:00\", \"cpu_pct\": 32.4, \"clock_pct_of_base\": 175.0, \"battery_status\": 2, \"free_mb\": 833, \"quiet\": false}",
+  "2026-12-18T02:02:59+08:00 check {\"when\": \"2026-12-18T02:02:59+08:00\", \"cpu_pct\": 66.8, \"clock_pct_of_base\": 190.9, \"battery_status\": 2, \"free_mb\": 582, \"quiet\": false}",
+  "2026-12-18T02:08:06+08:00 check {\"when\": \"2026-12-18T02:08:06+08:00\", \"cpu_pct\": 14.4, \"clock_pct_of_base\": 134.8, \"battery_status\": 2, \"free_mb\": 1073, \"quiet\": true}",
+  "2026-12-18T02:13:12+08:00 check {\"when\": \"2026-12-18T02:13:12+08:00\", \"cpu_pct\": 29.3, \"clock_pct_of_base\": 153.8, \"battery_status\": 2, \"free_mb\": 958, \"quiet\": false}",
+  "2026-12-18T02:18:19+08:00 check {\"when\": \"2026-12-18T02:18:19+08:00\", \"cpu_pct\": 13.5, \"clock_pct_of_base\": 113.8, \"battery_status\": 2, \"free_mb\": 1455, \"quiet\": true}",
+  "2026-12-18T02:23:25+08:00 check {\"when\": \"2026-12-18T02:23:25+08:00\", \"cpu_pct\": 13.8, \"clock_pct_of_base\": 117.3, \"battery_status\": 2, \"free_mb\": 2057, \"quiet\": true}",
+  "2026-12-18T02:23:25+08:00 gate speed-before: quiet",
+  "2026-12-18T02:23:25+08:00 start speed-before",
+  "2026-12-18T02:26:01+08:00 exit speed-before rc=0",
+  "2026-12-18T02:26:07+08:00 check {\"when\": \"2026-12-18T02:26:07+08:00\", \"cpu_pct\": 35.0, \"clock_pct_of_base\": 152.9, \"battery_status\": 2, \"free_mb\": 1524, \"quiet\": false, \"after\": \"speed-before\"}",
+  "2026-12-18T02:26:07+08:00 runner done",
+  "2026-12-18T02:27:46+08:00 runner start pid=29984 jobs=['cold', 'street']",
+  "2026-12-18T02:27:52+08:00 check {\"when\": \"2026-12-18T02:27:52+08:00\", \"cpu_pct\": 30.5, \"clock_pct_of_base\": 142.7, \"battery_status\": 2, \"free_mb\": 1260, \"quiet\": false}",
+  "2026-12-18T02:32:58+08:00 check {\"when\": \"2026-12-18T02:32:58+08:00\", \"cpu_pct\": 38.0, \"clock_pct_of_base\": 162.0, \"battery_status\": 2, \"free_mb\": 856, \"quiet\": false}",
+  "2026-12-18T02:38:04+08:00 check {\"when\": \"2026-12-18T02:38:04+08:00\", \"cpu_pct\": 17.2, \"clock_pct_of_base\": 123.4, \"battery_status\": 2, \"free_mb\": 2657, \"quiet\": true}",
+  "2026-12-18T02:43:10+08:00 check {\"when\": \"2026-12-18T02:43:10+08:00\", \"cpu_pct\": 11.4, \"clock_pct_of_base\": 86.8, \"battery_status\": 2, \"free_mb\": 2675, \"quiet\": true}",
+  "2026-12-18T02:43:10+08:00 gate cold: quiet",
+  "2026-12-18T02:43:10+08:00 start cold",
+  "2026-12-18T02:56:34+08:00 exit cold rc=0",
+  "2026-12-18T02:56:40+08:00 check {\"when\": \"2026-12-18T02:56:40+08:00\", \"cpu_pct\": 12.9, \"clock_pct_of_base\": 92.7, \"battery_status\": 2, \"free_mb\": 2661, \"quiet\": true, \"after\": \"cold\"}",
+  "2026-12-18T02:56:46+08:00 check {\"when\": \"2026-12-18T02:56:46+08:00\", \"cpu_pct\": 10.8, \"clock_pct_of_base\": 104.4, \"battery_status\": 2, \"free_mb\": 2647, \"quiet\": true}",
+  "2026-12-18T03:01:52+08:00 check {\"when\": \"2026-12-18T03:01:52+08:00\", \"cpu_pct\": 14.0, \"clock_pct_of_base\": 91.8, \"battery_status\": 2, \"free_mb\": 2584, \"quiet\": true}",
+  "2026-12-18T03:01:52+08:00 gate street: quiet",
+  "2026-12-18T03:01:52+08:00 start street",
+  "2026-12-18T03:13:26+08:00 exit street rc=0",
+  "2026-12-18T03:13:32+08:00 check {\"when\": \"2026-12-18T03:13:32+08:00\", \"cpu_pct\": 7.0, \"clock_pct_of_base\": 93.9, \"battery_status\": 2, \"free_mb\": 2821, \"quiet\": true, \"after\": \"street\"}",
+  "2026-12-18T03:13:32+08:00 runner done",
+  "2026-12-18T03:13:39+08:00 runner start pid=9032 jobs=['startup', 'speed-mid']",
+  "2026-12-18T03:13:45+08:00 check {\"when\": \"2026-12-18T03:13:45+08:00\", \"cpu_pct\": 9.7, \"clock_pct_of_base\": 101.7, \"battery_status\": 2, \"free_mb\": 2666, \"quiet\": true}",
+  "2026-12-18T03:18:51+08:00 check {\"when\": \"2026-12-18T03:18:51+08:00\", \"cpu_pct\": 27.6, \"clock_pct_of_base\": 96.8, \"battery_status\": 2, \"free_mb\": 2713, \"quiet\": true}",
+  "2026-12-18T03:18:51+08:00 gate startup: quiet",
+  "2026-12-18T03:18:51+08:00 start startup-1",
+  "2026-12-18T03:19:45+08:00 exit startup-1 rc=0",
+  "2026-12-18T03:19:45+08:00 start startup-2",
+  "2026-12-18T03:20:34+08:00 exit startup-2 rc=0",
+  "2026-12-18T03:20:34+08:00 start startup-3",
+  "2026-12-18T03:21:22+08:00 exit startup-3 rc=0",
+  "2026-12-18T03:21:28+08:00 check {\"when\": \"2026-12-18T03:21:28+08:00\", \"cpu_pct\": 8.5, \"clock_pct_of_base\": 99.9, \"battery_status\": 2, \"free_mb\": 2922, \"quiet\": true, \"after\": \"startup\"}",
+  "2026-12-18T03:21:34+08:00 check {\"when\": \"2026-12-18T03:21:34+08:00\", \"cpu_pct\": 4.1, \"clock_pct_of_base\": 81.6, \"battery_status\": 2, \"free_mb\": 2922, \"quiet\": true}",
+  "2026-12-18T03:26:40+08:00 check {\"when\": \"2026-12-18T03:26:40+08:00\", \"cpu_pct\": 9.6, \"clock_pct_of_base\": 91.3, \"battery_status\": 2, \"free_mb\": 2714, \"quiet\": true}",
+  "2026-12-18T03:26:40+08:00 gate speed-mid: quiet",
+  "2026-12-18T03:26:40+08:00 start speed-mid",
+  "2026-12-18T03:27:27+08:00 exit speed-mid rc=0",
+  "2026-12-18T03:27:33+08:00 check {\"when\": \"2026-12-18T03:27:33+08:00\", \"cpu_pct\": 6.9, \"clock_pct_of_base\": 89.9, \"battery_status\": 2, \"free_mb\": 2841, \"quiet\": true, \"after\": \"speed-mid\"}",
+  "2026-12-18T03:27:33+08:00 runner done",
+  "2026-12-18T03:27:40+08:00 runner start pid=6072 jobs=['multiway', 'speed-after', 'reference', 'kernel-use']",
+  "2026-12-18T03:27:46+08:00 check {\"when\": \"2026-12-18T03:27:46+08:00\", \"cpu_pct\": 19.1, \"clock_pct_of_base\": 135.7, \"battery_status\": 2, \"free_mb\": 1998, \"quiet\": true}",
+  "2026-12-18T03:32:52+08:00 check {\"when\": \"2026-12-18T03:32:52+08:00\", \"cpu_pct\": 8.4, \"clock_pct_of_base\": 87.1, \"battery_status\": 2, \"free_mb\": 2674, \"quiet\": true}",
+  "2026-12-18T03:32:52+08:00 gate multiway: quiet",
+  "2026-12-18T03:32:52+08:00 start multiway-pass1-A-typical",
+  "2026-12-18T03:33:15+08:00 exit multiway-pass1-A-typical rc=0",
+  "2026-12-18T03:33:15+08:00 start multiway-pass1-A-maximum",
+  "2026-12-18T03:33:22+08:00 exit multiway-pass1-A-maximum rc=0",
+  "2026-12-18T03:33:22+08:00 start multiway-pass1-B-typical",
+  "2026-12-18T03:34:08+08:00 exit multiway-pass1-B-typical rc=0",
+  "2026-12-18T03:34:08+08:00 start multiway-pass1-B-maximum",
+  "2026-12-18T03:34:38+08:00 exit multiway-pass1-B-maximum rc=0",
+  "2026-12-18T03:34:38+08:00 start multiway-pass1-D-typical",
+  "2026-12-18T03:35:23+08:00 exit multiway-pass1-D-typical rc=0",
+  "2026-12-18T03:35:23+08:00 start multiway-pass1-D-maximum",
+  "2026-12-18T03:35:51+08:00 exit multiway-pass1-D-maximum rc=0",
+  "2026-12-18T03:35:51+08:00 start multiway-pass1-C-typical",
+  "2026-12-18T03:36:20+08:00 exit multiway-pass1-C-typical rc=0",
+  "2026-12-18T03:36:20+08:00 start multiway-pass1-C-maximum",
+  "2026-12-18T03:36:27+08:00 exit multiway-pass1-C-maximum rc=0",
+  "2026-12-18T03:36:27+08:00 start multiway-pass2-B-typical",
+  "2026-12-18T03:37:14+08:00 exit multiway-pass2-B-typical rc=0",
+  "2026-12-18T03:37:14+08:00 start multiway-pass2-B-maximum",
+  "2026-12-18T03:37:43+08:00 exit multiway-pass2-B-maximum rc=0",
+  "2026-12-18T03:37:43+08:00 start multiway-pass2-C-typical",
+  "2026-12-18T03:38:12+08:00 exit multiway-pass2-C-typical rc=0",
+  "2026-12-18T03:38:12+08:00 start multiway-pass2-C-maximum",
+  "2026-12-18T03:38:20+08:00 exit multiway-pass2-C-maximum rc=0",
+  "2026-12-18T03:38:20+08:00 start multiway-pass2-A-typical",
+  "2026-12-18T03:38:42+08:00 exit multiway-pass2-A-typical rc=0",
+  "2026-12-18T03:38:42+08:00 start multiway-pass2-A-maximum",
+  "2026-12-18T03:38:48+08:00 exit multiway-pass2-A-maximum rc=0",
+  "2026-12-18T03:38:48+08:00 start multiway-pass2-D-typical",
+  "2026-12-18T03:39:32+08:00 exit multiway-pass2-D-typical rc=0",
+  "2026-12-18T03:39:32+08:00 start multiway-pass2-D-maximum",
+  "2026-12-18T03:40:00+08:00 exit multiway-pass2-D-maximum rc=0",
+  "2026-12-18T03:40:00+08:00 start multiway-pass3-C-typical",
+  "2026-12-18T03:40:29+08:00 exit multiway-pass3-C-typical rc=0",
+  "2026-12-18T03:40:29+08:00 start multiway-pass3-C-maximum",
+  "2026-12-18T03:40:36+08:00 exit multiway-pass3-C-maximum rc=0",
+  "2026-12-18T03:40:36+08:00 start multiway-pass3-D-typical",
+  "2026-12-18T03:41:20+08:00 exit multiway-pass3-D-typical rc=0",
+  "2026-12-18T03:41:20+08:00 start multiway-pass3-D-maximum",
+  "2026-12-18T03:41:47+08:00 exit multiway-pass3-D-maximum rc=0",
+  "2026-12-18T03:41:47+08:00 start multiway-pass3-B-typical",
+  "2026-12-18T03:42:34+08:00 exit multiway-pass3-B-typical rc=0",
+  "2026-12-18T03:42:34+08:00 start multiway-pass3-B-maximum",
+  "2026-12-18T03:43:04+08:00 exit multiway-pass3-B-maximum rc=0",
+  "2026-12-18T03:43:04+08:00 start multiway-pass3-A-typical",
+  "2026-12-18T03:43:27+08:00 exit multiway-pass3-A-typical rc=0",
+  "2026-12-18T03:43:27+08:00 start multiway-pass3-A-maximum",
+  "2026-12-18T03:43:33+08:00 exit multiway-pass3-A-maximum rc=0",
+  "2026-12-18T03:43:33+08:00 start multiway-pass4-D-typical",
+  "2026-12-18T03:44:18+08:00 exit multiway-pass4-D-typical rc=0",
+  "2026-12-18T03:44:18+08:00 start multiway-pass4-D-maximum",
+  "2026-12-18T03:44:47+08:00 exit multiway-pass4-D-maximum rc=0",
+  "2026-12-18T03:44:47+08:00 start multiway-pass4-A-typical",
+  "2026-12-18T03:45:08+08:00 exit multiway-pass4-A-typical rc=0",
+  "2026-12-18T03:45:08+08:00 start multiway-pass4-A-maximum",
+  "2026-12-18T03:45:14+08:00 exit multiway-pass4-A-maximum rc=0",
+  "2026-12-18T03:45:14+08:00 start multiway-pass4-C-typical",
+  "2026-12-18T03:45:42+08:00 exit multiway-pass4-C-typical rc=0",
+  "2026-12-18T03:45:42+08:00 start multiway-pass4-C-maximum",
+  "2026-12-18T03:45:49+08:00 exit multiway-pass4-C-maximum rc=0",
+  "2026-12-18T03:45:49+08:00 start multiway-pass4-B-typical",
+  "2026-12-18T03:46:35+08:00 exit multiway-pass4-B-typical rc=0",
+  "2026-12-18T03:46:35+08:00 start multiway-pass4-B-maximum",
+  "2026-12-18T03:47:05+08:00 exit multiway-pass4-B-maximum rc=0",
+  "2026-12-18T03:47:11+08:00 check {\"when\": \"2026-12-18T03:47:11+08:00\", \"cpu_pct\": 10.0, \"clock_pct_of_base\": 91.8, \"battery_status\": 2, \"free_mb\": 2836, \"quiet\": true, \"after\": \"multiway\"}",
+  "2026-12-18T03:47:17+08:00 check {\"when\": \"2026-12-18T03:47:17+08:00\", \"cpu_pct\": 7.8, \"clock_pct_of_base\": 102.4, \"battery_status\": 2, \"free_mb\": 2790, \"quiet\": true}",
+  "2026-12-18T03:52:23+08:00 check {\"when\": \"2026-12-18T03:52:23+08:00\", \"cpu_pct\": 9.2, \"clock_pct_of_base\": 80.5, \"battery_status\": 2, \"free_mb\": 2689, \"quiet\": true}",
+  "2026-12-18T03:52:23+08:00 gate speed-after: quiet",
+  "2026-12-18T03:52:23+08:00 start speed-after",
+  "2026-12-18T03:53:06+08:00 exit speed-after rc=0",
+  "2026-12-18T03:53:12+08:00 check {\"when\": \"2026-12-18T03:53:12+08:00\", \"cpu_pct\": 7.6, \"clock_pct_of_base\": 89.3, \"battery_status\": 2, \"free_mb\": 2824, \"quiet\": true, \"after\": \"speed-after\"}",
+  "2026-12-18T03:53:18+08:00 check {\"when\": \"2026-12-18T03:53:18+08:00\", \"cpu_pct\": 8.1, \"clock_pct_of_base\": 99.5, \"battery_status\": 2, \"free_mb\": 2834, \"quiet\": true}",
+  "2026-12-18T03:58:24+08:00 check {\"when\": \"2026-12-18T03:58:24+08:00\", \"cpu_pct\": 7.8, \"clock_pct_of_base\": 79.2, \"battery_status\": 2, \"free_mb\": 2673, \"quiet\": true}",
+  "2026-12-18T03:58:24+08:00 gate reference: quiet",
+  "2026-12-18T03:58:24+08:00 start reference",
+  "2026-12-18T04:00:51+08:00 exit reference rc=0",
+  "2026-12-18T04:00:57+08:00 check {\"when\": \"2026-12-18T04:00:57+08:00\", \"cpu_pct\": 9.5, \"clock_pct_of_base\": 107.4, \"battery_status\": 2, \"free_mb\": 2670, \"quiet\": true, \"after\": \"reference\"}",
+  "2026-12-18T04:01:03+08:00 check {\"when\": \"2026-12-18T04:01:03+08:00\", \"cpu_pct\": 9.6, \"clock_pct_of_base\": 86.3, \"battery_status\": 2, \"free_mb\": 2681, \"quiet\": true}",
+  "2026-12-18T04:06:09+08:00 check {\"when\": \"2026-12-18T04:06:09+08:00\", \"cpu_pct\": 10.5, \"clock_pct_of_base\": 99.9, \"battery_status\": 2, \"free_mb\": 2683, \"quiet\": true}",
+  "2026-12-18T04:06:09+08:00 gate kernel-use: quiet",
+  "2026-12-18T04:06:09+08:00 start kernel-use",
+  "2026-12-18T04:06:27+08:00 exit kernel-use rc=0",
+  "2026-12-18T04:06:33+08:00 check {\"when\": \"2026-12-18T04:06:33+08:00\", \"cpu_pct\": 7.4, \"clock_pct_of_base\": 84.6, \"battery_status\": 2, \"free_mb\": 2901, \"quiet\": true, \"after\": \"kernel-use\"}",
+  "2026-12-18T04:06:33+08:00 runner done"
+ ],
+ "night13": {
+  "numpy_vs_night12_same_spot_median_ratio": {
+   "pass1": {
+    "preflop": 4.21,
+    "flop": 3.92,
+    "turn": 4.3,
+    "river": 4.54
+   },
+   "pass2": {
+    "preflop": 3.87,
+    "flop": 3.96,
+    "turn": 4.22,
+    "river": 4.34
+   }
+  },
+  "windows_log_findings": [
+   "Mains power throughout the night 13 timing window",
+   "Power plan Balanced, unchanged",
+   "No processor-throttling or low-memory events logged",
+   "No Defender scan or update install logged during the timing window",
+   "12 Dec 11:43 entered Modern Standby; 11:53 left it by the mains-connect route; no return to the normal user session logged before the restart on 14 Dec 04:00"
+  ],
+  "cause": "not proven"
+ }
+}

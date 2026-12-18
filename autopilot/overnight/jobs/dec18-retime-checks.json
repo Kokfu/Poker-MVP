@@ -1,0 +1,44 @@
+{
+ "reference": {
+  "kernel": "numpy",
+  "spots": 192,
+  "exact_matches": 192,
+  "quiet_gate": {
+   "quiet": true,
+   "last_two_checks": [
+    {
+     "when": "2026-12-18T03:53:18+08:00",
+     "cpu_pct": 8.1,
+     "clock_pct_of_base": 99.5,
+     "battery_status": 2,
+     "free_mb": 2834,
+     "quiet": true
+    },
+    {
+     "when": "2026-12-18T03:58:24+08:00",
+     "cpu_pct": 7.8,
+     "clock_pct_of_base": 79.2,
+     "battery_status": 2,
+     "free_mb": 2673,
+     "quiet": true
+    }
+   ],
+   "checks_taken": 2
+  }
+ },
+ "kernel_use": {
+  "kernel_at_end": {
+   "solver_kernel": "numba"
+  },
+  "fingerprints": "all 24 match",
+  "solver_iterations": 6900,
+  "compiled_iterations": 6900,
+  "spots": 24,
+  "solver_iteration_share_of_request_pct": {
+   "preflop": 54.3,
+   "flop": 76.2,
+   "turn": 68.4,
+   "river": 80.7
+  }
+ }
+}
