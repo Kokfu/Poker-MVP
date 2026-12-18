@@ -1,0 +1,202 @@
+{
+ "rounds": {
+  "round1": {
+   "launcher": [
+    {
+     "case": "numpy",
+     "spot": "river-1-02",
+     "fingerprint_matches": true,
+     "solver_kernel": "numpy",
+     "launch_to_first_ms": 13382.390400045551,
+     "launch_to_ready_ms": 7545.081700023729,
+     "first_request_ms": 5837.308700021822
+    },
+    {
+     "case": "numba-empty",
+     "spot": "river-1-02",
+     "fingerprint_matches": true,
+     "solver_kernel": "numba",
+     "launch_to_first_ms": 12693.966399994679,
+     "launch_to_ready_ms": 11613.150499993935,
+     "first_request_ms": 1080.8159000007436
+    },
+    {
+     "case": "numba-warm",
+     "spot": "river-1-02",
+     "fingerprint_matches": true,
+     "solver_kernel": "numba",
+     "launch_to_first_ms": 6495.187400025316,
+     "launch_to_ready_ms": 5353.100100008305,
+     "first_request_ms": 1142.0873000170104
+    }
+   ],
+   "warmup": [
+    {
+     "case": "numpy",
+     "ready_ms": 20.189400005619973,
+     "with_profile_warmup_ms": 2805.632699979469,
+     "solver_kernel": "numpy"
+    },
+    {
+     "case": "numba-empty",
+     "ready_ms": 6928.211699996609,
+     "with_profile_warmup_ms": 7801.015500037465,
+     "solver_kernel": "numba"
+    },
+    {
+     "case": "numba-warm",
+     "ready_ms": 980.2896999754012,
+     "with_profile_warmup_ms": 1810.23170001572,
+     "solver_kernel": "numba"
+    }
+   ]
+  },
+  "round2": {
+   "launcher": [
+    {
+     "case": "numba-empty",
+     "spot": "river-1-02",
+     "fingerprint_matches": true,
+     "solver_kernel": "numba",
+     "launch_to_first_ms": 12324.65870003216,
+     "launch_to_ready_ms": 11042.061800020747,
+     "first_request_ms": 1282.5969000114128
+    },
+    {
+     "case": "numba-warm",
+     "spot": "river-1-02",
+     "fingerprint_matches": true,
+     "solver_kernel": "numba",
+     "launch_to_first_ms": 6851.448500005063,
+     "launch_to_ready_ms": 5453.04519997444,
+     "first_request_ms": 1398.4033000306226
+    },
+    {
+     "case": "numpy",
+     "spot": "river-1-02",
+     "fingerprint_matches": true,
+     "solver_kernel": "numpy",
+     "launch_to_first_ms": 9279.195000010077,
+     "launch_to_ready_ms": 4305.564200039953,
+     "first_request_ms": 4973.630799970124
+    }
+   ],
+   "warmup": [
+    {
+     "case": "numba-empty",
+     "ready_ms": 6454.029399959836,
+     "with_profile_warmup_ms": 7437.646799953654,
+     "solver_kernel": "numba"
+    },
+    {
+     "case": "numba-warm",
+     "ready_ms": 1028.642499994021,
+     "with_profile_warmup_ms": 1934.4385000295006,
+     "solver_kernel": "numba"
+    },
+    {
+     "case": "numpy",
+     "ready_ms": 18.404200032819062,
+     "with_profile_warmup_ms": 2975.4469000035897,
+     "solver_kernel": "numpy"
+    }
+   ]
+  },
+  "round3": {
+   "launcher": [
+    {
+     "case": "numba-empty",
+     "spot": "river-1-02",
+     "fingerprint_matches": true,
+     "solver_kernel": "numba",
+     "launch_to_first_ms": 12451.193700020667,
+     "launch_to_ready_ms": 11161.324500048067,
+     "first_request_ms": 1289.8691999725997
+    },
+    {
+     "case": "numpy",
+     "spot": "river-1-02",
+     "fingerprint_matches": true,
+     "solver_kernel": "numpy",
+     "launch_to_first_ms": 8968.167899991386,
+     "launch_to_ready_ms": 4399.397300032433,
+     "first_request_ms": 4568.7705999589525
+    },
+    {
+     "case": "numba-warm",
+     "spot": "river-1-02",
+     "fingerprint_matches": true,
+     "solver_kernel": "numba",
+     "launch_to_first_ms": 7032.850400020834,
+     "launch_to_ready_ms": 5849.331200006418,
+     "first_request_ms": 1183.5192000144161
+    }
+   ],
+   "warmup": [
+    {
+     "case": "numba-empty",
+     "ready_ms": 6347.5854999851435,
+     "with_profile_warmup_ms": 7244.254299963359,
+     "solver_kernel": "numba"
+    },
+    {
+     "case": "numpy",
+     "ready_ms": 33.00920000765473,
+     "with_profile_warmup_ms": 2819.786300009582,
+     "solver_kernel": "numpy"
+    },
+    {
+     "case": "numba-warm",
+     "ready_ms": 987.6670999801718,
+     "with_profile_warmup_ms": 1808.5138999740593,
+     "solver_kernel": "numba"
+    }
+   ]
+  }
+ },
+ "median_of_three": {
+  "numpy": {
+   "launch_to_ready_ms": 4399,
+   "first_request_ms": 4974,
+   "launch_to_first_ms": 9279,
+   "ready_ms": 20,
+   "with_profile_warmup_ms": 2820
+  },
+  "numba-empty": {
+   "launch_to_ready_ms": 11161,
+   "first_request_ms": 1283,
+   "launch_to_first_ms": 12451,
+   "ready_ms": 6454,
+   "with_profile_warmup_ms": 7438
+  },
+  "numba-warm": {
+   "launch_to_ready_ms": 5453,
+   "first_request_ms": 1184,
+   "launch_to_first_ms": 6851,
+   "ready_ms": 988,
+   "with_profile_warmup_ms": 1810
+  }
+ },
+ "quiet_gate": {
+  "quiet": true,
+  "last_two_checks": [
+   {
+    "when": "2026-12-18T03:13:45+08:00",
+    "cpu_pct": 9.7,
+    "clock_pct_of_base": 101.7,
+    "battery_status": 2,
+    "free_mb": 2666,
+    "quiet": true
+   },
+   {
+    "when": "2026-12-18T03:18:51+08:00",
+    "cpu_pct": 27.6,
+    "clock_pct_of_base": 96.8,
+    "battery_status": 2,
+    "free_mb": 2713,
+    "quiet": true
+   }
+  ],
+  "checks_taken": 2
+ }
+}
