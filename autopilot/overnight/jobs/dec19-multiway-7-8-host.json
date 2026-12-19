@@ -1,0 +1,223 @@
+{
+ "code": "git archive of 2ddd4fe (main) in a scratch folder",
+ "last_boot": "2026-12-14T10:44:46.3919200+08:00",
+ "logical_processors": 12,
+ "speed_checks": {
+  "before": {
+   "main": {
+    "spots": 24,
+    "median_ms": 948.0,
+    "p95_ms": 1628.3
+   },
+   "night12_median_ms": 1505.1,
+   "ratio_to_night12": 0.63,
+   "normal": true,
+   "label": "normal"
+  },
+  "after": {
+   "main": {
+    "spots": 24,
+    "median_ms": 2096.7,
+    "p95_ms": 3326.7
+   },
+   "night12_median_ms": 1505.1,
+   "ratio_to_night12": 1.39,
+   "normal": false,
+   "label": "somewhat slow"
+  }
+ },
+ "speed_labels": "normal at most 1,881 ms median, somewhat slow to 3,010 ms, slow above (night 12: 1,505 ms)",
+ "jobs": {
+  "speed-before": {
+   "gate": {
+    "quiet": true,
+    "last_two_checks": [
+     {
+      "when": "2026-12-19T18:03:55+08:00",
+      "cpu_pct": 12.0,
+      "clock_pct_of_base": 137.3,
+      "battery_status": 2,
+      "free_mb": 1314,
+      "quiet": true
+     },
+     {
+      "when": "2026-12-19T18:09:01+08:00",
+      "cpu_pct": 18.9,
+      "clock_pct_of_base": 142.1,
+      "battery_status": 2,
+      "free_mb": 1058,
+      "quiet": true
+     }
+    ],
+    "checks_taken": 2
+   },
+   "during": {
+    "samples": 0
+   },
+   "after": {
+    "when": "2026-12-19T18:09:36+08:00",
+    "cpu_pct": 9.9,
+    "clock_pct_of_base": 100.6,
+    "battery_status": 2,
+    "free_mb": 1414,
+    "quiet": true
+   },
+   "first_start": "2026-12-19T18:09:01+08:00",
+   "last_exit": "2026-12-19T18:09:30+08:00",
+   "processes": 1,
+   "nonzero_exits": []
+  },
+  "multiway": {
+   "gate": {
+    "quiet": true,
+    "last_two_checks": [
+     {
+      "when": "2026-12-19T18:09:42+08:00",
+      "cpu_pct": 13.6,
+      "clock_pct_of_base": 119.0,
+      "battery_status": 2,
+      "free_mb": 1354,
+      "quiet": true
+     },
+     {
+      "when": "2026-12-19T18:14:47+08:00",
+      "cpu_pct": 18.3,
+      "clock_pct_of_base": 132.0,
+      "battery_status": 2,
+      "free_mb": 1144,
+      "quiet": true
+     }
+    ],
+    "checks_taken": 2
+   },
+   "during": {
+    "samples": 39,
+    "mean_clock_pct_of_base": 173.3,
+    "mean_cpu_pct": 26.7,
+    "max_cpu_pct": 61.8,
+    "min_free_mb": 760
+   },
+   "after": {
+    "when": "2026-12-19T18:35:32+08:00",
+    "cpu_pct": 20.6,
+    "clock_pct_of_base": 127.2,
+    "battery_status": 2,
+    "free_mb": 1338,
+    "quiet": true
+   },
+   "first_start": "2026-12-19T18:14:47+08:00",
+   "last_exit": "2026-12-19T18:35:25+08:00",
+   "processes": 16,
+   "nonzero_exits": [],
+   "during_split": {
+    "18:14-18:24 (passes 1-2, pass 3 arm A)": {
+     "samples": 16,
+     "mean_clock_pct_of_base": 179.6,
+     "mean_cpu_pct": 23.2,
+     "max_cpu_pct": 61.8,
+     "min_free_mb": 894
+    },
+    "18:24-18:36 (pass 3 arm D, pass 4)": {
+     "samples": 23,
+     "mean_clock_pct_of_base": 169.0,
+     "mean_cpu_pct": 29.1,
+     "max_cpu_pct": 43.6,
+     "min_free_mb": 760
+    }
+   }
+  },
+  "speed-after": {
+   "gate": {
+    "quiet": true,
+    "last_two_checks": [
+     {
+      "when": "2026-12-19T18:35:38+08:00",
+      "cpu_pct": 22.3,
+      "clock_pct_of_base": 106.6,
+      "battery_status": 2,
+      "free_mb": 1436,
+      "quiet": true
+     },
+     {
+      "when": "2026-12-19T18:40:44+08:00",
+      "cpu_pct": 23.5,
+      "clock_pct_of_base": 120.0,
+      "battery_status": 2,
+      "free_mb": 1277,
+      "quiet": true
+     }
+    ],
+    "checks_taken": 2
+   },
+   "during": {
+    "samples": 0
+   },
+   "after": {
+    "when": "2026-12-19T18:41:47+08:00",
+    "cpu_pct": 28.5,
+    "clock_pct_of_base": 154.5,
+    "battery_status": 2,
+    "free_mb": 570,
+    "quiet": false
+   },
+   "first_start": "2026-12-19T18:40:44+08:00",
+   "last_exit": "2026-12-19T18:41:41+08:00",
+   "processes": 1,
+   "nonzero_exits": []
+  }
+ },
+ "file_sha256": {
+  "autopilot/overnight/jobs/dec19-multiway-7-8-timing.py": "f17abad60c3ec53bc9c60afcae474a97f4043e671a456e0829b80965240356ad",
+  "autopilot/overnight/jobs/dec19-multiway-timing.py": "fe718cf9b7f7ec64e1366773e4d10a89c3fa06a79692eb97532a96017031db0e",
+  "autopilot/overnight/time_coach_multiway.py": "77437adc95dc2a9ddba158631c4f4e187cd6aed018be9bb228b4ee505033a120",
+  "export/autopilot/overnight/jobs/dec19-multiway-7-8-timing.py": "f17abad60c3ec53bc9c60afcae474a97f4043e671a456e0829b80965240356ad",
+  "scratch/runner.py": "e25e0638ee8e9c17f9cf0aff7e3cc5b93eddafe9f1cf261d8083263a60b83826",
+  "scratch/hostprobe.py": "42ddcf6574d553b2d766c7abe7bbe0ae3c93da5fdeed005547af4cd648610b9b",
+  "scratch/speed_check.py": "465edb75daa2ab6c2c490abee4d75d18728141395d66ebbd3b63fefa5aad3c7f",
+  "scratch/multiway_rows.py": "2cab3a334b8f4fe099fb93566d6f4e0c9325c5dd3446df7f2f5eb5950de071cc",
+  "scratch/check_cohorts.py": "0dee8f9b21f184885b7eaa749f9ec180a807730b9e01ec6d29760882da0a9f73"
+ },
+ "runner_events": [
+  "2026-12-19T18:03:49+08:00 runner start pid=19880 jobs=['speed-before', 'multiway', 'speed-after'] driver=f17abad60c3ec53bc9c60afcae474a97f4043e671a456e0829b80965240356ad",
+  "2026-12-19T18:09:01+08:00 gate speed-before: quiet",
+  "2026-12-19T18:09:01+08:00 start speed-before",
+  "2026-12-19T18:09:30+08:00 exit speed-before rc=0",
+  "2026-12-19T18:14:47+08:00 gate multiway: quiet",
+  "2026-12-19T18:14:47+08:00 start multiway-pass1-A-typical",
+  "2026-12-19T18:15:30+08:00 exit multiway-pass1-A-typical rc=0",
+  "2026-12-19T18:15:30+08:00 start multiway-pass1-A-maximum",
+  "2026-12-19T18:15:39+08:00 exit multiway-pass1-A-maximum rc=0",
+  "2026-12-19T18:15:39+08:00 start multiway-pass1-D-typical",
+  "2026-12-19T18:17:39+08:00 exit multiway-pass1-D-typical rc=0",
+  "2026-12-19T18:17:39+08:00 start multiway-pass1-D-maximum",
+  "2026-12-19T18:19:02+08:00 exit multiway-pass1-D-maximum rc=0",
+  "2026-12-19T18:19:02+08:00 start multiway-pass2-D-typical",
+  "2026-12-19T18:20:50+08:00 exit multiway-pass2-D-typical rc=0",
+  "2026-12-19T18:20:50+08:00 start multiway-pass2-D-maximum",
+  "2026-12-19T18:22:12+08:00 exit multiway-pass2-D-maximum rc=0",
+  "2026-12-19T18:22:12+08:00 start multiway-pass2-A-typical",
+  "2026-12-19T18:22:53+08:00 exit multiway-pass2-A-typical rc=0",
+  "2026-12-19T18:22:53+08:00 start multiway-pass2-A-maximum",
+  "2026-12-19T18:23:02+08:00 exit multiway-pass2-A-maximum rc=0",
+  "2026-12-19T18:23:02+08:00 start multiway-pass3-A-typical",
+  "2026-12-19T18:23:43+08:00 exit multiway-pass3-A-typical rc=0",
+  "2026-12-19T18:23:43+08:00 start multiway-pass3-A-maximum",
+  "2026-12-19T18:23:52+08:00 exit multiway-pass3-A-maximum rc=0",
+  "2026-12-19T18:23:52+08:00 start multiway-pass3-D-typical",
+  "2026-12-19T18:26:22+08:00 exit multiway-pass3-D-typical rc=0",
+  "2026-12-19T18:26:22+08:00 start multiway-pass3-D-maximum",
+  "2026-12-19T18:28:50+08:00 exit multiway-pass3-D-maximum rc=0",
+  "2026-12-19T18:28:50+08:00 start multiway-pass4-D-typical",
+  "2026-12-19T18:31:47+08:00 exit multiway-pass4-D-typical rc=0",
+  "2026-12-19T18:31:47+08:00 start multiway-pass4-D-maximum",
+  "2026-12-19T18:34:01+08:00 exit multiway-pass4-D-maximum rc=0",
+  "2026-12-19T18:34:01+08:00 start multiway-pass4-A-typical",
+  "2026-12-19T18:35:09+08:00 exit multiway-pass4-A-typical rc=0",
+  "2026-12-19T18:35:09+08:00 start multiway-pass4-A-maximum",
+  "2026-12-19T18:35:25+08:00 exit multiway-pass4-A-maximum rc=0",
+  "2026-12-19T18:40:44+08:00 gate speed-after: quiet",
+  "2026-12-19T18:40:44+08:00 start speed-after",
+  "2026-12-19T18:41:41+08:00 exit speed-after rc=0",
+  "2026-12-19T18:41:47+08:00 runner done"
+ ]
+}

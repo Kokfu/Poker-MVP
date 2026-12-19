@@ -37,7 +37,8 @@ def test_equity_is_seeded_and_ties_split():
     assert first["tie_rate"] == 1.0 and first["equity"] == pytest.approx(0.25)
 
 
-def test_advice_follows_pot_odds():
+def test_advice_follows_pot_odds(monkeypatch):
+    monkeypatch.setenv("POKER_COACH_MULTIWAY_IMPLICIT", "0")  # random hands, so the thresholds below are fixed
     weak = advise_multiway(["7c", "2d"], ["As", "Kh", "Qd"], 3, pot=300, to_call=300, iterations=2000, seed=3)
     assert weak["action"] == "fold" and weak["required_equity"] == pytest.approx(0.5)
     nuts = advise_multiway(["As", "Ad"], ["Ah", "Ac", "7d"], 3, pot=300, to_call=50, iterations=2000, seed=3)
@@ -91,6 +92,7 @@ def test_weighted_sampler_draws_the_joint_conditional_distribution():
 
 
 def test_action_ranges_use_only_the_board_visible_at_each_action(monkeypatch):
+    monkeypatch.setenv("POKER_COACH_MULTIWAY_IMPLICIT", "0")  # only the recorded seats get ranges
     seen = []
     observe = PublicRangeTracker.observe
 
@@ -111,8 +113,8 @@ def test_action_ranges_use_only_the_board_visible_at_each_action(monkeypatch):
 
 
 def test_multiway_action_api_flag_and_validation(store, monkeypatch):
-    monkeypatch.delenv("POKER_COACH_MULTIWAY_RANGES", raising=False)
-    monkeypatch.delenv("POKER_COACH_MULTIWAY_IMPLICIT", raising=False)
+    monkeypatch.setenv("POKER_COACH_MULTIWAY_RANGES", "0")
+    monkeypatch.setenv("POKER_COACH_MULTIWAY_IMPLICIT", "0")
     client = TestClient(main.app)
     path = "/api/coach/multiway"
     request = {"hero_cards": ["As", "Kd"], "opponents": 3, "pot": 150}
@@ -120,7 +122,7 @@ def test_multiway_action_api_flag_and_validation(store, monkeypatch):
     assert client.get(path + "/settings").json() == {"opponent_actions": False, "implicit_range": False}
     assert client.post(path, json={**request, "actions": [action]}).status_code == 422
     assert "opponent_ranges" not in client.post(path, json=request).json()
-    monkeypatch.setenv("POKER_COACH_MULTIWAY_RANGES", "1")
+    monkeypatch.delenv("POKER_COACH_MULTIWAY_RANGES")  # on by default
     assert client.get(path + "/settings").json() == {"opponent_actions": True, "implicit_range": False}
     assert client.post(path, json={**request, "actions": [{**action, "street": "turn"}]}).status_code == 422
     assert client.post(path, json={**request, "actions": [{**action, "seat": 4}]}).status_code == 422

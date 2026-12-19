@@ -44,7 +44,7 @@ def test_implicit_ranges_narrow_postflop_and_allow_action_overlay(board, monkeyp
     for index in untouched:
         assert combined["opponent_ranges"][index] == initial["opponent_ranges"][index]
     assert combined["opponent_ranges"][1] != initial["opponent_ranges"][1]
-    assert "Recorded actions" in combined["note"]
+    assert "For opponents with recorded actions, those actions further narrow the range" in combined["note"]
 
     monkeypatch.setenv("POKER_COACH_MULTIWAY_IMPLICIT", "0")
     actions_only = advise_multiway(*args, actions=(action,))

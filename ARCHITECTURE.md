@@ -39,7 +39,7 @@ Docker Compose runs the FastAPI backend and React/Vite frontend as separate serv
 
 Settlement validates the history and chip conservation before persisting a Coach spot under the selected opponent. An opaque practice hand identifier makes the insert idempotent on retry. The bot carries its completed public profile forward and releases the previous hand's solve memory. Coach computes advice after settlement from the cards and actions visible at each decision. A profile query is limited to rows present when the hand began.
 
-The flagged multiway Coach estimates equity by applying Range Intelligence separately to each active opponent's public actions. It conditions draws on compatible cards across seats and splits ties among all tied players. Its pot-odds heuristic runs independently of the heads-up solver. [Three-to-six seat engine design](DESIGN_MULTIWAY_ENGINE.md)
+The multiway Coach (both settings on by default for 2-7 opponents since December 19, 2026) estimates equity by applying Range Intelligence separately to each active opponent's public actions, starting from a likely preflop-calling range after the flop. It conditions draws on compatible cards across seats and splits ties among all tied players. Its pot-odds heuristic runs independently of the heads-up solver. [Three-to-six seat engine design](DESIGN_MULTIWAY_ENGINE.md)
 
 ## Kuhn CFR research isolation
 

@@ -1,5 +1,5 @@
 from typing import Literal
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, StrictInt, field_validator, model_validator
 from starlette.concurrency import run_in_threadpool
@@ -404,7 +404,7 @@ class CoachMultiwayRequest(BaseModel):
 
 @app.post("/api/coach/multiway")
 def coach_multiway(request: CoachMultiwayRequest):
-    if request.actions and not ranges_enabled():
+    if request.actions and not ranges_enabled(request.opponents):
         raise HTTPException(422, "Multiway opponent actions are disabled.")
     actions = tuple(PublicAction(**action.model_dump()) for action in request.actions)
     return _coach_call(advise_multiway, request.hero_cards, request.board, request.opponents, request.pot,
@@ -412,5 +412,6 @@ def coach_multiway(request: CoachMultiwayRequest):
 
 
 @app.get("/api/coach/multiway/settings")
-def multiway_settings():
-    return {"opponent_actions": ranges_enabled(), "implicit_range": implicit_enabled()}
+def multiway_settings(opponents: int | None = Query(default=None, ge=1, le=8)):
+    """Without `opponents`, the settings for counts where version D is on by default."""
+    return {"opponent_actions": ranges_enabled(opponents), "implicit_range": implicit_enabled(opponents)}

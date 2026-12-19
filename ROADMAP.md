@@ -428,3 +428,5 @@ Built in step 18 (`solver_adaptive_sized`, off by default), pre-registered T1 in
 ## December 12–13, 2026 — Multiway Coach
 
 Both multiway range flags are off by default. The decision used a pre-registered synthetic holdout of 19,000 spots and a timed API check. See the [calibration report](autopilot/overnight/multiway-result-2026-12-12.md).
+
+December 19, 2026: after a re-test against a flat 1.5 s limit, the owner chose to turn both flags on by default ("version D") for 2-7 opponents; `=0` turns either off. With 8 opponents D failed its registered timing test, so both stay off there unless set to `1`. See the [re-test](autopilot/overnight/multiway-retest-result-2026-12-19.md) and the [change](autopilot/overnight/multiway-d-on-result-2026-12-19.md).
