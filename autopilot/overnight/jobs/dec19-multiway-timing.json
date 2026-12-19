@@ -1,0 +1,3080 @@
+{
+ "arm_order_by_pass": [
+  "ABDC",
+  "BCAD",
+  "CDBA",
+  "DACB"
+ ],
+ "arms": {
+  "A": "default",
+  "B": "POKER_COACH_MULTIWAY_RANGES=1 (entered actions)",
+  "C": "POKER_COACH_MULTIWAY_IMPLICIT=1 (likely range)",
+  "D": "both"
+ },
+ "driver": "autopilot/overnight/jobs/dec19-multiway-timing.py",
+ "driver_sha256": "fe718cf9b7f7ec64e1366773e4d10a89c3fa06a79692eb97532a96017031db0e",
+ "imports_from": [
+  "C:\\Users\\kokfu\\OneDrive\\Documents\\Poker\\poker-analyzer-mvp\\.claude\\worktrees\\multiway-retest-f97e8a\\backend\\coach\\multiway.py"
+ ],
+ "rejected_requests": {
+  "pass1-B-maximum.json": [
+   {
+    "opponents": 6,
+    "street": "river",
+    "index": 14,
+    "ms": 2390.79,
+    "detail": "the supplied opponent ranges overlap too heavily to estimate equity"
+   }
+  ],
+  "pass2-B-maximum.json": [
+   {
+    "opponents": 6,
+    "street": "river",
+    "index": 14,
+    "ms": 2472.27,
+    "detail": "the supplied opponent ranges overlap too heavily to estimate equity"
+   }
+  ],
+  "pass3-B-maximum.json": [
+   {
+    "opponents": 6,
+    "street": "river",
+    "index": 14,
+    "ms": 2312.27,
+    "detail": "the supplied opponent ranges overlap too heavily to estimate equity"
+   }
+  ],
+  "pass4-B-maximum.json": [
+   {
+    "opponents": 6,
+    "street": "river",
+    "index": 14,
+    "ms": 2282.49,
+    "detail": "the supplied opponent ranges overlap too heavily to estimate equity"
+   }
+  ]
+ },
+ "percentile_method": "nearest rank",
+ "units": "ms",
+ "typical": {
+  "A": {
+   "2": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 114.9,
+     "p95_ms": 143.0
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 114.9,
+      "p95_ms": 140.8
+     },
+     {
+      "n": 32,
+      "median_ms": 119.8,
+      "p95_ms": 157.4
+     },
+     {
+      "n": 32,
+      "median_ms": 110.3,
+      "p95_ms": 139.2
+     },
+     {
+      "n": 32,
+      "median_ms": 111.0,
+      "p95_ms": 135.0
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 133.4,
+      "p95_ms": 157.4
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 116.1,
+      "p95_ms": 131.3
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 112.2,
+      "p95_ms": 134.6
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 41.6,
+      "p95_ms": 54.0
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 207.4
+   },
+   "3": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 144.8,
+     "p95_ms": 169.9
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 147.6,
+      "p95_ms": 185.3
+     },
+     {
+      "n": 32,
+      "median_ms": 150.7,
+      "p95_ms": 203.8
+     },
+     {
+      "n": 32,
+      "median_ms": 141.2,
+      "p95_ms": 159.9
+     },
+     {
+      "n": 32,
+      "median_ms": 140.1,
+      "p95_ms": 162.7
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 161.5,
+      "p95_ms": 171.2
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 148.0,
+      "p95_ms": 203.8
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 140.6,
+      "p95_ms": 161.2
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 49.8,
+      "p95_ms": 63.5
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 222.3
+   },
+   "4": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 175.5,
+     "p95_ms": 201.2
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 177.2,
+      "p95_ms": 198.6
+     },
+     {
+      "n": 32,
+      "median_ms": 180.4,
+      "p95_ms": 212.9
+     },
+     {
+      "n": 32,
+      "median_ms": 169.7,
+      "p95_ms": 194.4
+     },
+     {
+      "n": 32,
+      "median_ms": 168.2,
+      "p95_ms": 200.7
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 193.0,
+      "p95_ms": 214.5
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 177.1,
+      "p95_ms": 186.5
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 171.8,
+      "p95_ms": 201.9
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 59.5,
+      "p95_ms": 78.7
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 231.9
+   },
+   "5": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 204.7,
+     "p95_ms": 246.4
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 211.7,
+      "p95_ms": 269.5
+     },
+     {
+      "n": 32,
+      "median_ms": 213.3,
+      "p95_ms": 253.2
+     },
+     {
+      "n": 32,
+      "median_ms": 194.3,
+      "p95_ms": 223.6
+     },
+     {
+      "n": 32,
+      "median_ms": 198.1,
+      "p95_ms": 223.0
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 224.6,
+      "p95_ms": 252.4
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 208.1,
+      "p95_ms": 269.5
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 200.9,
+      "p95_ms": 250.8
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 67.7,
+      "p95_ms": 77.5
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 384.6
+   },
+   "6": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 234.4,
+     "p95_ms": 282.7
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 242.0,
+      "p95_ms": 292.0
+     },
+     {
+      "n": 32,
+      "median_ms": 238.7,
+      "p95_ms": 316.8
+     },
+     {
+      "n": 32,
+      "median_ms": 224.6,
+      "p95_ms": 251.6
+     },
+     {
+      "n": 32,
+      "median_ms": 229.1,
+      "p95_ms": 265.9
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 257.3,
+      "p95_ms": 301.0
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 238.4,
+      "p95_ms": 268.2
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 229.3,
+      "p95_ms": 273.4
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 76.7,
+      "p95_ms": 82.7
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 316.9
+   }
+  },
+  "B": {
+   "2": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 227.6,
+     "p95_ms": 303.6
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 247.8,
+      "p95_ms": 319.6
+     },
+     {
+      "n": 32,
+      "median_ms": 229.8,
+      "p95_ms": 301.5
+     },
+     {
+      "n": 32,
+      "median_ms": 221.5,
+      "p95_ms": 289.0
+     },
+     {
+      "n": 32,
+      "median_ms": 221.3,
+      "p95_ms": 299.9
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 213.9,
+      "p95_ms": 319.6
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 238.7,
+      "p95_ms": 280.9
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 277.4,
+      "p95_ms": 311.3
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 167.4,
+      "p95_ms": 216.5
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 343.2
+   },
+   "3": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 279.0,
+     "p95_ms": 562.0
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 333.8,
+      "p95_ms": 737.8
+     },
+     {
+      "n": 32,
+      "median_ms": 278.1,
+      "p95_ms": 386.1
+     },
+     {
+      "n": 32,
+      "median_ms": 258.5,
+      "p95_ms": 352.9
+     },
+     {
+      "n": 32,
+      "median_ms": 273.0,
+      "p95_ms": 371.6
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 249.0,
+      "p95_ms": 276.3
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 307.5,
+      "p95_ms": 366.1
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 360.3,
+      "p95_ms": 737.8
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 244.8,
+      "p95_ms": 427.9
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 739.9
+   },
+   "4": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 324.0,
+     "p95_ms": 621.4
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 547.2,
+      "p95_ms": 645.7
+     },
+     {
+      "n": 32,
+      "median_ms": 320.5,
+      "p95_ms": 375.7
+     },
+     {
+      "n": 32,
+      "median_ms": 305.2,
+      "p95_ms": 364.8
+     },
+     {
+      "n": 32,
+      "median_ms": 304.0,
+      "p95_ms": 385.2
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 343.6,
+      "p95_ms": 643.4
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 339.9,
+      "p95_ms": 602.8
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 359.9,
+      "p95_ms": 630.7
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 207.6,
+      "p95_ms": 369.1
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 652.2
+   },
+   "5": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 407.2,
+     "p95_ms": 704.2
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 458.6,
+      "p95_ms": 904.2
+     },
+     {
+      "n": 32,
+      "median_ms": 416.4,
+      "p95_ms": 501.0
+     },
+     {
+      "n": 32,
+      "median_ms": 379.2,
+      "p95_ms": 417.8
+     },
+     {
+      "n": 32,
+      "median_ms": 384.5,
+      "p95_ms": 458.8
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 407.2,
+      "p95_ms": 497.0
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 416.7,
+      "p95_ms": 547.1
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 425.9,
+      "p95_ms": 904.2
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 260.1,
+      "p95_ms": 454.8
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 926.6
+   },
+   "6": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 520.2,
+     "p95_ms": 1001.6
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 896.1,
+      "p95_ms": 1044.4
+     },
+     {
+      "n": 32,
+      "median_ms": 532.8,
+      "p95_ms": 613.7
+     },
+     {
+      "n": 32,
+      "median_ms": 489.8,
+      "p95_ms": 561.6
+     },
+     {
+      "n": 32,
+      "median_ms": 502.6,
+      "p95_ms": 570.4
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 519.7,
+      "p95_ms": 924.7
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 530.7,
+      "p95_ms": 1005.4
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 572.1,
+      "p95_ms": 1018.2
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 375.3,
+      "p95_ms": 615.0
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 1046.7
+   }
+  },
+  "C": {
+   "2": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 151.9,
+     "p95_ms": 177.8
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 152.8,
+      "p95_ms": 193.9
+     },
+     {
+      "n": 32,
+      "median_ms": 157.4,
+      "p95_ms": 180.5
+     },
+     {
+      "n": 32,
+      "median_ms": 147.7,
+      "p95_ms": 177.8
+     },
+     {
+      "n": 32,
+      "median_ms": 143.7,
+      "p95_ms": 171.3
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 133.7,
+      "p95_ms": 149.4
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 170.6,
+      "p95_ms": 190.7
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 161.7,
+      "p95_ms": 180.5
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 39.3,
+      "p95_ms": 57.3
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 194.9
+   },
+   "3": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 185.7,
+     "p95_ms": 218.9
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 181.6,
+      "p95_ms": 218.9
+     },
+     {
+      "n": 32,
+      "median_ms": 186.4,
+      "p95_ms": 217.3
+     },
+     {
+      "n": 32,
+      "median_ms": 188.9,
+      "p95_ms": 222.7
+     },
+     {
+      "n": 32,
+      "median_ms": 177.3,
+      "p95_ms": 229.9
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 163.7,
+      "p95_ms": 180.0
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 206.3,
+      "p95_ms": 233.4
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 195.7,
+      "p95_ms": 217.3
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 56.2,
+      "p95_ms": 83.0
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 240.8
+   },
+   "4": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 225.7,
+     "p95_ms": 264.8
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 224.6,
+      "p95_ms": 275.6
+     },
+     {
+      "n": 32,
+      "median_ms": 224.9,
+      "p95_ms": 264.4
+     },
+     {
+      "n": 32,
+      "median_ms": 229.5,
+      "p95_ms": 273.2
+     },
+     {
+      "n": 32,
+      "median_ms": 216.6,
+      "p95_ms": 264.8
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 197.0,
+      "p95_ms": 212.3
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 252.9,
+      "p95_ms": 277.5
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 244.2,
+      "p95_ms": 260.6
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 79.1,
+      "p95_ms": 100.9
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 330.9
+   },
+   "5": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 286.8,
+     "p95_ms": 333.3
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 270.8,
+      "p95_ms": 320.9
+     },
+     {
+      "n": 32,
+      "median_ms": 294.7,
+      "p95_ms": 339.2
+     },
+     {
+      "n": 32,
+      "median_ms": 282.2,
+      "p95_ms": 326.4
+     },
+     {
+      "n": 32,
+      "median_ms": 278.0,
+      "p95_ms": 324.7
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 227.3,
+      "p95_ms": 270.0
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 313.2,
+      "p95_ms": 339.2
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 311.2,
+      "p95_ms": 346.1
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 115.9,
+      "p95_ms": 152.8
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 353.3
+   },
+   "6": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 329.5,
+     "p95_ms": 432.9
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 333.2,
+      "p95_ms": 429.0
+     },
+     {
+      "n": 32,
+      "median_ms": 331.4,
+      "p95_ms": 454.3
+     },
+     {
+      "n": 32,
+      "median_ms": 328.9,
+      "p95_ms": 410.3
+     },
+     {
+      "n": 32,
+      "median_ms": 329.5,
+      "p95_ms": 432.9
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 256.2,
+      "p95_ms": 276.2
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 409.0,
+      "p95_ms": 480.3
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 397.0,
+      "p95_ms": 430.3
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 190.9,
+      "p95_ms": 224.1
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 480.5
+   }
+  },
+  "D": {
+   "2": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 223.4,
+     "p95_ms": 298.9
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 227.4,
+      "p95_ms": 296.0
+     },
+     {
+      "n": 32,
+      "median_ms": 228.3,
+      "p95_ms": 442.3
+     },
+     {
+      "n": 32,
+      "median_ms": 222.2,
+      "p95_ms": 287.0
+     },
+     {
+      "n": 32,
+      "median_ms": 215.0,
+      "p95_ms": 282.8
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 212.0,
+      "p95_ms": 267.1
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 226.6,
+      "p95_ms": 263.3
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 280.3,
+      "p95_ms": 333.2
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 160.8,
+      "p95_ms": 217.9
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 499.9
+   },
+   "3": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 270.5,
+     "p95_ms": 351.6
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 281.0,
+      "p95_ms": 352.1
+     },
+     {
+      "n": 32,
+      "median_ms": 271.9,
+      "p95_ms": 367.9
+     },
+     {
+      "n": 32,
+      "median_ms": 269.4,
+      "p95_ms": 375.0
+     },
+     {
+      "n": 32,
+      "median_ms": 264.0,
+      "p95_ms": 335.8
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 266.4,
+      "p95_ms": 299.2
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 277.2,
+      "p95_ms": 401.8
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 323.1,
+      "p95_ms": 367.9
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 193.3,
+      "p95_ms": 237.0
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 406.7
+   },
+   "4": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 302.7,
+     "p95_ms": 364.5
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 306.5,
+      "p95_ms": 376.1
+     },
+     {
+      "n": 32,
+      "median_ms": 307.3,
+      "p95_ms": 366.4
+     },
+     {
+      "n": 32,
+      "median_ms": 304.4,
+      "p95_ms": 354.6
+     },
+     {
+      "n": 32,
+      "median_ms": 294.3,
+      "p95_ms": 338.2
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 317.2,
+      "p95_ms": 364.5
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 292.5,
+      "p95_ms": 340.2
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 334.8,
+      "p95_ms": 376.3
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 187.8,
+      "p95_ms": 236.0
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 382.4
+   },
+   "5": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 385.5,
+     "p95_ms": 441.0
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 394.8,
+      "p95_ms": 434.5
+     },
+     {
+      "n": 32,
+      "median_ms": 397.8,
+      "p95_ms": 467.6
+     },
+     {
+      "n": 32,
+      "median_ms": 383.1,
+      "p95_ms": 432.1
+     },
+     {
+      "n": 32,
+      "median_ms": 369.2,
+      "p95_ms": 442.8
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 400.7,
+      "p95_ms": 452.8
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 380.8,
+      "p95_ms": 425.8
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 403.9,
+      "p95_ms": 443.6
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 252.8,
+      "p95_ms": 292.1
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 530.7
+   },
+   "6": {
+    "pooled": {
+     "n": 128,
+     "median_ms": 494.8,
+     "p95_ms": 570.5
+    },
+    "passes": [
+     {
+      "n": 32,
+      "median_ms": 507.0,
+      "p95_ms": 616.8
+     },
+     {
+      "n": 32,
+      "median_ms": 502.4,
+      "p95_ms": 574.4
+     },
+     {
+      "n": 32,
+      "median_ms": 485.5,
+      "p95_ms": 542.9
+     },
+     {
+      "n": 32,
+      "median_ms": 471.9,
+      "p95_ms": 523.1
+     }
+    ],
+    "pooled_by_street": {
+     "preflop": {
+      "n": 32,
+      "median_ms": 504.5,
+      "p95_ms": 551.5
+     },
+     "flop": {
+      "n": 32,
+      "median_ms": 494.8,
+      "p95_ms": 542.9
+     },
+     "turn": {
+      "n": 32,
+      "median_ms": 522.6,
+      "p95_ms": 620.9
+     },
+     "river": {
+      "n": 32,
+      "median_ms": 339.5,
+      "p95_ms": 379.0
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 628.0
+   }
+  }
+ },
+ "maximum": {
+  "A": {
+   "2": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 43.5,
+     "p95_ms": 61.1
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 44.1,
+      "p95_ms": 67.3
+     },
+     {
+      "n": 16,
+      "median_ms": 47.3,
+      "p95_ms": 95.5
+     },
+     {
+      "n": 16,
+      "median_ms": 41.5,
+      "p95_ms": 52.3
+     },
+     {
+      "n": 16,
+      "median_ms": 42.8,
+      "p95_ms": 48.2
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 43.5,
+      "p95_ms": 61.1
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 95.5
+   },
+   "3": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 51.4,
+     "p95_ms": 59.4
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 52.3,
+      "p95_ms": 58.9
+     },
+     {
+      "n": 16,
+      "median_ms": 52.4,
+      "p95_ms": 65.0
+     },
+     {
+      "n": 16,
+      "median_ms": 50.8,
+      "p95_ms": 59.4
+     },
+     {
+      "n": 16,
+      "median_ms": 50.4,
+      "p95_ms": 65.4
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 51.4,
+      "p95_ms": 59.4
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 65.4
+   },
+   "4": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 59.8,
+     "p95_ms": 69.5
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 59.9,
+      "p95_ms": 70.0
+     },
+     {
+      "n": 16,
+      "median_ms": 62.1,
+      "p95_ms": 90.3
+     },
+     {
+      "n": 16,
+      "median_ms": 57.6,
+      "p95_ms": 61.2
+     },
+     {
+      "n": 16,
+      "median_ms": 58.8,
+      "p95_ms": 69.5
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 59.8,
+      "p95_ms": 69.5
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 90.3
+   },
+   "5": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 67.7,
+     "p95_ms": 79.1
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 68.4,
+      "p95_ms": 79.8
+     },
+     {
+      "n": 16,
+      "median_ms": 69.5,
+      "p95_ms": 75.1
+     },
+     {
+      "n": 16,
+      "median_ms": 66.4,
+      "p95_ms": 93.5
+     },
+     {
+      "n": 16,
+      "median_ms": 67.1,
+      "p95_ms": 79.1
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 67.7,
+      "p95_ms": 79.1
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 93.5
+   },
+   "6": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 76.7,
+     "p95_ms": 97.1
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 80.9,
+      "p95_ms": 107.4
+     },
+     {
+      "n": 16,
+      "median_ms": 77.1,
+      "p95_ms": 86.1
+     },
+     {
+      "n": 16,
+      "median_ms": 74.5,
+      "p95_ms": 83.1
+     },
+     {
+      "n": 16,
+      "median_ms": 76.0,
+      "p95_ms": 105.4
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 76.7,
+      "p95_ms": 97.1
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 107.4
+   }
+  },
+  "B": {
+   "2": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 273.4,
+     "p95_ms": 341.3
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 306.2,
+      "p95_ms": 397.8
+     },
+     {
+      "n": 16,
+      "median_ms": 273.9,
+      "p95_ms": 351.4
+     },
+     {
+      "n": 16,
+      "median_ms": 259.1,
+      "p95_ms": 341.3
+     },
+     {
+      "n": 16,
+      "median_ms": 266.5,
+      "p95_ms": 372.1
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 273.4,
+      "p95_ms": 341.3
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 397.8
+   },
+   "3": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 329.1,
+     "p95_ms": 457.1
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 353.7,
+      "p95_ms": 474.1
+     },
+     {
+      "n": 16,
+      "median_ms": 325.2,
+      "p95_ms": 457.2
+     },
+     {
+      "n": 16,
+      "median_ms": 331.7,
+      "p95_ms": 485.7
+     },
+     {
+      "n": 16,
+      "median_ms": 312.6,
+      "p95_ms": 448.6
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 329.1,
+      "p95_ms": 457.1
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 485.7
+   },
+   "4": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 300.0,
+     "p95_ms": 749.6
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 329.6,
+      "p95_ms": 762.4
+     },
+     {
+      "n": 16,
+      "median_ms": 315.1,
+      "p95_ms": 770.6
+     },
+     {
+      "n": 16,
+      "median_ms": 290.0,
+      "p95_ms": 749.6
+     },
+     {
+      "n": 16,
+      "median_ms": 282.8,
+      "p95_ms": 762.6
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 300.0,
+      "p95_ms": 749.6
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 770.6
+   },
+   "5": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 347.7,
+     "p95_ms": 1251.5
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 361.6,
+      "p95_ms": 1359.8
+     },
+     {
+      "n": 16,
+      "median_ms": 339.0,
+      "p95_ms": 1360.3
+     },
+     {
+      "n": 16,
+      "median_ms": 366.1,
+      "p95_ms": 1251.5
+     },
+     {
+      "n": 16,
+      "median_ms": 321.7,
+      "p95_ms": 1276.5
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 347.7,
+      "p95_ms": 1251.5
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 1360.3
+   },
+   "6": {
+    "pooled": {
+     "n": 60,
+     "median_ms": 452.8,
+     "p95_ms": 2122.2
+    },
+    "passes": [
+     {
+      "n": 15,
+      "median_ms": 488.4,
+      "p95_ms": 2312.8
+     },
+     {
+      "n": 15,
+      "median_ms": 465.3,
+      "p95_ms": 2176.0
+     },
+     {
+      "n": 15,
+      "median_ms": 454.5,
+      "p95_ms": 2122.2
+     },
+     {
+      "n": 15,
+      "median_ms": 443.3,
+      "p95_ms": 2182.6
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 60,
+      "median_ms": 452.8,
+      "p95_ms": 2122.2
+     }
+    },
+    "over_1500_ms": 4,
+    "over_2000_ms": 4,
+    "max_ms": 2312.8
+   }
+  },
+  "C": {
+   "2": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 39.9,
+     "p95_ms": 57.9
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 39.0,
+      "p95_ms": 57.9
+     },
+     {
+      "n": 16,
+      "median_ms": 48.0,
+      "p95_ms": 74.2
+     },
+     {
+      "n": 16,
+      "median_ms": 39.7,
+      "p95_ms": 58.4
+     },
+     {
+      "n": 16,
+      "median_ms": 39.8,
+      "p95_ms": 60.2
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 39.9,
+      "p95_ms": 57.9
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 74.2
+   },
+   "3": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 55.9,
+     "p95_ms": 81.4
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 54.4,
+      "p95_ms": 73.5
+     },
+     {
+      "n": 16,
+      "median_ms": 65.2,
+      "p95_ms": 95.6
+     },
+     {
+      "n": 16,
+      "median_ms": 55.0,
+      "p95_ms": 77.7
+     },
+     {
+      "n": 16,
+      "median_ms": 53.8,
+      "p95_ms": 80.1
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 55.9,
+      "p95_ms": 81.4
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 95.6
+   },
+   "4": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 78.2,
+     "p95_ms": 94.9
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 77.3,
+      "p95_ms": 102.7
+     },
+     {
+      "n": 16,
+      "median_ms": 82.1,
+      "p95_ms": 109.7
+     },
+     {
+      "n": 16,
+      "median_ms": 76.2,
+      "p95_ms": 92.9
+     },
+     {
+      "n": 16,
+      "median_ms": 76.9,
+      "p95_ms": 122.3
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 78.2,
+      "p95_ms": 94.9
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 122.3
+   },
+   "5": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 118.3,
+     "p95_ms": 153.8
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 115.5,
+      "p95_ms": 132.4
+     },
+     {
+      "n": 16,
+      "median_ms": 137.7,
+      "p95_ms": 190.7
+     },
+     {
+      "n": 16,
+      "median_ms": 117.7,
+      "p95_ms": 138.9
+     },
+     {
+      "n": 16,
+      "median_ms": 113.9,
+      "p95_ms": 132.7
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 118.3,
+      "p95_ms": 153.8
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 190.7
+   },
+   "6": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 188.3,
+     "p95_ms": 209.4
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 188.3,
+      "p95_ms": 204.4
+     },
+     {
+      "n": 16,
+      "median_ms": 201.1,
+      "p95_ms": 252.2
+     },
+     {
+      "n": 16,
+      "median_ms": 184.5,
+      "p95_ms": 204.1
+     },
+     {
+      "n": 16,
+      "median_ms": 180.3,
+      "p95_ms": 199.5
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 188.3,
+      "p95_ms": 209.4
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 252.2
+   }
+  },
+  "D": {
+   "2": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 264.1,
+     "p95_ms": 314.9
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 278.0,
+      "p95_ms": 342.9
+     },
+     {
+      "n": 16,
+      "median_ms": 273.3,
+      "p95_ms": 344.3
+     },
+     {
+      "n": 16,
+      "median_ms": 250.1,
+      "p95_ms": 314.9
+     },
+     {
+      "n": 16,
+      "median_ms": 257.9,
+      "p95_ms": 326.4
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 264.1,
+      "p95_ms": 314.9
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 344.3
+   },
+   "3": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 306.0,
+     "p95_ms": 413.5
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 316.5,
+      "p95_ms": 432.9
+     },
+     {
+      "n": 16,
+      "median_ms": 311.6,
+      "p95_ms": 430.6
+     },
+     {
+      "n": 16,
+      "median_ms": 300.5,
+      "p95_ms": 405.7
+     },
+     {
+      "n": 16,
+      "median_ms": 305.6,
+      "p95_ms": 431.1
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 306.0,
+      "p95_ms": 413.5
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 432.9
+   },
+   "4": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 265.2,
+     "p95_ms": 607.3
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 267.9,
+      "p95_ms": 680.8
+     },
+     {
+      "n": 16,
+      "median_ms": 271.7,
+      "p95_ms": 662.2
+     },
+     {
+      "n": 16,
+      "median_ms": 248.4,
+      "p95_ms": 607.3
+     },
+     {
+      "n": 16,
+      "median_ms": 254.3,
+      "p95_ms": 628.8
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 265.2,
+      "p95_ms": 607.3
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 680.8
+   },
+   "5": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 326.9,
+     "p95_ms": 1041.1
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 322.1,
+      "p95_ms": 1092.5
+     },
+     {
+      "n": 16,
+      "median_ms": 346.2,
+      "p95_ms": 1087.1
+     },
+     {
+      "n": 16,
+      "median_ms": 288.6,
+      "p95_ms": 1041.1
+     },
+     {
+      "n": 16,
+      "median_ms": 306.7,
+      "p95_ms": 1087.7
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 326.9,
+      "p95_ms": 1041.1
+     }
+    },
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 1092.5
+   },
+   "6": {
+    "pooled": {
+     "n": 64,
+     "median_ms": 416.9,
+     "p95_ms": 2156.3
+    },
+    "passes": [
+     {
+      "n": 16,
+      "median_ms": 432.2,
+      "p95_ms": 2263.2
+     },
+     {
+      "n": 16,
+      "median_ms": 427.6,
+      "p95_ms": 2188.0
+     },
+     {
+      "n": 16,
+      "median_ms": 419.0,
+      "p95_ms": 2148.2
+     },
+     {
+      "n": 16,
+      "median_ms": 401.2,
+      "p95_ms": 2214.8
+     }
+    ],
+    "pooled_by_street": {
+     "river": {
+      "n": 64,
+      "median_ms": 416.9,
+      "p95_ms": 2156.3
+     }
+    },
+    "over_1500_ms": 8,
+    "over_2000_ms": 8,
+    "max_ms": 2263.2
+   }
+  }
+ },
+ "dec18_pooled": {
+  "typical": {
+   "A": {
+    "2": {
+     "n": 128,
+     "median_ms": 177.2,
+     "p95_ms": 237.9
+    },
+    "3": {
+     "n": 128,
+     "median_ms": 232.7,
+     "p95_ms": 298.2
+    },
+    "5": {
+     "n": 128,
+     "median_ms": 318.2,
+     "p95_ms": 406.5
+    }
+   },
+   "B": {
+    "2": {
+     "n": 128,
+     "median_ms": 370.5,
+     "p95_ms": 487.1
+    },
+    "3": {
+     "n": 128,
+     "median_ms": 435.7,
+     "p95_ms": 601.0
+    },
+    "5": {
+     "n": 128,
+     "median_ms": 619.4,
+     "p95_ms": 744.6
+    }
+   },
+   "C": {
+    "2": {
+     "n": 128,
+     "median_ms": 222.2,
+     "p95_ms": 327.3
+    },
+    "3": {
+     "n": 128,
+     "median_ms": 286.0,
+     "p95_ms": 366.1
+    },
+    "5": {
+     "n": 128,
+     "median_ms": 412.1,
+     "p95_ms": 535.7
+    }
+   },
+   "D": {
+    "2": {
+     "n": 128,
+     "median_ms": 349.4,
+     "p95_ms": 488.2
+    },
+    "3": {
+     "n": 128,
+     "median_ms": 432.2,
+     "p95_ms": 546.8
+    },
+    "5": {
+     "n": 128,
+     "median_ms": 604.1,
+     "p95_ms": 691.2
+    }
+   }
+  },
+  "maximum": {
+   "A": {
+    "2": {
+     "n": 64,
+     "median_ms": 58.1,
+     "p95_ms": 88.8
+    },
+    "3": {
+     "n": 64,
+     "median_ms": 79.8,
+     "p95_ms": 114.9
+    },
+    "5": {
+     "n": 64,
+     "median_ms": 109.8,
+     "p95_ms": 144.0
+    }
+   },
+   "B": {
+    "2": {
+     "n": 64,
+     "median_ms": 427.4,
+     "p95_ms": 504.9
+    },
+    "3": {
+     "n": 64,
+     "median_ms": 514.7,
+     "p95_ms": 701.9
+    },
+    "5": {
+     "n": 64,
+     "median_ms": 553.8,
+     "p95_ms": 1951.5
+    }
+   },
+   "C": {
+    "2": {
+     "n": 64,
+     "median_ms": 57.9,
+     "p95_ms": 76.5
+    },
+    "3": {
+     "n": 64,
+     "median_ms": 88.7,
+     "p95_ms": 118.6
+    },
+    "5": {
+     "n": 64,
+     "median_ms": 181.1,
+     "p95_ms": 212.1
+    }
+   },
+   "D": {
+    "2": {
+     "n": 64,
+     "median_ms": 412.8,
+     "p95_ms": 468.6
+    },
+    "3": {
+     "n": 64,
+     "median_ms": 482.5,
+     "p95_ms": 686.2
+    },
+    "5": {
+     "n": 64,
+     "median_ms": 505.8,
+     "p95_ms": 1600.1
+    }
+   }
+  }
+ },
+ "dec18_passes": {
+  "typical": {
+   "A": {
+    "2": [
+     {
+      "n": 32,
+      "median_ms": 182.9,
+      "p95_ms": 239.2
+     },
+     {
+      "n": 32,
+      "median_ms": 180.2,
+      "p95_ms": 226.3
+     },
+     {
+      "n": 32,
+      "median_ms": 176.1,
+      "p95_ms": 248.3
+     },
+     {
+      "n": 32,
+      "median_ms": 172.2,
+      "p95_ms": 235.1
+     }
+    ],
+    "3": [
+     {
+      "n": 32,
+      "median_ms": 237.6,
+      "p95_ms": 298.2
+     },
+     {
+      "n": 32,
+      "median_ms": 228.9,
+      "p95_ms": 284.4
+     },
+     {
+      "n": 32,
+      "median_ms": 233.2,
+      "p95_ms": 303.7
+     },
+     {
+      "n": 32,
+      "median_ms": 233.9,
+      "p95_ms": 272.3
+     }
+    ],
+    "5": [
+     {
+      "n": 32,
+      "median_ms": 323.7,
+      "p95_ms": 406.5
+     },
+     {
+      "n": 32,
+      "median_ms": 316.5,
+      "p95_ms": 412.5
+     },
+     {
+      "n": 32,
+      "median_ms": 331.5,
+      "p95_ms": 418.9
+     },
+     {
+      "n": 32,
+      "median_ms": 301.0,
+      "p95_ms": 355.0
+     }
+    ]
+   },
+   "B": {
+    "2": [
+     {
+      "n": 32,
+      "median_ms": 366.6,
+      "p95_ms": 475.7
+     },
+     {
+      "n": 32,
+      "median_ms": 378.5,
+      "p95_ms": 468.0
+     },
+     {
+      "n": 32,
+      "median_ms": 385.0,
+      "p95_ms": 522.9
+     },
+     {
+      "n": 32,
+      "median_ms": 350.6,
+      "p95_ms": 458.7
+     }
+    ],
+    "3": [
+     {
+      "n": 32,
+      "median_ms": 434.2,
+      "p95_ms": 612.5
+     },
+     {
+      "n": 32,
+      "median_ms": 436.4,
+      "p95_ms": 576.4
+     },
+     {
+      "n": 32,
+      "median_ms": 445.5,
+      "p95_ms": 602.1
+     },
+     {
+      "n": 32,
+      "median_ms": 427.8,
+      "p95_ms": 602.5
+     }
+    ],
+    "5": [
+     {
+      "n": 32,
+      "median_ms": 614.3,
+      "p95_ms": 699.9
+     },
+     {
+      "n": 32,
+      "median_ms": 630.2,
+      "p95_ms": 748.6
+     },
+     {
+      "n": 32,
+      "median_ms": 622.5,
+      "p95_ms": 764.5
+     },
+     {
+      "n": 32,
+      "median_ms": 615.2,
+      "p95_ms": 744.6
+     }
+    ]
+   },
+   "C": {
+    "2": [
+     {
+      "n": 32,
+      "median_ms": 227.9,
+      "p95_ms": 325.4
+     },
+     {
+      "n": 32,
+      "median_ms": 242.7,
+      "p95_ms": 382.3
+     },
+     {
+      "n": 32,
+      "median_ms": 227.0,
+      "p95_ms": 323.1
+     },
+     {
+      "n": 32,
+      "median_ms": 206.7,
+      "p95_ms": 310.1
+     }
+    ],
+    "3": [
+     {
+      "n": 32,
+      "median_ms": 286.0,
+      "p95_ms": 363.9
+     },
+     {
+      "n": 32,
+      "median_ms": 293.1,
+      "p95_ms": 381.0
+     },
+     {
+      "n": 32,
+      "median_ms": 287.6,
+      "p95_ms": 369.5
+     },
+     {
+      "n": 32,
+      "median_ms": 274.6,
+      "p95_ms": 339.9
+     }
+    ],
+    "5": [
+     {
+      "n": 32,
+      "median_ms": 412.1,
+      "p95_ms": 535.7
+     },
+     {
+      "n": 32,
+      "median_ms": 428.6,
+      "p95_ms": 527.0
+     },
+     {
+      "n": 32,
+      "median_ms": 400.1,
+      "p95_ms": 536.2
+     },
+     {
+      "n": 32,
+      "median_ms": 385.2,
+      "p95_ms": 540.3
+     }
+    ]
+   },
+   "D": {
+    "2": [
+     {
+      "n": 32,
+      "median_ms": 347.9,
+      "p95_ms": 499.4
+     },
+     {
+      "n": 32,
+      "median_ms": 351.1,
+      "p95_ms": 488.2
+     },
+     {
+      "n": 32,
+      "median_ms": 332.7,
+      "p95_ms": 492.1
+     },
+     {
+      "n": 32,
+      "median_ms": 368.0,
+      "p95_ms": 469.0
+     }
+    ],
+    "3": [
+     {
+      "n": 32,
+      "median_ms": 441.7,
+      "p95_ms": 572.3
+     },
+     {
+      "n": 32,
+      "median_ms": 414.0,
+      "p95_ms": 524.5
+     },
+     {
+      "n": 32,
+      "median_ms": 411.6,
+      "p95_ms": 517.6
+     },
+     {
+      "n": 32,
+      "median_ms": 424.5,
+      "p95_ms": 535.7
+     }
+    ],
+    "5": [
+     {
+      "n": 32,
+      "median_ms": 605.7,
+      "p95_ms": 696.6
+     },
+     {
+      "n": 32,
+      "median_ms": 608.4,
+      "p95_ms": 707.5
+     },
+     {
+      "n": 32,
+      "median_ms": 587.9,
+      "p95_ms": 655.9
+     },
+     {
+      "n": 32,
+      "median_ms": 613.2,
+      "p95_ms": 689.9
+     }
+    ]
+   }
+  },
+  "maximum": {
+   "A": {
+    "2": [
+     {
+      "n": 16,
+      "median_ms": 62.7,
+      "p95_ms": 92.7
+     },
+     {
+      "n": 16,
+      "median_ms": 55.3,
+      "p95_ms": 88.8
+     },
+     {
+      "n": 16,
+      "median_ms": 62.1,
+      "p95_ms": 77.0
+     },
+     {
+      "n": 16,
+      "median_ms": 51.9,
+      "p95_ms": 88.9
+     }
+    ],
+    "3": [
+     {
+      "n": 16,
+      "median_ms": 77.7,
+      "p95_ms": 115.4
+     },
+     {
+      "n": 16,
+      "median_ms": 94.3,
+      "p95_ms": 123.1
+     },
+     {
+      "n": 16,
+      "median_ms": 79.7,
+      "p95_ms": 114.9
+     },
+     {
+      "n": 16,
+      "median_ms": 74.6,
+      "p95_ms": 98.1
+     }
+    ],
+    "5": [
+     {
+      "n": 16,
+      "median_ms": 108.8,
+      "p95_ms": 144.7
+     },
+     {
+      "n": 16,
+      "median_ms": 124.1,
+      "p95_ms": 156.1
+     },
+     {
+      "n": 16,
+      "median_ms": 104.0,
+      "p95_ms": 129.6
+     },
+     {
+      "n": 16,
+      "median_ms": 101.8,
+      "p95_ms": 138.0
+     }
+    ]
+   },
+   "B": {
+    "2": [
+     {
+      "n": 16,
+      "median_ms": 418.4,
+      "p95_ms": 536.9
+     },
+     {
+      "n": 16,
+      "median_ms": 421.1,
+      "p95_ms": 498.8
+     },
+     {
+      "n": 16,
+      "median_ms": 435.6,
+      "p95_ms": 507.8
+     },
+     {
+      "n": 16,
+      "median_ms": 429.6,
+      "p95_ms": 544.3
+     }
+    ],
+    "3": [
+     {
+      "n": 16,
+      "median_ms": 501.8,
+      "p95_ms": 711.1
+     },
+     {
+      "n": 16,
+      "median_ms": 490.7,
+      "p95_ms": 670.2
+     },
+     {
+      "n": 16,
+      "median_ms": 511.9,
+      "p95_ms": 747.7
+     },
+     {
+      "n": 16,
+      "median_ms": 539.5,
+      "p95_ms": 728.7
+     }
+    ],
+    "5": [
+     {
+      "n": 16,
+      "median_ms": 541.9,
+      "p95_ms": 2126.2
+     },
+     {
+      "n": 16,
+      "median_ms": 549.1,
+      "p95_ms": 1951.5
+     },
+     {
+      "n": 16,
+      "median_ms": 596.9,
+      "p95_ms": 2046.5
+     },
+     {
+      "n": 16,
+      "median_ms": 547.5,
+      "p95_ms": 2119.5
+     }
+    ]
+   },
+   "C": {
+    "2": [
+     {
+      "n": 16,
+      "median_ms": 59.9,
+      "p95_ms": 77.6
+     },
+     {
+      "n": 16,
+      "median_ms": 59.6,
+      "p95_ms": 69.1
+     },
+     {
+      "n": 16,
+      "median_ms": 54.1,
+      "p95_ms": 76.5
+     },
+     {
+      "n": 16,
+      "median_ms": 57.9,
+      "p95_ms": 93.5
+     }
+    ],
+    "3": [
+     {
+      "n": 16,
+      "median_ms": 88.7,
+      "p95_ms": 119.3
+     },
+     {
+      "n": 16,
+      "median_ms": 86.5,
+      "p95_ms": 116.3
+     },
+     {
+      "n": 16,
+      "median_ms": 88.9,
+      "p95_ms": 123.9
+     },
+     {
+      "n": 16,
+      "median_ms": 91.7,
+      "p95_ms": 134.7
+     }
+    ],
+    "5": [
+     {
+      "n": 16,
+      "median_ms": 185.7,
+      "p95_ms": 217.7
+     },
+     {
+      "n": 16,
+      "median_ms": 183.0,
+      "p95_ms": 244.3
+     },
+     {
+      "n": 16,
+      "median_ms": 186.2,
+      "p95_ms": 219.7
+     },
+     {
+      "n": 16,
+      "median_ms": 175.3,
+      "p95_ms": 204.8
+     }
+    ]
+   },
+   "D": {
+    "2": [
+     {
+      "n": 16,
+      "median_ms": 411.9,
+      "p95_ms": 531.5
+     },
+     {
+      "n": 16,
+      "median_ms": 420.8,
+      "p95_ms": 468.6
+     },
+     {
+      "n": 16,
+      "median_ms": 411.6,
+      "p95_ms": 492.7
+     },
+     {
+      "n": 16,
+      "median_ms": 412.7,
+      "p95_ms": 482.0
+     }
+    ],
+    "3": [
+     {
+      "n": 16,
+      "median_ms": 495.9,
+      "p95_ms": 707.8
+     },
+     {
+      "n": 16,
+      "median_ms": 492.0,
+      "p95_ms": 747.3
+     },
+     {
+      "n": 16,
+      "median_ms": 454.1,
+      "p95_ms": 648.7
+     },
+     {
+      "n": 16,
+      "median_ms": 488.3,
+      "p95_ms": 688.3
+     }
+    ],
+    "5": [
+     {
+      "n": 16,
+      "median_ms": 522.0,
+      "p95_ms": 1600.1
+     },
+     {
+      "n": 16,
+      "median_ms": 511.9,
+      "p95_ms": 1657.5
+     },
+     {
+      "n": 16,
+      "median_ms": 480.2,
+      "p95_ms": 1673.7
+     },
+     {
+      "n": 16,
+      "median_ms": 500.2,
+      "p95_ms": 1719.0
+     }
+    ]
+   }
+  }
+ },
+ "limit": {
+  "typical_pooled_p95_ms": 1500,
+  "opponent_counts": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "registration": "autopilot/prereg-multiway-latency-2026-12-19.md"
+ },
+ "verdict": {
+  "B": {
+   "pooled_p95_at_most_1500": {
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true
+   },
+   "single_passes_over_1500": [],
+   "status": "pass",
+   "highest_pooled_p95_ms": 1001.6
+  },
+  "C": {
+   "pooled_p95_at_most_1500": {
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true
+   },
+   "single_passes_over_1500": [],
+   "status": "pass",
+   "highest_pooled_p95_ms": 432.9
+  },
+  "D": {
+   "pooled_p95_at_most_1500": {
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true
+   },
+   "single_passes_over_1500": [],
+   "status": "pass",
+   "highest_pooled_p95_ms": 570.5
+  }
+ },
+ "registered_order": "D, B, C",
+ "recommended_arm": "D",
+ "long_history_counts": {
+  "A": {
+   "2": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 95.5,
+    "refused_422": []
+   },
+   "3": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 65.4,
+    "refused_422": []
+   },
+   "4": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 90.3,
+    "refused_422": []
+   },
+   "5": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 93.5,
+    "refused_422": []
+   },
+   "6": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 107.4,
+    "refused_422": []
+   }
+  },
+  "B": {
+   "2": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 397.8,
+    "refused_422": []
+   },
+   "3": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 485.7,
+    "refused_422": []
+   },
+   "4": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 770.6,
+    "refused_422": []
+   },
+   "5": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 1360.3,
+    "refused_422": []
+   },
+   "6": {
+    "requests": 60,
+    "over_1500_ms": 4,
+    "over_2000_ms": 4,
+    "max_ms": 2312.8,
+    "refused_422": [
+     2390.79,
+     2472.27,
+     2312.27,
+     2282.49
+    ]
+   }
+  },
+  "C": {
+   "2": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 74.2,
+    "refused_422": []
+   },
+   "3": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 95.6,
+    "refused_422": []
+   },
+   "4": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 122.3,
+    "refused_422": []
+   },
+   "5": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 190.7,
+    "refused_422": []
+   },
+   "6": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 252.2,
+    "refused_422": []
+   }
+  },
+  "D": {
+   "2": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 344.3,
+    "refused_422": []
+   },
+   "3": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 432.9,
+    "refused_422": []
+   },
+   "4": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 680.8,
+    "refused_422": []
+   },
+   "5": {
+    "requests": 64,
+    "over_1500_ms": 0,
+    "over_2000_ms": 0,
+    "max_ms": 1092.5,
+    "refused_422": []
+   },
+   "6": {
+    "requests": 64,
+    "over_1500_ms": 8,
+    "over_2000_ms": 8,
+    "max_ms": 2263.2,
+    "refused_422": []
+   }
+  }
+ },
+ "labels": {
+  "quiet": true,
+  "speed_before": "normal",
+  "speed_after": "normal"
+ },
+ "derived": {
+  "note": "Estimates, not measurements. Not part of the registered verdict.",
+  "pc_speed_vs_dec18": {
+   "arm_A_typical_p95_ratio_dec18_over_dec19": {
+    "2": 1.66,
+    "3": 1.76,
+    "5": 1.65
+   },
+   "factor_used": 1.66
+  },
+  "typical_pooled_p95_at_dec18_speed_ms": {
+   "B": {
+    "2": 504,
+    "3": 933,
+    "4": 1032,
+    "5": 1169,
+    "6": 1663
+   },
+   "C": {
+    "2": 295,
+    "3": 363,
+    "4": 440,
+    "5": 553,
+    "6": 719
+   },
+   "D": {
+    "2": 496,
+    "3": 584,
+    "4": 605,
+    "5": 732,
+    "6": 947
+   }
+  },
+  "long_pooled_p95_at_dec18_speed_ms": {
+   "B": {
+    "5": 2077,
+    "6": 3523
+   },
+   "D": {
+    "5": 1728,
+    "6": 3579
+   }
+  },
+  "B_typical_pooled_without_pass1": {
+   "2": {
+    "n": 96,
+    "median_ms": 223.2,
+    "p95_ms": 298.4
+   },
+   "3": {
+    "n": 96,
+    "median_ms": 273.8,
+    "p95_ms": 371.6
+   },
+   "4": {
+    "n": 96,
+    "median_ms": 308.9,
+    "p95_ms": 382.0
+   },
+   "5": {
+    "n": 96,
+    "median_ms": 392.7,
+    "p95_ms": 462.1
+   },
+   "6": {
+    "n": 96,
+    "median_ms": 503.1,
+    "p95_ms": 606.8
+   }
+  }
+ },
+ "long_history_slow_requests": {
+  "note": "Long fixture index; even indices are the all-raise histories.",
+  "B/5": [
+   {
+    "pass": 1,
+    "over_1500_ms": [],
+    "rejected": []
+   },
+   {
+    "pass": 2,
+    "over_1500_ms": [],
+    "rejected": []
+   },
+   {
+    "pass": 3,
+    "over_1500_ms": [],
+    "rejected": []
+   },
+   {
+    "pass": 4,
+    "over_1500_ms": [],
+    "rejected": []
+   }
+  ],
+  "B/6": [
+   {
+    "pass": 1,
+    "over_1500_ms": [
+     {
+      "index": 2,
+      "ms": 2312.8
+     }
+    ],
+    "rejected": [
+     {
+      "index": 14,
+      "ms": 2390.79
+     }
+    ]
+   },
+   {
+    "pass": 2,
+    "over_1500_ms": [
+     {
+      "index": 2,
+      "ms": 2176.0
+     }
+    ],
+    "rejected": [
+     {
+      "index": 14,
+      "ms": 2472.27
+     }
+    ]
+   },
+   {
+    "pass": 3,
+    "over_1500_ms": [
+     {
+      "index": 2,
+      "ms": 2122.2
+     }
+    ],
+    "rejected": [
+     {
+      "index": 14,
+      "ms": 2312.27
+     }
+    ]
+   },
+   {
+    "pass": 4,
+    "over_1500_ms": [
+     {
+      "index": 2,
+      "ms": 2182.6
+     }
+    ],
+    "rejected": [
+     {
+      "index": 14,
+      "ms": 2282.49
+     }
+    ]
+   }
+  ],
+  "D/5": [
+   {
+    "pass": 1,
+    "over_1500_ms": [],
+    "rejected": []
+   },
+   {
+    "pass": 2,
+    "over_1500_ms": [],
+    "rejected": []
+   },
+   {
+    "pass": 3,
+    "over_1500_ms": [],
+    "rejected": []
+   },
+   {
+    "pass": 4,
+    "over_1500_ms": [],
+    "rejected": []
+   }
+  ],
+  "D/6": [
+   {
+    "pass": 1,
+    "over_1500_ms": [
+     {
+      "index": 2,
+      "ms": 2263.2
+     },
+     {
+      "index": 14,
+      "ms": 2097.8
+     }
+    ],
+    "rejected": []
+   },
+   {
+    "pass": 2,
+    "over_1500_ms": [
+     {
+      "index": 2,
+      "ms": 2188.0
+     },
+     {
+      "index": 14,
+      "ms": 2156.3
+     }
+    ],
+    "rejected": []
+   },
+   {
+    "pass": 3,
+    "over_1500_ms": [
+     {
+      "index": 2,
+      "ms": 2148.2
+     },
+     {
+      "index": 14,
+      "ms": 2093.2
+     }
+    ],
+    "rejected": []
+   },
+   {
+    "pass": 4,
+    "over_1500_ms": [
+     {
+      "index": 2,
+      "ms": 2214.8
+     },
+     {
+      "index": 14,
+      "ms": 2121.2
+     }
+    ],
+    "rejected": []
+   }
+  ]
+ }
+}

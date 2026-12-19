@@ -1,0 +1,248 @@
+{
+ "last_boot": "2026-12-14T10:44:47.5017310+08:00",
+ "logical_processors": 12,
+ "dec18_for_comparison": {
+  "speed_ratio_to_night12": {
+   "mid": 1.04,
+   "after": 1.01
+  },
+  "multiway_during": {
+   "samples": 27,
+   "mean_clock_pct_of_base": 155.6,
+   "mean_cpu_pct": 14.9,
+   "min_free_mb": 2191
+  }
+ },
+ "speed_checks": {
+  "before": {
+   "main": {
+    "spots": 24,
+    "median_ms": 966.3,
+    "p95_ms": 1684.9
+   },
+   "night12_median_ms": 1505.1,
+   "ratio_to_night12": 0.64,
+   "normal": true,
+   "label": "normal"
+  },
+  "after": {
+   "main": {
+    "spots": 24,
+    "median_ms": 889.4,
+    "p95_ms": 1657.3
+   },
+   "night12_median_ms": 1505.1,
+   "ratio_to_night12": 0.59,
+   "normal": true,
+   "label": "normal"
+  }
+ },
+ "speed_labels": "normal at most 1,881 ms median, somewhat slow to 3,010 ms, slow above (night 12: 1,505 ms)",
+ "jobs": {
+  "speed-before": {
+   "gate": {
+    "quiet": true,
+    "last_two_checks": [
+     {
+      "when": "2026-12-19T02:01:34+08:00",
+      "cpu_pct": 24.0,
+      "clock_pct_of_base": 153.5,
+      "battery_status": 2,
+      "free_mb": 1167,
+      "quiet": true
+     },
+     {
+      "when": "2026-12-19T02:06:40+08:00",
+      "cpu_pct": 16.1,
+      "clock_pct_of_base": 119.1,
+      "battery_status": 2,
+      "free_mb": 1475,
+      "quiet": true
+     }
+    ],
+    "checks_taken": 4
+   },
+   "during": {
+    "samples": 0
+   },
+   "after": {
+    "when": "2026-12-19T02:07:16+08:00",
+    "cpu_pct": 14.1,
+    "clock_pct_of_base": 111.9,
+    "battery_status": 2,
+    "free_mb": 1614,
+    "quiet": true
+   },
+   "first_start": "2026-12-19T02:06:40+08:00",
+   "last_exit": "2026-12-19T02:07:10+08:00",
+   "processes": 1,
+   "nonzero_exits": []
+  },
+  "multiway": {
+   "gate": {
+    "quiet": true,
+    "last_two_checks": [
+     {
+      "when": "2026-12-19T02:07:21+08:00",
+      "cpu_pct": 19.2,
+      "clock_pct_of_base": 146.5,
+      "battery_status": 2,
+      "free_mb": 1653,
+      "quiet": true
+     },
+     {
+      "when": "2026-12-19T02:12:27+08:00",
+      "cpu_pct": 12.7,
+      "clock_pct_of_base": 110.0,
+      "battery_status": 2,
+      "free_mb": 1740,
+      "quiet": true
+     }
+    ],
+    "checks_taken": 2
+   },
+   "during": {
+    "samples": 34,
+    "mean_clock_pct_of_base": 160.2,
+    "mean_cpu_pct": 26.8,
+    "max_cpu_pct": 51.7,
+    "min_free_mb": 944
+   },
+   "after": {
+    "when": "2026-12-19T02:30:11+08:00",
+    "cpu_pct": 7.6,
+    "clock_pct_of_base": 107.1,
+    "battery_status": 2,
+    "free_mb": 2567,
+    "quiet": true
+   },
+   "first_start": "2026-12-19T02:12:27+08:00",
+   "last_exit": "2026-12-19T02:30:05+08:00",
+   "processes": 32,
+   "nonzero_exits": []
+  },
+  "speed-after": {
+   "gate": {
+    "quiet": true,
+    "last_two_checks": [
+     {
+      "when": "2026-12-19T02:30:17+08:00",
+      "cpu_pct": 7.4,
+      "clock_pct_of_base": 92.5,
+      "battery_status": 2,
+      "free_mb": 2609,
+      "quiet": true
+     },
+     {
+      "when": "2026-12-19T02:35:22+08:00",
+      "cpu_pct": 13.4,
+      "clock_pct_of_base": 127.4,
+      "battery_status": 2,
+      "free_mb": 2013,
+      "quiet": true
+     }
+    ],
+    "checks_taken": 2
+   },
+   "during": {
+    "samples": 0
+   },
+   "after": {
+    "when": "2026-12-19T02:35:55+08:00",
+    "cpu_pct": 21.9,
+    "clock_pct_of_base": 116.3,
+    "battery_status": 2,
+    "free_mb": 2315,
+    "quiet": true
+   },
+   "first_start": "2026-12-19T02:35:22+08:00",
+   "last_exit": "2026-12-19T02:35:50+08:00",
+   "processes": 1,
+   "nonzero_exits": []
+  }
+ },
+ "file_sha256": {
+  "autopilot/overnight/jobs/dec19-multiway-timing.py": "fe718cf9b7f7ec64e1366773e4d10a89c3fa06a79692eb97532a96017031db0e",
+  "autopilot/overnight/time_coach_multiway.py": "77437adc95dc2a9ddba158631c4f4e187cd6aed018be9bb228b4ee505033a120",
+  "autopilot/overnight/jobs/dec12-13a-timing.py": "aa26001a3b9a7bf2b95a4e1e90f06ceb6c03ffd7bc835a707ed9fe7b8c40a52a",
+  "scratch/runner.py": "93dff2fa3f8447cd20364ea0a8e92dc5d76296d4a05fde05d9f404f3304480d8",
+  "scratch/hostprobe.py": "42ddcf6574d553b2d766c7abe7bbe0ae3c93da5fdeed005547af4cd648610b9b",
+  "scratch/speed_check.py": "84739c9305da8112e7892ffa440b71fc7f8c4c371d0578ffb52d6d732da68a82",
+  "scratch/multiway_rows.py": "2cab3a334b8f4fe099fb93566d6f4e0c9325c5dd3446df7f2f5eb5950de071cc"
+ },
+ "runner_events": [
+  "2026-12-19T01:51:16+08:00 runner start pid=23780 jobs=['speed-before', 'multiway', 'speed-after']",
+  "2026-12-19T02:06:40+08:00 gate speed-before: quiet",
+  "2026-12-19T02:06:40+08:00 start speed-before",
+  "2026-12-19T02:07:10+08:00 exit speed-before rc=0",
+  "2026-12-19T02:12:27+08:00 gate multiway: quiet",
+  "2026-12-19T02:12:27+08:00 start multiway-pass1-A-typical",
+  "2026-12-19T02:12:54+08:00 exit multiway-pass1-A-typical rc=0",
+  "2026-12-19T02:12:54+08:00 start multiway-pass1-A-maximum",
+  "2026-12-19T02:13:00+08:00 exit multiway-pass1-A-maximum rc=0",
+  "2026-12-19T02:13:00+08:00 start multiway-pass1-B-typical",
+  "2026-12-19T02:14:23+08:00 exit multiway-pass1-B-typical rc=0",
+  "2026-12-19T02:14:23+08:00 start multiway-pass1-B-maximum",
+  "2026-12-19T02:15:03+08:00 exit multiway-pass1-B-maximum rc=0",
+  "2026-12-19T02:15:03+08:00 start multiway-pass1-D-typical",
+  "2026-12-19T02:15:57+08:00 exit multiway-pass1-D-typical rc=0",
+  "2026-12-19T02:15:57+08:00 start multiway-pass1-D-maximum",
+  "2026-12-19T02:16:33+08:00 exit multiway-pass1-D-maximum rc=0",
+  "2026-12-19T02:16:33+08:00 start multiway-pass1-C-typical",
+  "2026-12-19T02:17:08+08:00 exit multiway-pass1-C-typical rc=0",
+  "2026-12-19T02:17:08+08:00 start multiway-pass1-C-maximum",
+  "2026-12-19T02:17:17+08:00 exit multiway-pass1-C-maximum rc=0",
+  "2026-12-19T02:17:17+08:00 start multiway-pass2-B-typical",
+  "2026-12-19T02:18:14+08:00 exit multiway-pass2-B-typical rc=0",
+  "2026-12-19T02:18:14+08:00 start multiway-pass2-B-maximum",
+  "2026-12-19T02:18:53+08:00 exit multiway-pass2-B-maximum rc=0",
+  "2026-12-19T02:18:53+08:00 start multiway-pass2-C-typical",
+  "2026-12-19T02:19:28+08:00 exit multiway-pass2-C-typical rc=0",
+  "2026-12-19T02:19:28+08:00 start multiway-pass2-C-maximum",
+  "2026-12-19T02:19:38+08:00 exit multiway-pass2-C-maximum rc=0",
+  "2026-12-19T02:19:38+08:00 start multiway-pass2-A-typical",
+  "2026-12-19T02:20:06+08:00 exit multiway-pass2-A-typical rc=0",
+  "2026-12-19T02:20:06+08:00 start multiway-pass2-A-maximum",
+  "2026-12-19T02:20:12+08:00 exit multiway-pass2-A-maximum rc=0",
+  "2026-12-19T02:20:12+08:00 start multiway-pass2-D-typical",
+  "2026-12-19T02:21:07+08:00 exit multiway-pass2-D-typical rc=0",
+  "2026-12-19T02:21:07+08:00 start multiway-pass2-D-maximum",
+  "2026-12-19T02:21:43+08:00 exit multiway-pass2-D-maximum rc=0",
+  "2026-12-19T02:21:43+08:00 start multiway-pass3-C-typical",
+  "2026-12-19T02:22:18+08:00 exit multiway-pass3-C-typical rc=0",
+  "2026-12-19T02:22:18+08:00 start multiway-pass3-C-maximum",
+  "2026-12-19T02:22:27+08:00 exit multiway-pass3-C-maximum rc=0",
+  "2026-12-19T02:22:27+08:00 start multiway-pass3-D-typical",
+  "2026-12-19T02:23:20+08:00 exit multiway-pass3-D-typical rc=0",
+  "2026-12-19T02:23:20+08:00 start multiway-pass3-D-maximum",
+  "2026-12-19T02:23:54+08:00 exit multiway-pass3-D-maximum rc=0",
+  "2026-12-19T02:23:54+08:00 start multiway-pass3-B-typical",
+  "2026-12-19T02:24:47+08:00 exit multiway-pass3-B-typical rc=0",
+  "2026-12-19T02:24:47+08:00 start multiway-pass3-B-maximum",
+  "2026-12-19T02:25:24+08:00 exit multiway-pass3-B-maximum rc=0",
+  "2026-12-19T02:25:24+08:00 start multiway-pass3-A-typical",
+  "2026-12-19T02:25:48+08:00 exit multiway-pass3-A-typical rc=0",
+  "2026-12-19T02:25:48+08:00 start multiway-pass3-A-maximum",
+  "2026-12-19T02:25:55+08:00 exit multiway-pass3-A-maximum rc=0",
+  "2026-12-19T02:25:55+08:00 start multiway-pass4-D-typical",
+  "2026-12-19T02:26:45+08:00 exit multiway-pass4-D-typical rc=0",
+  "2026-12-19T02:26:45+08:00 start multiway-pass4-D-maximum",
+  "2026-12-19T02:27:20+08:00 exit multiway-pass4-D-maximum rc=0",
+  "2026-12-19T02:27:20+08:00 start multiway-pass4-A-typical",
+  "2026-12-19T02:27:45+08:00 exit multiway-pass4-A-typical rc=0",
+  "2026-12-19T02:27:45+08:00 start multiway-pass4-A-maximum",
+  "2026-12-19T02:27:51+08:00 exit multiway-pass4-A-maximum rc=0",
+  "2026-12-19T02:27:51+08:00 start multiway-pass4-C-typical",
+  "2026-12-19T02:28:25+08:00 exit multiway-pass4-C-typical rc=0",
+  "2026-12-19T02:28:25+08:00 start multiway-pass4-C-maximum",
+  "2026-12-19T02:28:34+08:00 exit multiway-pass4-C-maximum rc=0",
+  "2026-12-19T02:28:34+08:00 start multiway-pass4-B-typical",
+  "2026-12-19T02:29:28+08:00 exit multiway-pass4-B-typical rc=0",
+  "2026-12-19T02:29:28+08:00 start multiway-pass4-B-maximum",
+  "2026-12-19T02:30:05+08:00 exit multiway-pass4-B-maximum rc=0",
+  "2026-12-19T02:35:22+08:00 gate speed-after: quiet",
+  "2026-12-19T02:35:22+08:00 start speed-after",
+  "2026-12-19T02:35:50+08:00 exit speed-after rc=0",
+  "2026-12-19T02:35:55+08:00 runner done"
+ ]
+}
