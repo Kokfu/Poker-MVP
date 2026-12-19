@@ -24,8 +24,24 @@ type Street = keyof typeof STREETS;
 type PublicAction = { seat: number; street: Street; action: keyof typeof PUBLIC_ACTIONS; pot_fraction?: number };
 const pct = (value: number) => `${Math.round(value * 100)}%`;
 
-/** Equity-and-pot-odds advice for pots with two or more opponents. */
-export default function CoachMultiway({ opponents }: { opponents: number }) {
+/** The intro line. It must hold before and after the flop, with or without entered actions. */
+export function multiwayIntro(opponents: number, settings: { opponentActions: boolean; implicitRange: boolean }): string {
+  const estimate = settings.implicitRange
+    ? `With ${opponents} opponents the Coach estimates your equity and compares it with the price of a call. ` +
+      "Before the flop it assumes random hands. From the flop on it gives more weight to hands that could have called preflop."
+    : `With ${opponents} opponents the Coach estimates your equity against ${opponents} random hands and compares it with the price of a call.`;
+  const actions = settings.opponentActions
+    ? " If you like, open Opponent actions and enter what each opponent did to narrow the estimate." : "";
+  return `${estimate}${actions} Saved opponent profiles and the solver work heads-up only.`;
+}
+
+type MultiwaySettings = { opponent_actions?: boolean; implicit_range?: boolean };
+
+/**
+ * Equity-and-pot-odds advice for pots with two or more opponents.
+ * `settings` is only the starting value (for tests); the server's /settings answer replaces it.
+ */
+export default function CoachMultiway({ opponents, settings: initial }: { opponents: number; settings?: MultiwaySettings }) {
   const [heroCards, setHeroCards] = useState<string[]>([]);
   const [board, setBoard] = useState<string[]>([]);
   const [pot, setPot] = useState("150");
@@ -33,7 +49,8 @@ export default function CoachMultiway({ opponents }: { opponents: number }) {
   const [advice, setAdvice] = useState<MultiwayAdvice>();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [useRanges, setUseRanges] = useState(false);
+  const [useRanges, setUseRanges] = useState(initial?.opponent_actions === true);
+  const [implicitRange, setImplicitRange] = useState(initial?.implicit_range === true);
   const [actions, setActions] = useState<PublicAction[]>([]);
   const [newAction, setNewAction] = useState<PublicAction>({ seat: 1, street: "preflop", action: "raise" });
   const [fraction, setFraction] = useState("");
@@ -48,20 +65,24 @@ export default function CoachMultiway({ opponents }: { opponents: number }) {
 
   useEffect(() => {
     const abort = new AbortController();
-    fetch("/api/coach/multiway/settings", { signal: abort.signal }).then(response =>
+    // The settings depend on the opponent count: 8 opponents keep the old default (both off).
+    fetch(`/api/coach/multiway/settings?opponents=${opponents}`, { signal: abort.signal }).then(response =>
       response.ok ? response.json() : null
     ).then(settings => {
-      if (!abort.signal.aborted) setUseRanges(settings?.opponent_actions === true);
+      if (abort.signal.aborted) return;
+      setUseRanges(settings?.opponent_actions === true);
+      setImplicitRange(settings?.implicit_range === true);
     }).catch(() => {});
     return () => abort.abort();
-  }, []);
+  }, [opponents]);
   useEffect(() => () => request.current?.abort(), []);
 
   // Enter anywhere (outside a text field or button) asks for advice, so typed cards need no mouse at all.
   useLayoutEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.key !== "Enter" || event.defaultPrevented || isTypingTarget(event.target)) return;
-      if ((event.target as HTMLElement | null)?.tagName === "BUTTON" || loading || heroCards.length !== 2) return;
+      // A focused button or panel heading (summary) handles its own Enter.
+      if (["BUTTON", "SUMMARY"].includes((event.target as HTMLElement | null)?.tagName ?? "") || loading || heroCards.length !== 2) return;
       event.preventDefault();
       submit();
     }
@@ -129,16 +150,13 @@ export default function CoachMultiway({ opponents }: { opponents: number }) {
 
   return (
     <form className="multiway" onSubmit={submit}>
-      <p className="muted">
-        {useRanges ? `Record public actions to estimate equity against ${opponents} opponent ranges.` :
-          `With ${opponents} opponents the Coach estimates your equity against ${opponents} random hands and compares it with the price of a call. Opponent tracking and the solver work heads-up only.`}
-      </p>
+      <p className="muted">{multiwayIntro(opponents, { opponentActions: useRanges, implicitRange })}</p>
       <div className="setup-cards">
         <CardInput label="Your cards" slots={["Card 1", "Card 2"]} cards={heroCards} onChange={(next) => { setHeroCards(next); clearAdvice(); }} usedCards={heroUsed} keyboard={heroCards.length < 2} />
         <CardInput label="Board" slots={BOARD_SLOTS} cards={board} onChange={changeBoard} usedCards={boardUsed} limit={boardOpen} keyboard={heroCards.length === 2} />
       </div>
-      {useRanges && <fieldset>
-        <legend>Opponent actions</legend>
+      {useRanges && <details className="coach-details multiway-actions">
+        <summary>Opponent actions (optional){actions.length > 0 && ` · ${actions.length} entered`}</summary>
         <div className="setup-row">
           <label>Opponent <select value={newAction.seat} onChange={event => setNewAction(value => ({ ...value, seat: Number(event.target.value) }))}>
             {Array.from({ length: opponents }, (_, index) => <option key={index + 1} value={index + 1}>{index + 1}</option>)}
@@ -160,7 +178,7 @@ export default function CoachMultiway({ opponents }: { opponents: number }) {
             setActions(previous => previous.filter((_, row) => row !== index)); clearAdvice();
             }}>Remove</button>
           </li>)}</ol>}
-      </fieldset>}
+      </details>}
       <div className="setup-row">
         <label>Pot now<input inputMode="numeric" value={pot} onChange={(e) => { setPot(e.target.value); clearAdvice(); }} /></label>
         <label>To call<input inputMode="numeric" value={toCall} onChange={(e) => { setToCall(e.target.value); clearAdvice(); }} /><small>0 if you can check</small></label>

@@ -22,12 +22,27 @@ class PublicAction:
     pot_fraction: float | None = None
 
 
-def ranges_enabled() -> bool:
-    return getenv("POKER_COACH_MULTIWAY_RANGES") == "1"
+# Version D (both settings) failed the 1.5 s p95 limit with 8 opponents on December 19, 2026 (7 was a
+# borderline pass): see autopilot/overnight/multiway-d-on-result-2026-12-19.md. Above this count the old
+# default stays: both settings are off unless set to exactly "1".
+DEFAULT_ON_MAX_OPPONENTS = 7
 
 
-def implicit_enabled() -> bool:
-    return getenv("POKER_COACH_MULTIWAY_IMPLICIT") == "1"
+def _setting_on(name: str, opponents: int | None) -> bool:
+    """On unless set to 0 ("version D", on by default since December 19, 2026), up to DEFAULT_ON_MAX_OPPONENTS."""
+    value = getenv(name)
+    if opponents is not None and opponents > DEFAULT_ON_MAX_OPPONENTS:
+        return value == "1"
+    return value is None or value.strip() != "0"
+
+
+def ranges_enabled(opponents: int | None = None) -> bool:
+    """Whether entered opponent actions are accepted; `opponents=None` means a count where D is on by default."""
+    return _setting_on("POKER_COACH_MULTIWAY_RANGES", opponents)
+
+
+def implicit_enabled(opponents: int | None = None) -> bool:
+    return _setting_on("POKER_COACH_MULTIWAY_IMPLICIT", opponents)
 
 
 def _opponent_ranges(hero, board, opponents, actions, *, implicit=False):
@@ -78,6 +93,27 @@ def _opponent_ranges(hero, board, opponents, actions, *, implicit=False):
     return distributions, summary
 
 
+def _note(opponents: int, actions: tuple[PublicAction, ...], *, implicit: bool) -> str:
+    """Say what the estimate assumed for this request: every sentence must hold for every opponent."""
+    recorded = {action.seat for action in actions}
+    unrecorded = len(recorded) < opponents
+    if implicit:
+        if not actions:
+            return ("The estimate gives more weight to hands that could have called preflop, "
+                    "and compares showdown equity with pot odds.")
+        return ("The estimate gives more weight to hands that could have called preflop. "
+                + ("For opponents with recorded actions, those actions further narrow the range"
+                   if unrecorded else "Recorded actions further narrow each opponent's range")
+                + ", using only the cards visible at the time. "
+                "The estimate compares showdown equity with pot odds.")
+    if not actions:
+        return ("Multiway advice uses equity against random hands and pot odds only. Players who stay in a pot "
+                "usually hold better than random hands, so treat close spots more cautiously.")
+    return ("Recorded actions narrow each acting opponent's range, using only the cards visible at the time. "
+            + ("Opponents without recorded actions are treated as holding random hands. " if unrecorded else "")
+            + "The estimate compares showdown equity with pot odds.")
+
+
 def advise_multiway(hero: list[str], board: list[str], opponents: int, pot: float, to_call: float,
                     iterations: int = DEFAULT_ITERATIONS, seed: int | None = None, *,
                     actions: tuple[PublicAction, ...] = ()) -> dict[str, Any]:
@@ -96,7 +132,7 @@ def advise_multiway(hero: list[str], board: list[str], opponents: int, pot: floa
     if not MIN_OPPONENTS <= opponents <= MAX_OPPONENTS:
         raise ValueError(f"opponents must be {MIN_OPPONENTS}-{MAX_OPPONENTS}")
 
-    implicit = opponents >= 2 and bool(board) and implicit_enabled()
+    implicit = opponents >= 2 and bool(board) and implicit_enabled(opponents)
     distributions, summary = _opponent_ranges(hero, board, opponents, actions, implicit=implicit)
     result = multiway_equity(list(hero), list(board), opponents, iterations, seed, opponent_ranges=distributions)
     equity = result["equity"]
@@ -129,17 +165,7 @@ def advise_multiway(hero: list[str], board: list[str], opponents: int, pot: floa
         action = "raise"
         reason = f"Your {equity:.0%} is far above the {required:.0%} a call needs. Raise for value."
 
-    note = ("Multiway advice uses equity against random hands and pot odds only. Players who stay in a pot "
-            "usually hold better than random hands, so treat close spots more cautiously.")
-    if summary:
-        note = ("Recorded actions reweight each opponent's range using public cards available on that street. "
-                "Opponents without recorded actions have uniform ranges. The estimate compares showdown equity with pot odds.")
-    if implicit:
-        note = ("The estimate starts from hands that could have called preflop and compares showdown equity "
-                "with pot odds.")
-        if actions:
-            note = ("The estimate starts from hands that could have called preflop. Recorded actions further "
-                    "adjust each opponent's range using cards visible at the time.")
+    note = _note(opponents, actions, implicit=implicit)
 
     return {
         "opponents": opponents,

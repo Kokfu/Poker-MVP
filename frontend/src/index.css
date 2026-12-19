@@ -608,6 +608,13 @@ kbd { display: inline-block; min-width: 1.4em; padding: 0 5px; margin: 0 1px; bo
 .coach-amount input.is-typed { border-color: var(--accent); }
 .coach-details { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
 .coach-details > summary { cursor: pointer; color: var(--text-2); font-size: 0.88rem; margin-bottom: 8px; }
+/* Optional multiway opponent actions: a finger-sized heading, and room for the list on a phone. */
+.multiway-actions { margin-bottom: 8px; }
+.multiway-actions > summary { padding: 11px 0; margin-bottom: 0; }
+.multiway-actions[open] > summary { margin-bottom: 4px; }
+.multiway-actions ol { margin: 0 0 8px; padding-left: 22px; }
+.multiway-actions li { margin-bottom: 6px; }
+.multiway-actions li > button { margin-left: 8px; }
 .speed-options { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 4px 0 0; padding: 8px 12px 0; border: 1px solid var(--line); border-radius: 8px; }
 .speed-options legend { padding: 0 6px; font-size: 0.8rem; color: var(--text-2); }
 

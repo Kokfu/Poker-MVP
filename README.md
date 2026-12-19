@@ -10,7 +10,7 @@ Phase 5 is COMPLETE under the owner's revised criterion. The original pool-score
 
 - **`solver` bot** — preflop charts solved offline plus a real-time range solve of every postflop street (discounted CFR over both players' public ranges). Select it anywhere a bot is chosen.
 - **`solver_adaptive` bot** — the same solver, adjusting to confident reads of its opponent's public tendencies (node locking), learned hand by hand.
-- **Coach tab** — enter heads-up hands by clicking cards in a four-colour deck or using the keyboard. The solver recommends a play with action frequencies, postflop EV, and an estimated opponent range. Logging finished hands under an opponent's name builds their profile. **Review** shows your results and possible leaks. **Saved data** shows the database path and controls for deleting logged hands. With **Opponents 2–8**, the default advice compares random-hand equity with pot odds. The optional action model is described below.
+- **Coach tab** — enter heads-up hands by clicking cards in a four-colour deck or using the keyboard. The solver recommends a play with action frequencies, postflop EV, and an estimated opponent range. Logging finished hands under an opponent's name builds their profile. **Review** shows your results and possible leaks. **Saved data** shows the database path and controls for deleting logged hands. With **Opponents 2–8**, the advice compares your equity with pot odds. With 2 to 7 opponents, from the flop on, it gives more weight to hands the opponents could have called with before the flop, and you can also enter what each opponent did, which is optional. Both are described below.
 - **Duplicate-deal evaluation** — every deal is replayed with seats swapped to cancel card luck; learning sessions measure opponent adaptation; a Slumbot bridge benchmarks against a strong outside bot.
 
 ### Fast entry in the Coach
@@ -217,14 +217,22 @@ button. Press **N** after the hand to deal the next one.
 
 To test on a second device, follow the [LAN checklist](docs/practice-table-lan-checklist.md).
 
-To enable optional **Opponent actions** in multiway Coach, set the flag before starting:
+With 2 to 7 opponents, the multiway Coach uses two settings. Both are on unless you turn them off:
+
+- **Likely hands** (`POKER_COACH_MULTIWAY_IMPLICIT`). Before the flop, the Coach counts every hand as equally likely for each opponent. From the flop on, it gives more weight to hands they could have called with before the flop, because players who stay in usually hold better than random hands.
+- **Opponent actions** (`POKER_COACH_MULTIWAY_RANGES`). Under the cards there is a closed **Opponent actions (optional)** panel. Open it if you want to enter what each opponent did, in street order. Each entered action narrows that opponent's likely hands. You can leave it closed. Opponents with no entered actions keep the default estimate.
+
+With 8 opponents, both stay off and the Coach uses random hands, because they were too slow in a timing test with 8 opponents. Setting either one to `1` still turns it on with 8 opponents.
+
+The note under each piece of advice says which of these the estimate used. To turn either one off, set it to `0` before starting. For example, this turns both off, which goes back to equity against random hands:
 
 ```powershell
-$env:POKER_COACH_MULTIWAY_RANGES = '1'
+$env:POKER_COACH_MULTIWAY_IMPLICIT = '0'
+$env:POKER_COACH_MULTIWAY_RANGES = '0'
 & '.\Start Poker Coach.cmd'
 ```
 
-Choose two or more opponents, enter cards and the pot, then record each active opponent's visible actions in street order. The model uses those actions to reweight each opponent's range.
+How far to trust it: the settings made the advice more accurate against simulated opponents with made-up playing styles. Real players may differ. Typical answers take under a second with up to 6 opponents, and up to about 1.5 seconds with 7. With 6 or 7 opponents and a very long entered history (for example 32 raises), one answer can take 2 to 4.5 seconds.
 
 ## Offline agent CLI
 
@@ -346,7 +354,8 @@ The configured ports bind to localhost. The frontend proxies `/api` requests to 
 - `DELETE /api/coach/opponents/{name}` — delete every logged hand for that opponent
 - `GET /api/coach/storage` — database file path, size, hand and opponent counts
 - `DELETE /api/coach/hands?confirm=delete-all` — delete every logged hand for every opponent (the file is compacted afterwards)
-- `POST /api/coach/multiway` — equity vs 1-8 random hands plus pot-odds advice for `hero_cards`, `board`, `opponents`, `pot`, `to_call`
+- `POST /api/coach/multiway` — equity and pot-odds advice for `hero_cards`, `board`, `opponents` (1-8), `pot`, `to_call` and optional `actions` (up to 32 opponent actions). Before the flop, or with one opponent, opponents hold random hands unless actions narrow them
+- `GET /api/coach/multiway/settings?opponents=N` — whether opponent actions and likely hands are on for that many opponents (without `opponents`: for 2-7)
 
 Every registered bot (`random`, `tight`, `aggressive`, `equity`, `expert`, `adaptive`, `range_expert`, `solver`, `solver_adaptive`, `solver_adaptive_gated`, `solver_adaptive_sized`) is accepted wherever the API takes a bot name.
 
@@ -443,7 +452,7 @@ The final Phase 2 backend suite contains 275 passing tests. Retained runtime evi
 
 ## Limitations
 
-- The solver Coach is heads-up only. Multiway pots (2-8 opponents) get a simpler equity-vs-random-hands and pot-odds estimate, which overstates equity against players who chose to stay in.
+- The solver Coach is heads-up only. Multiway pots (2-8 opponents) get a simpler equity and pot-odds estimate. Before the flop it uses random hands, which overstates equity against players who chose to stay in. Its likely-hands model was tested only against simulated opponents.
 - The solver's flop and turn solves value the end of the street by equity over the remaining cards; future-street betting and position after that street are not modelled. Preflop charts value a seen flop by raw equity.
 - Solver decisions take about 1-3 seconds each on a desktop CPU.
 - No tournament structure, rake, antes, or ICM.
