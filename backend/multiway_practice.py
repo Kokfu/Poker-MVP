@@ -52,6 +52,12 @@ class PracticeRoute(APIRoute):
         handle = super().get_route_handler()
 
         async def bounded(request):
+            key = request.headers.get("authorization", "").removeprefix("Bearer ")
+            with _REGISTRY:
+                table = _TABLES.get(key)
+                # A table that stores hands answers only to the host or device that opened it.
+                if table and table.client not in (None, request.scope["coach_client"]):
+                    raise HTTPException(404, "Table unavailable.")
             if request.method == "POST":
                 length = request.headers.get("content-length")
                 if request.headers.get("transfer-encoding") is not None:
@@ -132,7 +138,8 @@ def _save(path: Path, source: str, number: int, document: str):
 
 
 class Practice:
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings, client: str | None = "host"):
+        self.client = client  # "host", a paired device ID, or None for a guest
         self.lock = Lock()
         self.rate_lock = Lock()
         self.rates = {"read": deque(), "write": deque()}
@@ -201,8 +208,8 @@ class Practice:
             self.play(passive(obs, continue_hand=False), timed_out=True)
 
     def persist(self):
-        if self.hand.result is None or self.saved_hand == self.hand_number:
-            return
+        if self.client is None or self.hand.result is None or self.saved_hand == self.hand_number:
+            return  # guest hands last only for the table
         try:
             _save(self.history_path, self.source, self.hand_number, HandHistory.from_hand(self.hand).to_json())
         except (OSError, sqlite3.Error) as error:
@@ -301,7 +308,7 @@ def open_table(request: Request, settings: Settings | None = None):
         for stale in expired:
             with stale.lock:
                 stale.close()
-        table = Practice(settings or Settings())
+        table = Practice(settings or Settings(), request.scope["coach_client"])
         with table.lock:
             table.persist()
             snapshot = table.snapshot()
@@ -344,6 +351,17 @@ def start_next(request: Revision, authorization: Capability = None):
         table.next_hand()
         table.persist()
         return table.snapshot()
+
+
+def close_device_tables(client: str):
+    """Close the tables a removed device had open. Hands it finished stay stored."""
+    with _REGISTRY:
+        tables = [(key, table) for key, table in _TABLES.items() if table.client == client]
+    for key, table in tables:
+        with table.lock:
+            table.close()
+            with _REGISTRY:
+                _TABLES.pop(key, None)
 
 
 @router.delete("/table", status_code=204)

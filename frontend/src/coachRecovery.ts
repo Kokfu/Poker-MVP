@@ -1,4 +1,5 @@
 import type { RawSpot } from "./Coach";
+import { access, coachFetch } from "./device";
 
 export const PREFIX = "coach.manual.v1.";
 export const PREFS = "coach.prefs.v1";
@@ -25,16 +26,6 @@ export type Draft = {
   carryStacks: boolean;
   pending?: string;
 };
-
-export async function access(): Promise<string> {
-  const r = await fetch("/api/coach/access", { cache: "no-store", redirect: "error" });
-  if (r.ok) {
-    const body = await r.json();
-    if (body?.owner === false) return "guest";
-    if (body?.owner === true && /^[a-f0-9]{64}$/.test(body.target)) return body.target;
-  }
-  throw new Error("Cannot verify this Coach server. Reconnect to resume.");
-}
 
 function cards(value: unknown, limit: number): value is string[] {
   return Array.isArray(value) && value.length <= limit &&
@@ -109,6 +100,26 @@ export function recover(target: string) {
   } catch { return { items, error: true }; }
 }
 
+/** Drafts in this browser for any other database, or from when this device was paired. */
+export function strays(target: string) {
+  const targets = new Set<string>();
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      const other = key?.startsWith(PREFIX) ? key.slice(PREFIX.length).split(".")[0] : undefined;
+      if (other && other !== target) targets.add(other);
+    }
+  } catch { return []; }
+  return [...targets].flatMap(other => recover(other).items);
+}
+
+/** Hands typed as a guest have no opponent and no pending save, so a paired device can carry them on. */
+export function adoptGuestDrafts(target: string) {
+  for (const { slot, draft } of recover("guest").items) {
+    if (draft && new Slot(target, slot.id).change({ ...draft, target }) === "ok") slot.change();
+  }
+}
+
 export function eraseRetry(target: string, id: string) {
   const { items, error } = recover(target);
   const item = items.find(entry => entry.slot.id === id);
@@ -121,7 +132,7 @@ export async function eraseHand(target: string, name: string, record: SavedHand)
   const when = new Date(record.created_at).toLocaleString();
   if (!window.confirm(`Permanently delete hand #${record.id} vs ${name} (${record.spot.hero_cards.join(" ")}, ${when})? This removes its browser retry and ALL previous managed backups. Coach will try to back up the hands that remain.`)) return false;
   if (await access() !== target) throw new Error("Database changed. Reload to check history.");
-  const response = await fetch(`/api/coach/hands/${record.id}`, { method: "DELETE", redirect: "error" });
+  const response = await coachFetch(`/api/coach/hands/${record.id}`, { method: "DELETE", redirect: "error" });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
     throw new Error(typeof body.detail === "string" ? body.detail : "Could not delete this hand");

@@ -46,7 +46,7 @@ def test_peer_origin_proxy_and_aliases(local):
             response = guest.request(method, API + path, headers={"X-Forwarded-For": "127.0.0.1"})
             assert response.status_code == 403
     assert guest.get("/api/drills/leaks").status_code == 403
-    assert guest.get(API + "access").json() == {"owner": False}
+    assert guest.get(API + "access").json() == {"level": "guest"}
     assert guest.post(API + "advise", json=HAND).status_code == 403
     assert guest.post(API + "advise", json=SPOT).is_success
     assert owner.get(API + "export").headers["cache-control"] == "no-store"

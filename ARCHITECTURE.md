@@ -337,9 +337,14 @@ completed hands live in a local SQLite file and are replayed through the same
 
 The host's SQLite file is authoritative for Coach history. The browser keeps
 manual drafts and the original unconfirmed save request per database and hand.
-The ASGI owner boundary protects both route spellings and indirect reads
-through Drills and practice review. LAN tables stay in memory with no owner
-hand store. Compose shares a network namespace for its loopback proxy and
+`coach/access.py` gives each request a level (host, paired or guest) in an ASGI
+boundary, using one explicit table of routes, and passes the caller's identity
+to the practice routers so a table answers only to the device that opened it.
+`coach/pairing.py` issues one-time codes and device tokens and keeps token
+hashes in `coach.devices.sqlite`, apart from the hand database so exports,
+backups and restores never touch it. In the browser, `device.ts` adds the token
+to Coach, Drills and practice requests. Guest tables stay in memory with no hand
+store. Compose shares a network namespace for its loopback proxy and
 keeps snapshots in a separate volume.
 
 `coach/portable.py` validates and merges exchange documents by stable hand

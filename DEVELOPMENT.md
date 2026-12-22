@@ -330,8 +330,12 @@ stores them in the `coach-data` volume.
 Set `COACH_DB_PATH` to a disposable database and `COACH_BACKUP_DIR` to a
 private temporary folder before testing. Use a fresh browser profile.
 See [Coach recovery](docs/coach-recovery.md) for data locations and limits.
-Run `python -m pytest -q -p no:cacheprovider test_coach_recovery.py test_coach_completion.py test_practice_table.py`
-from the backend, then `node --test test/coach-recovery.test.mjs` from the
+A new route under `/api/coach`, `/api/drills` or `/api/practice` needs a level in
+`LEVELS` in `backend/coach/access.py`. Until it has one it is host-only and
+`test_coach_pairing.py` fails. In the frontend, call these routes with
+`coachFetch` from `src/device.ts`.
+Run `python -m pytest -q -p no:cacheprovider test_coach_pairing.py test_coach_recovery.py test_coach_completion.py test_practice_table.py`
+from the backend, then `node --test test/coach-recovery.test.mjs test/pairing.test.mjs` from the
 frontend. Build before launcher tests. Vite must preserve Host and mark
 remote peers. Keep the Compose-only local trust setting unset outside
 the supplied loopback-only configuration.
@@ -342,7 +346,7 @@ or POST to `/api/coach/backups/{id}/restore` to preview. Repeat the same
 request with `?confirm=<preview>` to commit. Server validation and a digest
 of both histories guard the transaction. Owner clients can send the target
 from `/api/coach/access` in `X-Coach-Target` with the same 32-hex `save_id`
-on each retry. Legacy clients omitting either field do not get that
+on each retry. A paired client adds its token in `X-Coach-Device`. Legacy clients omitting either field do not get that
 protection. API deletion clients must clear their own drafts.
 
 Hero, board, and shown-villain cards can be typed or clicked from a 52-card

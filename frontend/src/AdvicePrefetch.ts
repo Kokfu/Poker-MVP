@@ -1,3 +1,5 @@
+import { coachFetch } from "./device";
+
 type Candidate = { body: string; controller: AbortController; timer?: ReturnType<typeof setTimeout> };
 
 export class AdvicePrefetch {
@@ -9,7 +11,7 @@ export class AdvicePrefetch {
     const candidate: Candidate = { body, controller: new AbortController() };
     candidate.timer = setTimeout(() => {
       candidate.timer = undefined;
-      void fetch("/api/coach/advise", {
+      void coachFetch("/api/coach/advise", {
         method: "POST", headers: { "Content-Type": "application/json", "X-Coach-Speculative": "1" },
         body, signal: candidate.controller.signal,
       }).then(response => response.body?.cancel()).catch(() => { /* A speculative request has no UI result. */ });

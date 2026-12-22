@@ -1,5 +1,6 @@
 from typing import Literal
-from coach.access import OwnerBoundary
+from coach.access import GUEST, AccessBoundary
+from coach.pairing import router as pairing_router
 from coach.recovery import router as recovery_router
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -40,7 +41,8 @@ app.include_router(drills_router)
 app.include_router(drill_attempts_router)
 app.include_router(leaks_router)
 app.include_router(recovery_router)
-app.add_middleware(OwnerBoundary)
+app.include_router(pairing_router)
+app.add_middleware(AccessBoundary)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type"])
 
 class AnalyzeRequest(BaseModel):
@@ -280,8 +282,8 @@ def coach_advise(request: CoachAdviseRequest, *, cancelled=None):
 
 @app.post("/api/coach/advise", name="coach_advise")
 async def coach_advise_endpoint(request: CoachAdviseRequest, http: Request):
-    if request.opponent and not http.scope["coach_owner"]:
-        raise HTTPException(403, "Saved reads are available only on the host computer.")
+    if request.opponent and http.scope["coach_level"] == GUEST:
+        raise HTTPException(403, "This device is not paired with Coach. Pair it to use saved reads.")
     if http.headers.get("X-Coach-Speculative") == "1":
         from coach.speculation import speculate
 

@@ -1,6 +1,6 @@
 # Recovering Coach hands
 
-Use the **localhost** address printed by the launcher on the host computer. Open **Coach → Saved data** for the live database path, export, import, backups and erase controls. People with access to this computer can read the data. Keep the computer, browser profile, database, backups and downloads private.
+Use the **localhost** address printed by the launcher on the host computer. To use your own phone, [pair it](#pair-your-phone). On the host, open **Coach → Saved data** for the live database path, export, import, backups and erase controls. People with access to this computer can read the data. Keep the computer, browser profile, database, backups and downloads private.
 
 ## Resume a manual hand
 
@@ -41,6 +41,25 @@ Stop active practice tables first. They can save new hands on a timeout. Open **
 
 Downloaded exports, copies under former backup roots, other databases, other browsers and cloud versions are outside these controls. Delete them separately where appropriate. If the browser lost a deletion response, check Saved data and local drafts before retrying. Drill attempts and active in-memory practice sessions are separate. These controls do not guarantee physical media sanitization.
 
+## Pair your phone
+
+Pair your own phone or tablet once to give it full use of Coach.
+
+1. On the host computer, open the localhost address, then **Coach → Saved data → Pair a phone**. A six-digit code appears. It works once, lasts five minutes and stops after five wrong tries.
+2. On the phone, open the Wi-Fi address the launcher prints. Tap **Pair this device**, enter the code and give the phone a name.
+3. The phone says **Paired as** and its name. It stays paired after either device restarts.
+
+A paired device can save hands and use named reads, history, review, Drills and My leaks. Its practice table hands are saved in Coach. Exporting, importing, backups, restoring, erasing and managing devices need the host computer.
+
+To remove a device, use **Remove** or **Remove all devices** in the same place. It is a guest from its next request. Hands it saved stay in Coach. Its open practice tables close, and the hand in progress there is not saved.
+
+**Unsaved hands on a removed phone are kept.** A save that is refused stays on the phone for retry. Guest mode lists every kept hand with its cards and opponent, and discards one only when you ask. Pair the phone again with the same Coach database to resume or save them. A retry uses the original save ID, so a hand is never saved twice. A hand typed as a guest carries over when you pair. If all history was erased on the host, or the database changed, the phone still lists its old hands but cannot save them.
+
+- The pairing and the drafts belong to the address the phone opened. If the host computer gets a new Wi-Fi address, the phone starts again as a guest there, and drafts stay under the old address. Reserving the computer's address in your router avoids this.
+- Clearing the phone's site data, or private browsing, removes the pairing and the drafts. Pair again, and remove the old entry from the list.
+- Open Coach by IP address. A paired phone is treated as a guest at a named address, such as one from an HTTPS proxy.
+- The home network connection is not encrypted. See [what pairing does not protect against](../SECURITY.md).
+
 ## Sharing a table
 
-The launcher exposes the built web page and API directly on a selected Private interface. LAN guests can use anonymous Coach advice, multiway estimates and their own in-memory practice tables with session review. Guest hands do not update owner profiles. Named reads, saved history, Drills, My leaks, downloads, uploads, backups and erasure require host access. A phone on the LAN is a guest even if it belongs to the owner. See the [LAN checks](practice-table-lan-checklist.md) and [access boundary](../SECURITY.md).
+The launcher exposes the built web page and API directly on a selected Private interface. Guests can use anonymous Coach advice, multiway estimates and practice tables with session review. Their hands, including 6-max hands, are not stored and do not update opponent profiles. Everything else needs the host computer or a paired device. A phone is a guest until you pair it. See the [LAN checks](practice-table-lan-checklist.md) and [access levels](../SECURITY.md).

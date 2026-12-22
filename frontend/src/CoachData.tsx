@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { access, eraseHand, eraseLocal, recover, type SavedHand } from "./coachRecovery";
+import { eraseHand, eraseLocal, recover, type SavedHand } from "./coachRecovery";
+import { access, coachFetch } from "./device";
+import { PairedDevices } from "./Pairing";
 import "./CoachData.css";
 
 type Storage = { path: string; size_bytes: number; hands: number; opponents: number };
@@ -14,7 +16,7 @@ function formatBytes(bytes: number): string {
 }
 
 async function request(path: string, method = "GET", body?: File) {
-  const response = await fetch("/api/coach/" + path, { method, body, redirect: "error", cache: "no-store" });
+  const response = await coachFetch("/api/coach/" + path, { method, body, redirect: "error", cache: "no-store" });
   if (!response.ok) {
     const message = (await response.json().catch(() => ({}))).detail;
     throw new Error(typeof message === "string" ? message : "Request failed. Refresh to check the current history.");
@@ -105,6 +107,7 @@ export default function CoachData({ target, opponents, onChanged }: Props) {
       {notice && <p className="coach-notice" role="status">{notice}</p>}
       {error && <p className="error" role="alert">{error}</p>}
     </div>
+    <PairedDevices />
     <div className="recovery-grid">
       <section>
         <h4>Move saved hands</h4>

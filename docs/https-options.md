@@ -59,7 +59,8 @@ For remote reverse proxies, preserve the original Host, overwrite
 `X-Coach-Guest` with `1` on all proxied requests, and restrict access to
 the intended devices. Do not share a relay that rewrites remote requests to
 look like direct localhost traffic. Before use, verify that the phone gets
-`{"owner":false}` from `/api/coach/access` and HTTP 403 from
+`{"level":"guest"}` from `/api/coach/access` and HTTP 403 from
 `/api/coach/storage`. If the proxy cannot guarantee guest isolation, keep
-it off. Proxied clients can share a rate-limit bucket. These options
+it off. A device cannot pair or stay paired through a named address, because the
+server accepts paired requests only at an IP address. Proxied clients can share a rate-limit bucket. These options
 are setup notes only.

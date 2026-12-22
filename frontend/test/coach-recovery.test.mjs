@@ -29,7 +29,7 @@ test("manual Coach browser recovery", async t => {
     const sent = [];
     let server = target;
     scenario.mock.method(globalThis, "fetch", async (url, request) => {
-      if (url === "/api/coach/access") return Response.json({ owner: true, target: server });
+      if (url === "/api/coach/access") return Response.json({ level: "host", target: server });
       assert.equal(request.headers["X-Coach-Target"], target);
       sent.push(request.body);
       if (sent.length === 1) throw new Error("lost");

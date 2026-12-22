@@ -3,7 +3,8 @@ import { isTypingTarget } from "./CardInput";
 import DrillAttempts from "./DrillAttempts";
 import { ACTION_NAMES, actionName, CATEGORIES, DrillCards, DrillHistory, drillRequest, type Action, type Category, type Choice, type HistoryEntry } from "./DrillDisplay";
 import MyLeaks from "./MyLeaks";
-import { access } from "./coachRecovery";
+import { whoami } from "./device";
+import { PairThisDevice } from "./Pairing";
 import "./drills.css";
 
 type Spot = {
@@ -79,12 +80,16 @@ type View = "drills" | "leaks";
 type DrillProps = { view: View; onViewChange: (view: View) => void };
 
 export default function Drills(props: DrillProps) {
-  const [owner, setOwner] = useState<boolean>();
+  const [level, setLevel] = useState<"host" | "paired" | "guest" | "offline">();
   useEffect(() => {
-    access().then(target => setOwner(target !== "guest")).catch(() => setOwner(false));
+    whoami().then(found => setLevel(found.level)).catch(() => setLevel("offline"));
   }, []);
-  if (owner === undefined) return <p role="status">Checking access…</p>;
-  return owner ? <OwnerDrills {...props} /> : <p>Open Coach on the host computer to use Drills and My leaks. Guests can play at the practice table.</p>;
+  if (level === undefined) return <p role="status">Checking access…</p>;
+  if (level === "offline") return <p role="alert" className="error">Could not reach Coach. Check the connection and reload.</p>;
+  return level !== "guest" ? <OwnerDrills {...props} /> : <section className="panel">
+    <p>Drills and My leaks need the host computer or a paired device. Guests can play at the practice tables.</p>
+    <PairThisDevice />
+  </section>;
 }
 
 function OwnerDrills({ view, onViewChange }: DrillProps) {

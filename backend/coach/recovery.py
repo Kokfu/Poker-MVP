@@ -1,4 +1,4 @@
-"""Owner-only Coach portability and recovery. OwnerBoundary runs before body parsing."""
+"""Host-only Coach portability and recovery. AccessBoundary runs before body parsing."""
 from contextlib import contextmanager
 import sqlite3
 from typing import Literal
@@ -6,7 +6,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Request, Response
 from starlette.concurrency import run_in_threadpool
 
-from . import backups, portable
+from . import access as levels, backups, pairing, portable
 from .store import HandStore
 
 router = APIRouter(prefix="/api/coach")
@@ -25,12 +25,16 @@ def errors():
 
 @router.get("/access")
 def access(request: Request):
-    if not request.scope["coach_owner"]:
-        return {"owner": False}
+    level = request.scope["coach_level"]
+    result = {"level": levels.NAMES[level]}
+    if level == levels.GUEST:
+        return result
     with errors():
+        if level == levels.PAIRED:
+            result["device"] = pairing.device_name(request.scope["coach_client"])
         store = HandStore()
         with store._connect() as db:
-            return {"owner": True, "target": store.target(db)}
+            return {**result, "target": store.target(db)}
 
 
 @router.get("/export")

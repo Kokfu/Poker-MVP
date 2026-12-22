@@ -194,7 +194,8 @@ Double-click **`Start Poker Coach.cmd`** in this folder.
 - Coach serves the built frontend and API from one process. It opens the local page and prints the address friends can use on the same Wi-Fi, such as `http://192.168.1.20:5173`.
 - Press **Enter** in the window to stop. If you closed the window instead, double-click **`Stop Poker Coach.cmd`** (the next start also cleans up).
 - The page is shared only when Windows marks the network **Private**. On a Public network (cafe, hotspot) it stays on this computer.
-- Open localhost on the host to manage saved data. LAN guests can practise and use anonymous advice. Their tables are session-only. Share only on trusted networks.
+- Other devices start as guests: anonymous advice and practice, nothing saved. Share only on trusted networks.
+- **To use your own phone fully, pair it once.** On this computer open the localhost address, then **Coach → Saved data → Pair a phone**. On the phone open the Wi-Fi address, tap **Pair this device** and enter the code. The phone can then save hands and use named reads, history, Drills and My leaks. It stays paired after a restart. Exports, backups, erasing and the device list stay on this computer. See [Pair your phone](docs/coach-recovery.md#pair-your-phone).
 - Different ports: set `POKER_API_PORT` / `POKER_WEB_PORT` before starting. Logs are in `.run/`.
 - For a phone home-screen install, see the [HTTPS setup options](docs/https-options.md).
 
@@ -209,7 +210,7 @@ $env:COACH_DB_PATH = Join-Path $env:TEMP ('poker-practice-' + [guid]::NewGuid() 
 
 1. Open **Practice table**, enter a name for the opponent labelled **BOT**, and click **Start practice table**.
 2. The clock starts at 20 seconds on each turn. Set **Seconds per action** before starting to choose a different limit, from 1 to 120 seconds. At expiry, the table checks if possible and otherwise folds. Sized actions use the total committed on the current street.
-3. After each hand, Coach shows what it would have played. Host practice saves hands under the opponent's name. Guests keep session review only. **Review last session** lists differences and the estimated chip cost where the solver provides comparable EVs. Postflop custom sizes can show cost unavailable.
+3. After each hand, Coach shows what it would have played. Practice on the host computer or a paired device saves hands under the opponent's name. Guests keep session review only. **Review last session** lists differences and the estimated chip cost where the solver provides comparable EVs. Postflop custom sizes can show cost unavailable.
 4. Use **New table** to open a second table. Refresh in the same browser tab to reconnect to the selected seat while the server is running. Each table's clock continues while the other table is selected.
 
 Use **F** to fold, **C** to check or call, **B** to bet or raise, and **A** to
@@ -355,8 +356,10 @@ The configured ports bind to localhost. The frontend proxies `/api` requests to 
 - `DELETE /api/coach/hands/{id}` — delete one logged hand (404 if the id does not exist)
 - `DELETE /api/coach/opponents/{name}` — delete every logged hand for that opponent
 - `GET /api/coach/storage` — database file path, size, hand and opponent counts
-- `GET /api/coach/access` — owner status and, for the owner, a target identifier for manual saves
-- `GET /api/coach/export`, `POST /api/coach/import` — owner JSON download and preview or confirmed merge
+- `GET /api/coach/access` — this device's level (`host`, `paired` or `guest`) and, unless it is a guest, a target identifier for manual saves
+- `POST /api/coach/pair` — exchange a one-time `code` and a device `name` for a device token, sent afterwards as `X-Coach-Device`
+- `GET /api/coach/devices`, `POST` or `DELETE /api/coach/devices/code`, `DELETE /api/coach/devices/{id}`, `DELETE /api/coach/devices?confirm=remove-all` — host only: list paired devices, make or cancel a code, remove one or all
+- `GET /api/coach/export`, `POST /api/coach/import` — host only: JSON download and preview or confirmed merge
 - `GET /api/coach/backups`, `POST /api/coach/backups`, `POST /api/coach/backups/{name}/restore`, `DELETE /api/coach/backups?confirm=delete-backups` — list, create, preview or confirm restore, and erase managed copies
 - `DELETE /api/coach/hands?confirm=delete-all` — delete every logged hand for every opponent (the file is compacted afterwards)
 - `POST /api/coach/multiway` — equity and pot-odds advice for `hero_cards`, `board`, `opponents` (1-8), `pot`, `to_call` and optional `actions` (up to 32 opponent actions). Before the flop, or with one opponent, opponents hold random hands unless actions narrow them

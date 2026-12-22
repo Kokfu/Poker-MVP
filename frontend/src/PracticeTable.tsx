@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { isTypingTarget, PlayingCard } from "./CardInput";
+import { coachFetch } from "./device";
 
 type Action = "fold" | "check" | "call" | "bet" | "raise" | "all_in";
 type Table = {
@@ -109,7 +110,7 @@ export default function PracticeTable() {
   return (
     <section className="panel" aria-labelledby="practice-title">
       <h2 id="practice-title">Heads-up practice</h2>
-      <p className="muted">Play chips · 50/100 blinds · stacks reset each hand. Host hands are saved in Coach. LAN guest hands last only for this table.</p>
+      <p className="muted">Play chips · 50/100 blinds · stacks reset each hand. Hands from the host computer and paired devices are saved in Coach. Guest hands last only for this table.</p>
       {notice && <p role="status">{notice}</p>}
       {seats.length > 0 && <nav className="coach-action-row" aria-label="Practice tables">
         {seats.map((seat, index) => <button className="secondary" key={seat.key}
@@ -165,7 +166,7 @@ function PracticeSeat({ seatKey: key, onOpen, onClose }: {
     const headers = new Headers({ "Content-Type": "application/json" });
     if (key) headers.set("Authorization", `Bearer ${key}`);
     try {
-      const response = await fetch(`/api/practice/table${path}`, {
+      const response = await coachFetch(`/api/practice/table${path}`, {
         method,
         headers,
         body: payload ? JSON.stringify(payload) : undefined,
@@ -176,7 +177,7 @@ function PracticeSeat({ seatKey: key, onOpen, onClose }: {
           return;
         }
         if (key && response.status === 409) {
-          const fresh = await fetch("/api/practice/table", { headers: { Authorization: `Bearer ${key}` } });
+          const fresh = await coachFetch("/api/practice/table", { headers: { Authorization: `Bearer ${key}` } });
           if (fresh.ok) update(await fresh.json());
         }
         const problem = await response.json();
@@ -223,7 +224,7 @@ function PracticeSeat({ seatKey: key, onOpen, onClose }: {
     setReviewError("");
     if (!key || completedRevision === undefined) return;
     const abort = new AbortController();
-    fetch(`/api/practice/table/review?revision=${completedRevision}`, {
+    coachFetch(`/api/practice/table/review?revision=${completedRevision}`, {
       headers: { Authorization: `Bearer ${key}` }, signal: abort.signal,
     }).then(response => {
       if (!response.ok) throw new Error("Coach review could not be loaded.");
@@ -242,7 +243,7 @@ function PracticeSeat({ seatKey: key, onOpen, onClose }: {
     setSessionError("");
     if (!showSession || !key) return;
     const abort = new AbortController();
-    fetch("/api/practice/table/session", {
+    coachFetch("/api/practice/table/session", {
       headers: { Authorization: `Bearer ${key}` }, signal: abort.signal,
     }).then(response => {
       if (!response.ok) throw new Error("Session review could not be loaded.");

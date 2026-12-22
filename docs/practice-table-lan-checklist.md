@@ -13,7 +13,7 @@
 4. Refresh the same browser tab. The practice page should open on the same table, with the same hand number and settlement if you refreshed after the hand finished.
 5. Select **New table**, start **LAN test B**, and switch between the two table buttons. Make an action on B, then verify that A still has its own hand and outcome. Each table's timer runs while the other is selected.
 6. Open **Review last session** on the completed table. When your play differs from the Coach's, the review lists that decision and its estimated cost when the solver's menu provides an EV.
-7. On the phone, verify **Guest mode**, anonymous advice and no Saved data controls. Open `/api/coach/access` at the LAN address and check that `owner` is false. Storage, opponents, review, export, backups and My leaks should all return HTTP 403.
+7. On the phone, verify **Guest mode**, anonymous advice and no Saved data controls. Open `/api/coach/access` at the LAN address and check that `level` is `guest`. Storage, opponents, review, export, backups and My leaks should all return HTTP 403.
 8. On the host, open the launcher's localhost address. Check that neither guest name was logged. Play one host hand with a different synthetic name and verify it appears under **Coach → Saved data → View hands**. Check that the phone still cannot see that opponent or load their reads.
 
 ## If a check fails

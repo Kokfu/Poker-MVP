@@ -95,7 +95,7 @@ combos; a test asserts the solver module never references engine internals,
 the deck, or revealed opponent cards.  Mixed-strategy sampling uses a private
 SHA-256-seeded RNG.
 
-**Coach.** Manual entries and completed host practice hands share a local SQLite file at
+**Coach.** Manual entries and completed host and paired practice hands share a local SQLite file at
 `backend/data/coach.sqlite` by default. `COACH_DB_PATH` overrides the path, and
 Compose uses a named volume. Rows contain the player's own cards, public board and
 actions, and any opponent cards legitimately revealed at showdown. The app keeps
@@ -115,17 +115,69 @@ port on the selected Private interface. With a Public or unknown network at
 startup, the web port stays on loopback. The LAN listener serves assets from
 `frontend/dist`. The backend uses each client's socket address for practice
 table creation limits. Guests get session-only tables, anonymous advice and
-public settings. Table credentials protect individual sessions. A guest
-connection cannot use a host table key to play or review that table.
+public settings. A table opened by the host or a paired device answers only to
+that same device, even if another one has its key. A guest table has no owner
+to check, so its key is its only protection.
 
-**Owner boundary.** Local users and processes on the host can manage saved
-data. There is no per-user login. `coach/access.py` checks the socket peer,
-loopback Host and any Origin before processing Coach and Drills requests.
-Forwarded and guest-marked requests are treated as guests. The owner gate
-covers old name-based paths, query aliases, My leaks and recovery. The public
-advice endpoint refuses named reads from guests. Responses use
-`Cache-Control: no-store`. Use a trusted LAN because the launcher uses HTTP.
-Same-origin scripts can read drafts and make requests.
+**6-max practice.** `/api/practice/multiway` follows the same rules. Completed
+host and paired hands go to a separate file (`coach.multiway.sqlite`) under a
+random table ID, with no device name. Guest hands are not stored. No route
+reads that file, so no device can list another's hands. Coach exports, backups
+and erase controls do not cover it. Delete the file to erase it.
+
+**Access levels.** The server gives every request one of three levels before it
+reads the body. `backend/coach/access.py` lists the level of each Coach, Drills
+and practice route. A route missing from that list is host-only, and a test
+fails until it is added.
+
+| | Host computer | Paired device | Guest |
+| --- | --- | --- | --- |
+| Anonymous advice, 3+ player advice | yes | yes | yes |
+| Practice tables, 6-max practice | yes, saved | yes, saved | yes, not saved |
+| Save hands, named reads, history, review | yes | yes | no |
+| Drills and My leaks | yes | yes | no |
+| Export, import, backup, restore, every erase | yes | no | no |
+| Database and backup location | yes | no | no |
+| Pair, list and remove devices | yes | no | no |
+
+- **Host** is a program on this computer that connects over loopback, with a
+  loopback Host and a matching Origin if one is sent. There is no login, so
+  any local user or program has this access.
+- **Paired** is a device that sends a token it got by entering a one-time code.
+- **Guest** is everything else. An IP address or a forwarded header never
+  raises the level. A forwarded or guest-marked request is never the host.
+
+**Pairing.** The host shows a random six-digit code. It works once, lasts five
+minutes, is replaced by the next code, and stops after five wrong tries. It is
+kept only in memory. The device receives a random 256-bit token. The server
+stores its SHA-256 hash, never the token, in `coach.devices.sqlite`, with the
+device name and when it was paired and last used. For the default database that
+file is in `%LOCALAPPDATA%\PokerCoach`, outside the synced project folder. For
+another `COACH_DB_PATH` it sits beside that database.
+
+- The token travels in the `X-Coach-Device` header. It is never in a URL or a
+  cookie, and the server log records neither the token nor the code.
+- Another website cannot send that header, cannot read the browser storage the
+  token is in, and gets no CORS permission. The server also refuses a paired
+  request or a code whose Host is a name instead of an IP address (this stops
+  DNS rebinding), whose Origin differs from the Host, or that writes without an
+  Origin. A paired device therefore has to open Coach by IP address.
+- Removal is checked on every request, so it applies to the next one. It also
+  closes the device's open practice tables.
+- Exports contain hands only, and pairing data is not in the Coach database, so
+  no backup holds it and no restore brings a removed device back.
+
+**What pairing does not protect against.** Coach uses plain HTTP on the home
+network, so nothing is encrypted. **Someone on the same network who can watch
+the traffic could copy a paired device's token and use it until you remove the
+device.** They could also read the code while it is entered, and the hands and
+names being sent. Pair only on a home network you trust, never on public or
+shared Wi-Fi, and remove a device you lose or stop using. Anyone holding the
+unlocked phone can use its pairing. A copied token cannot export, erase or
+restore, but it can read saved hands and names and add hands.
+
+Responses use `Cache-Control: no-store`. Same-origin scripts can read the token
+and drafts and make requests.
 
 The launcher disables proxy header trust. Local Vite marks non-loopback
 peers as guests. Compose shares the backend network namespace and publishes
@@ -137,7 +189,9 @@ See the [proxy checklist](docs/https-options.md).
 
 **Recovery.** Drafts and unconfirmed saves live in local storage in plain text.
 SQLite snapshots also contain drill data. History erasure purges managed copies
-under a database writer lock. After a partial erase commits, Coach attempts a new snapshot of surviving hands. Active tables, old backup locations, downloads,
+under a database writer lock. After a partial erase commits, Coach attempts a new
+snapshot of surviving hands. Drafts on a device that is no longer paired stay in
+its browser, in plain text, until someone discards them or pairs it again. Active tables, old backup locations, downloads,
 cloud copies and browser data on other origins remain separate.
 See [recovery and erasure](docs/coach-recovery.md).
 
