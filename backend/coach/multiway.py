@@ -10,6 +10,9 @@ from poker_analyzer import MAX_OPPONENTS, MIN_OPPONENTS
 from simulation.range_intelligence import PublicRangeTracker, RangeUpdater, WeightedRange, heuristic_preflop_range
 
 DEFAULT_ITERATIONS = 20_000
+# Many strong actions can leave few deals that fit together. This many are still enough for advice: the
+# standard error is at most 1.6 percentage points. Ignoring the actions instead would badly overstate equity.
+MIN_DEALS = 1_000
 BOARD_AT_STREET = {"preflop": 0, "flop": 3, "turn": 4, "river": 5}
 MAX_PUBLIC_ACTIONS = 32
 
@@ -134,7 +137,9 @@ def advise_multiway(hero: list[str], board: list[str], opponents: int, pot: floa
 
     implicit = opponents >= 2 and bool(board) and implicit_enabled(opponents)
     distributions, summary = _opponent_ranges(hero, board, opponents, actions, implicit=implicit)
-    result = multiway_equity(list(hero), list(board), opponents, iterations, seed, opponent_ranges=distributions)
+    result = multiway_equity(list(hero), list(board), opponents, iterations, seed, opponent_ranges=distributions,
+                             minimum=min(MIN_DEALS, iterations))
+    dealt = result["hands_checked"]
     equity = result["equity"]
     fair_share = 1 / (opponents + 1)
     required = 0.0 if to_call == 0 else to_call / (pot + to_call)
@@ -166,6 +171,9 @@ def advise_multiway(hero: list[str], board: list[str], opponents: int, pot: floa
         reason = f"Your {equity:.0%} is far above the {required:.0%} a call needs. Raise for value."
 
     note = _note(opponents, actions, implicit=implicit)
+    if dealt < iterations:
+        note += (f" The assumed hands rarely fit together, so this used {dealt:,} simulated deals instead of "
+                 f"{iterations:,} and is less precise.")
 
     return {
         "opponents": opponents,
@@ -178,7 +186,7 @@ def advise_multiway(hero: list[str], board: list[str], opponents: int, pot: floa
         "reason": reason,
         "hand_label": starting_hand_label(list(hero)) if not board else EVALUATOR.category(list(hero), list(board)),
         "draws": detect_draws(list(hero), list(board)) if board else [],
-        "iterations": iterations,
+        "iterations": dealt,
         "note": note,
         **({"opponent_ranges": summary} if summary else {}),
     }

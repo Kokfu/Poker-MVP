@@ -232,7 +232,7 @@ $env:POKER_COACH_MULTIWAY_RANGES = '0'
 & '.\Start Poker Coach.cmd'
 ```
 
-How far to trust it: the settings made the advice more accurate against simulated opponents with made-up playing styles. Real players may differ. Typical answers take under a second with up to 6 opponents, and up to about 1.5 seconds with 7. With 6 or 7 opponents and a very long entered history (for example 32 raises), one answer can take 2 to 4.5 seconds.
+How far to trust it: the settings made the advice more accurate against simulated opponents with made-up playing styles. Real players may differ. Typical answers take under a second with up to 6 opponents, and up to about 1.5 seconds with 7. With 6 or 7 opponents and a very long entered history (for example 32 raises), one answer can take 2 to 4.5 seconds. If the entered actions leave few possible deals, the Coach uses the ones it found (at least 1,000) and says so in the note.
 
 ## Offline agent CLI
 

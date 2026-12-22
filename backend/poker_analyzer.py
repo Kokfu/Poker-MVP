@@ -160,7 +160,8 @@ def calculate_equity(hero: list[str], board: list[str], iterations: int, seed: i
 MIN_OPPONENTS, MAX_OPPONENTS = 1, 8
 
 
-def _weighted_multiway_deals(rng, unseen, missing, opponents, opponent_ranges, iterations):
+def _weighted_multiway_deals(rng, unseen, missing, opponents, opponent_ranges, iterations, minimum=None):
+    # `minimum`: accept this many deals when the attempts run out before `iterations` (default: all are required).
     # Weighted seats are drawn independently, then conditioned on the entire
     # tuple being collision-free. Rejecting individual later seats alone
     # would instead bias the estimate toward cards in earlier seat ranges.
@@ -193,12 +194,18 @@ def _weighted_multiway_deals(rng, unseen, missing, opponents, opponent_ranges, i
             accepted += 1
             if accepted == iterations:
                 return
+    if minimum is not None and accepted >= minimum:
+        return
     raise ValueError("the supplied opponent ranges overlap too heavily to estimate equity")
 
 
 def multiway_equity(hero: list[str], board: list[str], opponents: int, iterations: int = 20_000,
-                    seed: int | None = None, *, opponent_ranges=()) -> dict[str, float]:
-    """Hero's share of the pot against random hands or supplied non-colliding ranges."""
+                    seed: int | None = None, *, opponent_ranges=(), minimum: int | None = None) -> dict[str, float]:
+    """Hero's share of the pot against random hands or supplied non-colliding ranges.
+
+    Strong ranges can overlap so much that few deals are possible. With `minimum`, at least that many are
+    enough; `hands_checked` says how many were used.
+    """
     if not MIN_OPPONENTS <= opponents <= MAX_OPPONENTS:
         raise ValueError(f"opponents must be {MIN_OPPONENTS}-{MAX_OPPONENTS}")
     unseen = [card for card in FULL_DECK if card not in set(hero) | set(board)]
@@ -207,7 +214,8 @@ def multiway_equity(hero: list[str], board: list[str], opponents: int, iteration
     draw = 2 * opponents + missing
     if len(opponent_ranges) > opponents:
         raise ValueError("more ranges than opponents")
-    deals = (_weighted_multiway_deals(rng, unseen, missing, opponents, opponent_ranges, iterations) if opponent_ranges
+    deals = (_weighted_multiway_deals(rng, unseen, missing, opponents, opponent_ranges, iterations, minimum)
+             if opponent_ranges
              else (rng.sample(unseen, draw) for _ in range(iterations)))
     if missing == 0:
         river_hero = EVALUATOR.score(hero, board)
@@ -216,9 +224,10 @@ def multiway_equity(hero: list[str], board: list[str], opponents: int, iteration
         def river_score(first, second):
             return EVALUATOR.score([first, second], board)
 
-    wins = ties = 0
+    wins = ties = dealt = 0
     share = 0.0
     for deal in deals:
+        dealt += 1
         if missing == 0:
             hero_score = river_hero
             others = [river_score(deal[i], deal[i + 1]) for i in range(0, 2 * opponents, 2)]
@@ -233,8 +242,8 @@ def multiway_equity(hero: list[str], board: list[str], opponents: int, iteration
         elif hero_score == best_other:
             ties += 1
             share += 1.0 / (others.count(hero_score) + 1)
-    return {"equity": share / iterations, "win_rate": wins / iterations, "tie_rate": ties / iterations,
-            "loss_rate": (iterations - wins - ties) / iterations}
+    return {"equity": share / dealt, "win_rate": wins / dealt, "tie_rate": ties / dealt,
+            "loss_rate": (dealt - wins - ties) / dealt, "hands_checked": dealt}
 
 
 def analyze(hero: list[str], board: list[str], pot: float, call: float, iterations: int, opponents: int = 1) -> dict:

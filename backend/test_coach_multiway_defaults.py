@@ -3,7 +3,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 import main
-from coach.multiway import DEFAULT_ON_MAX_OPPONENTS, PublicAction, advise_multiway, implicit_enabled, ranges_enabled
+from coach.multiway import (DEFAULT_ITERATIONS, DEFAULT_ON_MAX_OPPONENTS, MIN_DEALS, PublicAction, advise_multiway,
+                            implicit_enabled, ranges_enabled)
+from poker_analyzer import multiway_equity
 
 FLAGS = ("POKER_COACH_MULTIWAY_RANGES", "POKER_COACH_MULTIWAY_IMPLICIT")
 FLOP = ["2c", "7h", "Jd"]
@@ -127,3 +129,36 @@ def test_eight_opponents_keep_the_old_default(defaults):
     assert response.status_code == 200 and len(response.json()["opponent_ranges"]) == 8
     defaults.setenv("POKER_COACH_MULTIWAY_RANGES", "0")
     assert client.get(settings + "8").json() == {"opponent_actions": False, "implicit_range": True}
+
+
+# Real hands from the December 19 timing run (32 pot-sized raises, 7 opponents) that ended in an error.
+LONG_STREETS = ["preflop"] * 8 + ["flop"] * 8 + ["turn"] * 8 + ["river"] * 8
+LONG = tuple(PublicAction(index % 7 + 1, street, "raise", 1.0) for index, street in enumerate(LONG_STREETS))
+LONG_HAND = (["Kh", "Jd"], ["Ks", "5h", "As", "Jh", "6h"], 7, 1200, 550)
+
+
+def test_long_hand_gives_advice_from_the_deals_it_found(defaults):
+    result = advise_multiway(*LONG_HAND, seed=1, actions=LONG)
+    assert MIN_DEALS <= result["iterations"] < DEFAULT_ITERATIONS
+    assert f"used {result['iterations']:,} simulated deals instead of 20,000" in result["note"]
+    # Seven raising opponents: a clear fold. Dropping the actions would say raise, so that is no safe fallback.
+    assert result["action"] == "fold" and result["equity"] < 0.05
+    assert advise_multiway(*LONG_HAND, 2_000, seed=1)["action"] == "raise"
+
+
+def test_ordinary_hand_uses_every_deal_and_does_not_mention_it(defaults):
+    result = advise_multiway(HERO, FLOP, 3, 100, 20, 2_000, 5, actions=(act(2, "flop", "bet"),))
+    assert result["iterations"] == 2_000 and "simulated deals" not in result["note"]
+
+
+def test_too_few_possible_deals_is_still_an_error():
+    same = ([("2c", "2d")], [1.0])
+    with pytest.raises(ValueError, match="overlap too heavily"):
+        multiway_equity(HERO, FLOP, 2, 50, 1, opponent_ranges=[same, same], minimum=1)
+    # Without a minimum, every requested deal is still required.
+    rare = ([("2d", "2h"), ("3c", "3d")], [0.999, 0.001])
+    with pytest.raises(ValueError, match="overlap too heavily"):
+        multiway_equity(HERO, FLOP, 2, 500, 1, opponent_ranges=[rare, rare])
+    partial = multiway_equity(HERO, FLOP, 2, 500, 1, opponent_ranges=[rare, rare], minimum=20)
+    assert 20 <= partial["hands_checked"] < 500
+    assert partial["win_rate"] + partial["tie_rate"] + partial["loss_rate"] == pytest.approx(1)
