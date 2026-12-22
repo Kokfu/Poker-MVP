@@ -327,6 +327,24 @@ Open `http://127.0.0.1:5173` and choose **Coach**.  Logged hands go to
 `backend/data/coach.sqlite` (override with `COACH_DB_PATH`); Docker Compose
 stores them in the `coach-data` volume.
 
+Set `COACH_DB_PATH` to a disposable database and `COACH_BACKUP_DIR` to a
+private temporary folder before testing. Use a fresh browser profile.
+See [Coach recovery](docs/coach-recovery.md) for data locations and limits.
+Run `python -m pytest -q -p no:cacheprovider test_coach_recovery.py test_coach_completion.py test_practice_table.py`
+from the backend, then `node --test test/coach-recovery.test.mjs` from the
+frontend. Build before launcher tests. Vite must preserve Host and mark
+remote peers. Keep the Compose-only local trust setting unset outside
+the supplied loopback-only configuration.
+
+The exchange envelope has `format: "poker-coach"`, integer `version: 1`,
+ordered `hands` and derived `profiles`. POST raw JSON to `/api/coach/import`
+or POST to `/api/coach/backups/{id}/restore` to preview. Repeat the same
+request with `?confirm=<preview>` to commit. Server validation and a digest
+of both histories guard the transaction. Owner clients can send the target
+from `/api/coach/access` in `X-Coach-Target` with the same 32-hex `save_id`
+on each retry. Legacy clients omitting either field do not get that
+protection. API deletion clients must clear their own drafts.
+
 Hero, board, and shown-villain cards can be typed or clicked from a 52-card
 picker next to each field (used cards are disabled); bet/raise amounts have
 1/3, 1/2, 3/4, pot, and all-in quick-size buttons that fill the total-target

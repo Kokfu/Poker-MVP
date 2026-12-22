@@ -4,6 +4,7 @@ import CoachData from "./CoachData";
 import CoachMultiway from "./CoachMultiway";
 import { CardInput, PlayingCard, isTypingTarget } from "./CardInput";
 import { AdvicePrefetch } from "./AdvicePrefetch";
+import { access, type Draft, eraseHand, eraseLocal, PREFS, randomId, recover, type SavedHand, Slot, stale } from "./coachRecovery";
 
 type Actor = "hero" | "villain";
 type ActionKind = "fold" | "check" | "call" | "bet" | "raise" | "all_in";
@@ -109,7 +110,7 @@ export async function requestCoachAdvice(input: RequestInit, onQuick?: (preview:
   }
 }
 
-type RawSpot = {
+export type RawSpot = {
   hero_cards: string[];
   board: string[];
   hero_position: "button" | "big_blind";
@@ -122,13 +123,13 @@ type RawSpot = {
 };
 
 // Use getRandomValues so this also works on a phone over local HTTP.
-export function createHandSave(spot: RawSpot, opponent: string) {
-  const bytes = crypto.getRandomValues(new Uint8Array(16));
-  const save_id = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
-  const payload = JSON.stringify({ ...spot, opponent, save_id });
-  return async (): Promise<DisplayProfile> => {
+export function createHandSave(spot: RawSpot, opponent: string, save_id = randomId(), target?: string, original?: string) {
+  const payload = original ?? JSON.stringify({ ...spot, opponent, save_id });
+  const send = async (): Promise<DisplayProfile> => {
+    if (target && await access() !== target) throw new Error("Return to the original Coach server to retry.");
     const response = await fetch("/api/coach/hands", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: payload,
+      method: "POST", redirect: "error", headers: { "Content-Type": "application/json",
+        ...(target ? { "X-Coach-Target": target } : {}) }, body: payload,
     });
     const body = await response.json().catch(() => null);
     if (!response.ok || body?.logged !== true || !Number.isInteger(body.opponent_profile?.hands_observed)) {
@@ -136,6 +137,7 @@ export function createHandSave(spot: RawSpot, opponent: string) {
     }
     return body.opponent_profile;
   };
+  return Object.assign(send, { payload });
 }
 
 export function carriedStacks(stacks: { hero: string; villain: string }, net?: number) {
@@ -145,7 +147,7 @@ export function carriedStacks(stacks: { hero: string; villain: string }, net?: n
   return hero > 0 && villain > 0 ? { hero: String(hero), villain: String(villain) } : stacks;
 }
 
-type HandRecord = { id: number; created_at: string; spot: RawSpot; result?: { showdown: boolean; hero_net: number | null } | null };
+type HandRecord = SavedHand & { result?: { showdown: boolean; hero_net: number | null } | null };
 
 const ACTION_TEXT: Record<ActionKind, string> = { fold: "Fold", check: "Check", call: "Call", bet: "Bet", raise: "Raise to", all_in: "All-in" };
 const STAT_TEXT: Record<string, string> = {
@@ -310,12 +312,15 @@ type Prefs = {
   carryStacks: boolean;
   showDetails: boolean;
 };
-const PREFS_KEY = "coach.prefs.v1";
+const PREFS_KEY = PREFS;
 
-function loadPrefs(): Partial<Prefs> {
+function loadPrefs(target: string): Partial<Prefs> {
   try {
     const parsed = JSON.parse(window.localStorage.getItem(PREFS_KEY) ?? "{}");
-    return parsed && typeof parsed === "object" ? parsed : {};
+    if (parsed?.target && parsed.target !== target) return {};
+    return parsed && typeof parsed.opponent === "string" &&
+      [parsed.blinds?.small, parsed.blinds?.big, parsed.stacks?.hero, parsed.stacks?.villain].every(x => typeof x === "string")
+      ? parsed : {};
   } catch {
     return {};
   }
@@ -332,37 +337,112 @@ function defaultAmount(result: CoachResponse): string {
   return "";
 }
 
+type Resume = { slot: Slot; draft?: Draft; result?: CoachResponse };
+
 export default function Coach() {
-  const [prefs] = useState(loadPrefs);
-  const [heroCards, setHeroCards] = useState<string[]>([]);
+  const [target, setTarget] = useState("");
+  const [chosen, setChosen] = useState<Resume>();
+  const [items, setItems] = useState<Resume[]>([]);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    access().then(server => {
+      if (!active) return;
+      setTarget(server);
+      const found = recover(server);
+      if (found.items.length) setItems(found.items);
+      else setChosen({ slot: new Slot(server) });
+    }).catch(() => { if (active) setError("Cannot verify this Coach server. Reconnect and reload to resume."); });
+    return () => { active = false; };
+  }, []);
+
+  async function resume({ slot, draft }: Resume) {
+    if (!draft) return;
+    setBusy(true); setError("");
+    try {
+      if (await access() !== target) throw new Error("Return to the original Coach server.");
+      const result = draft.started ? await requestCoachAdvice({
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...draft.spot, villain_cards: null, opponent: draft.opponent.trim() || null, exploit: draft.exploit }),
+      }) : undefined;
+      if ((draft.pending && result?.status !== "hand_complete") ||
+          (draft.shown.length && !(result?.status === "hand_complete" && result.summary.showdown)) ||
+          (draft.boardDraft.length && !(result?.status === "need_board" &&
+            draft.boardDraft.length <= result.cards_needed - draft.spot.board.length))) {
+        throw new Error("This draft no longer matches a legal hand.");
+      }
+      setChosen({ slot, draft, result });
+    } catch (problem) {
+      setError(`Draft kept. ${problem instanceof Error ? problem.message : "Could not resume."}`);
+    } finally { setBusy(false); }
+  }
+
+  if (chosen) return <HandEditor target={target} initial={chosen} />;
+  return <section className="coach-panel">
+    <h2>{items.length ? "Resume a hand" : "Coach"}</h2>
+    {error && <p role="alert" className="error">{error}</p>}
+    {!items.length && !error && <p role="status">Checking for local drafts…</p>}
+    {items.length > 0 && <>
+      <p>Only this browser keeps these drafts. Resuming checks the hand with Coach. Retry a save separately.</p>
+      <ul className="data-list">{items.map(({ slot, draft }) => <li key={slot.id}>
+        <span>{draft ? <>
+          <strong>{draft.pending ? "Save unconfirmed" : "Unfinished hand"}</strong>
+          {draft.opponent && ` · ${draft.opponent}`}<br />
+          {stale(draft.time) && "Check date before resuming · "}{new Date(draft.time).toLocaleString()}
+        </> : "Unreadable draft"}</span>
+        <button disabled={busy || !draft} onClick={() => resume({ slot, draft })}>Resume</button>
+        <button className="secondary danger" disabled={busy} onClick={() => {
+          if (!confirm("Discard this browser draft and any retry? A hand already saved stays in history.")) return;
+          if (slot.change() !== "ok") { setError("Draft unavailable or changed in another tab. Reload."); return; }
+          const left = items.filter(item => item.slot !== slot);
+          setItems(left);
+          if (!left.length) setChosen({ slot: new Slot(target) });
+        }}>Discard</button>
+      </li>)}</ul>
+      <button className="secondary" disabled={busy} onClick={() => setChosen({ slot: new Slot(target) })}>Keep drafts and start another hand</button>
+    </>}
+  </section>;
+}
+
+function HandEditor({ target, initial }: { target: string; initial: Resume }) {
+  const owner = target !== "guest";
+  const draft = initial.draft;
+  const startSpot = draft?.spot;
+  const slot = useRef(initial.slot);
+  const [prefs] = useState(() => loadPrefs(target));
+  const [heroCards, setHeroCards] = useState<string[]>(startSpot?.hero_cards ?? []);
   const [handNumber, setHandNumber] = useState(0);
   const [logged, setLogged] = useState(false);
-  const [saveFailed, setSaveFailed] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(!!draft?.pending);
   const pendingSave = useRef<ReturnType<typeof createHandSave> | undefined>(undefined);
+  const [storageIssue, setStorageIssue] = useState("");
   const [settlement, setSettlement] = useState<{ cards: string[]; net?: number; error?: string }>();
-  const [position, setPosition] = useState<"button" | "big_blind">("button");
-  const [blinds, setBlinds] = useState(prefs.blinds ?? { small: "50", big: "100" });
-  const [stacks, setStacks] = useState(prefs.stacks ?? { hero: "10000", villain: "10000" });
-  const [opponent, setOpponent] = useState(prefs.opponent ?? "");
-  const [exploit, setExploit] = useState(prefs.exploit ?? true);
-  const [autoContinue, setAutoContinue] = useState(prefs.autoContinue ?? true);
-  const [autoSave, setAutoSave] = useState(prefs.autoSave ?? true);
-  const [carryStacks, setCarryStacks] = useState(prefs.carryStacks ?? true);
+  const [position, setPosition] = useState<"button" | "big_blind">(startSpot?.hero_position ?? "button");
+  const [blinds, setBlinds] = useState(startSpot ? { small: String(startSpot.small_blind), big: String(startSpot.big_blind) } : prefs.blinds ?? { small: "50", big: "100" });
+  const [stacks, setStacks] = useState(startSpot ? { hero: String(startSpot.hero_stack), villain: String(startSpot.villain_stack) } : prefs.stacks ?? { hero: "10000", villain: "10000" });
+  const [opponent, setOpponent] = useState(owner ? draft?.opponent ?? prefs.opponent ?? "" : "");
+  const [exploit, setExploit] = useState(draft?.exploit ?? prefs.exploit ?? true);
+  const [autoContinue, setAutoContinue] = useState(draft?.autoContinue ?? prefs.autoContinue ?? true);
+  const [autoSave, setAutoSave] = useState(draft?.autoSave ?? prefs.autoSave ?? true);
+  const [carryStacks, setCarryStacks] = useState(draft?.carryStacks ?? prefs.carryStacks ?? true);
   const [showDetails, setShowDetails] = useState(prefs.showDetails ?? false);
-  const [board, setBoard] = useState<string[]>([]);
-  const [boardDraft, setBoardDraft] = useState<string[]>([]);
-  const [actions, setActions] = useState<SpotAction[]>([]);
+  const [board, setBoard] = useState<string[]>(startSpot?.board ?? []);
+  const [boardDraft, setBoardDraft] = useState<string[]>(draft?.boardDraft ?? []);
+  const [actions, setActions] = useState<SpotAction[]>(startSpot?.actions ?? []);
   /** Earlier (actions, board) snapshots of this hand, newest last, so Undo can step back through cards too. */
-  const [past, setPast] = useState<{ actions: SpotAction[]; board: string[] }[]>([]);
-  const [amount, setAmount] = useState("");
+  const [past, setPast] = useState<{ actions: SpotAction[]; board: string[] }[]>(() =>
+    draft?.undo.map(([a, b]) => ({ actions: actions.slice(0, a), board: board.slice(0, b) })) ?? []);
+  const [amount, setAmount] = useState(draft?.amount ?? "");
   /** True once the user typed the bet size themselves, so digit keys append instead of replacing the suggestion. */
-  const [typed, setTyped] = useState(false);
-  const [villainCards, setVillainCards] = useState<string[]>([]);
-  const [result, setResult] = useState<CoachResponse>();
+  const [typed, setTyped] = useState(draft?.typed ?? false);
+  const [villainCards, setVillainCards] = useState<string[]>(draft?.shown ?? []);
+  const [result, setResult] = useState<CoachResponse | undefined>(initial.result);
   const [quick, setQuick] = useState<QuickAdvice & { actions: SpotAction[] }>();
   const [reviewMode, setReviewMode] = useState(false);
   const [view, setView] = useState<"play" | "review" | "data">("play");
-  const [players, setPlayers] = useState(prefs.players ?? 1);
+  const [players, setPlayers] = useState(draft ? 1 : prefs.players ?? 1);
   const [profile, setProfile] = useState<DisplayProfile | null>(null);
   const [opponents, setOpponents] = useState<{ name: string; hands: number }[]>([]);
   const [loadedHistory, setHistory] = useState<{ name: string; hands: HandRecord[] }>();
@@ -405,6 +485,36 @@ export default function Coach() {
   const needsResult = shown && heroNet === undefined;
   const locked = logged || saveFailed;
 
+  function currentDraft(pending = pendingSave.current?.payload ?? (slot.current === initial.slot ? draft?.pending : undefined)): Draft {
+    return {
+      version: 1, target, time: Date.now(), opponent, started: !!result,
+      spot: { ...spot, villain_cards: shown ? villainCards : null },
+      boardDraft, shown: liveShowdown ? villainCards : [],
+      undo: past.map(p => [p.actions.length, p.board.length]), amount, typed,
+      exploit, autoSave, autoContinue, carryStacks, pending,
+    };
+  }
+
+  function persist(value?: Draft) {
+    const status = slot.current.change(value);
+    setStorageIssue(status === "changed" ? "This draft changed in another tab. Reload before saving."
+      : status === "unavailable" ? "Browser storage unavailable or full. Changes may be lost on reload. Clear site data to remove older drafts."
+      : "");
+    return status;
+  }
+
+  // Flush edits at render time, including partial card selections. Never serialize a review.
+  useLayoutEffect(() => {
+    if (reviewMode || players !== 1 || logged) return;
+    if (heroCards.length && ![spot.small_blind, spot.big_blind, spot.hero_stack, spot.villain_stack]
+        .every(n => Number.isSafeInteger(n) && n > 0)) {
+      setStorageIssue("Enter valid blinds and stacks to update the browser draft.");
+      return;
+    }
+    persist(heroCards.length ? currentDraft() : undefined);
+  }, [spot, boardDraft, villainCards, result, opponent, past, amount, typed, exploit, autoSave,
+      autoContinue, carryStacks, players, reviewMode, logged, saveFailed]);
+
   // The original replay had no shown cards. Ask the engine again, even without
   // a name or a save. Editing either card invalidates the old result immediately.
   useLayoutEffect(() => {
@@ -426,6 +536,7 @@ export default function Coach() {
   }, [shown, spot, villainCards]);
 
   async function loadOpponents() {
+    if (!owner) return;
     const request = ++opponentsRequest.current;
     try {
       const response = await fetch("/api/coach/opponents");
@@ -470,13 +581,16 @@ export default function Coach() {
     }
   }
 
-  useEffect(() => { loadOpponents(); }, []);
+  useEffect(() => {
+    loadOpponents();
+    if (draft && opponent) { loadHistory(opponent); loadProfile(opponent); }
+  }, []);
   useEffect(() => () => adviceRequest.current?.abort(), []);
 
   useEffect(() => {
     if (reviewMode) return; // a reviewed hand's blinds and stacks are not the live table's
     const next: Prefs = { blinds, stacks, opponent, exploit, players, autoContinue, autoSave, carryStacks, showDetails };
-    try { window.localStorage.setItem(PREFS_KEY, JSON.stringify(next)); } catch { /* storage is optional */ }
+    try { window.localStorage.setItem(PREFS_KEY, JSON.stringify({ ...next, target })); } catch { /* storage is optional */ }
   }, [blinds, stacks, opponent, exploit, players, autoContinue, autoSave, carryStacks, showDetails, reviewMode]);
 
   function beginAdviceRequest() {
@@ -571,8 +685,15 @@ export default function Coach() {
 
   async function saveHand() {
     // A lost response may mean the insert already committed. Retry the exact request.
-    pendingSave.current ??= createHandSave({ ...spot, villain_cards: shown ? villainCards : null }, opponent.trim());
+    const entry = currentDraft();
+    pendingSave.current ??= createHandSave(entry.spot, opponent.trim(), slot.current.id, target, entry.pending);
+    const status = persist(currentDraft());
+    if (status === "changed") throw new Error("Draft changed in another tab. Reload to check it.");
+    if (status === "unavailable" && !window.confirm(
+      "This browser cannot keep a retry after closing. Save once anyway? Keep this tab open until confirmed."
+    )) throw new Error("Nothing sent. Free browser space and retry.");
     const savedProfile = await pendingSave.current();
+    persist();
     if (opponent.trim() === selectedOpponent.current) {
       ++profileRequest.current;
       setProfile(savedProfile);
@@ -587,6 +708,8 @@ export default function Coach() {
     if (loading || needsResult) return;
     const finished = result?.status === "hand_complete" && !reviewMode;
     let savedNote = "";
+    if (mode === "next" && !reviewMode && (!finished || (opponent.trim() && !autoSave && !locked)) &&
+        !window.confirm("Discard this unsaved hand and its browser draft?")) return;
     if (mode === "discard" && !window.confirm(
       "Leave this hand without retrying? Any copy already saved will stay in history."
     )) return;
@@ -609,6 +732,8 @@ export default function Coach() {
       }
     }
     if (finished && carryStacks) setStacks(carriedStacks(stacks, heroNet));
+    if (!reviewMode) persist();
+    slot.current = new Slot(target);
     pendingSave.current = undefined;
     setSaveFailed(false); setSettlement(undefined);
     setHeroCards([]); setBoard([]); setBoardDraft([]); setVillainCards([]); setActions([]); setPast([]);
@@ -687,6 +812,8 @@ export default function Coach() {
   }
 
   async function viewHand(record: HandRecord) {
+    if (!reviewMode && !logged && !window.confirm("Keep your current draft in this browser and open the saved hand? Reload to resume the draft.")) return;
+    if (!reviewMode && !logged && persist(currentDraft()) !== "ok") return;
     setHistoryError("");
     const request = beginAdviceRequest();
     try {
@@ -714,15 +841,13 @@ export default function Coach() {
   }
 
   async function deleteHand(id: number) {
-    if (!window.confirm("Delete this hand? This cannot be undone.")) return;
+    const record = history.find(row => row.id === id);
+    if (!record) return;
     setDeletingId(id); setHistoryError("");
     try {
-      const response = await fetch(`/api/coach/hands/${id}`, { method: "DELETE" });
-      if (!response.ok) {
-        const body = await response.json().catch(() => ({}));
-        throw new Error(typeof body.detail === "string" ? body.detail : "Could not delete this hand");
-      }
+      if (!await eraseHand(target, opponent.trim(), record)) return;
       setHistory((current) => current && { ...current, hands: current.hands.filter((record) => record.id !== id) });
+      if (reviewMode || logged) { location.reload(); return; }
       loadOpponents();
       const name = selectedOpponent.current;
       if (name) { loadProfile(name); loadHistory(name); }
@@ -736,20 +861,17 @@ export default function Coach() {
   async function deleteOpponentHands() {
     const name = opponent.trim();
     if (!name) return;
-    if (!window.confirm(`Delete all logged hands for ${name}? This cannot be undone.`)) return;
+    if (window.prompt(`Erase all ${history.length} saved hands and local drafts for ${name}, plus ALL previous managed backups? Coach will try to back up any remaining hands. Type the opponent name to confirm.`) !== name) return;
     setDeletingOpponent(true); setHistoryError("");
     try {
-      const response = await fetch(`/api/coach/opponent?name=${encodeURIComponent(name)}`, { method: "DELETE" });
+      if (await access() !== target) throw new Error("Database changed. Reload to check history.");
+      const response = await fetch(`/api/coach/opponent?name=${encodeURIComponent(name)}`, { method: "DELETE", redirect: "error" });
       if (!response.ok) {
         const body = await response.json().catch(() => ({}));
         throw new Error(typeof body.detail === "string" ? body.detail : "Could not delete this opponent");
       }
-      if (selectedOpponent.current === name) {
-        setHistory(undefined); setProfile(null);
-        loadHistory(name); loadProfile(name);
-      }
-      setNotice(`Deleted all hands for ${name}.`);
-      loadOpponents();
+      if (!eraseLocal(target, name)) alert("Saved history erased. Clear this browser's site data to remove any remaining drafts.");
+      location.reload();
     } catch (requestError) {
       setHistoryError(requestError instanceof Error ? requestError.message : "Could not delete this opponent");
     } finally {
@@ -915,20 +1037,23 @@ export default function Coach() {
     <section className="coach-panel">
       <div className="coach-head">
         <h2>Coach</h2>
-        <div className="segmented" role="tablist" aria-label="Coach view">
+        {owner && <div className="segmented" role="tablist" aria-label="Coach view">
           {([["play", "Play a hand"], ["review", "Review"], ["data", "Saved data"]] as const).map(([key, text]) => (
-            <button key={key} type="button" role="tab" aria-selected={view === key} className={view === key ? "is-on" : ""} onClick={() => {
+            <button key={key} type="button" role="tab" disabled={loading && !!pendingSave.current} aria-selected={view === key} className={view === key ? "is-on" : ""} onClick={() => {
               if (view !== key) cancelAdviceRequest();
               setView(key);
               if (key !== "play") loadOpponents();
             }}>{text}</button>
           ))}
-        </div>
+        </div>}
       </div>
 
-      {view === "review" ? <CoachReview opponents={opponents} /> : view === "data" ? <CoachData opponents={opponents} onChanged={() => { loadOpponents(); if (opponent.trim()) { loadProfile(opponent); loadHistory(opponent); } }} /> : (<>
+      {view === "review" ? <CoachReview opponents={opponents} /> : view === "data" ? <CoachData target={target} opponents={opponents} onChanged={() => { loadOpponents(); if (opponent.trim()) { loadProfile(opponent); loadHistory(opponent); } }} /> : (<>
       {opponentRow}
       {players > 1 ? <CoachMultiway key={players} opponents={players} /> : (<>
+      {!owner && <p role="status">Guest mode · Anonymous advice and session-only practice. Open localhost on the host for saved data and Drills.</p>}
+      <p className="muted"><small>Manual cards, actions, opponent and unconfirmed saves stay in this browser until saved or discarded. Anyone using this browser can resume them.</small></p>
+      {storageIssue && <p role="alert" className="error">{storageIssue}</p>}
       {!result ? (
       <form onSubmit={start} className="coach-setup">
         <CardInput key={handNumber} label="Your cards" slots={["Card 1", "Card 2"]} cards={heroCards} onChange={pickHeroCards} usedCards={usedForHero} keyboard />
@@ -957,18 +1082,18 @@ export default function Coach() {
             cancelAdviceRequest(); setStacks({ ...stacks, villain: e.target.value });
           }} /></label>
         </div>
-        <div className="setup-row">
-          <label className="field-grow">Opponent name <span className="muted">(optional, so the Coach learns their style)</span><input list="coach-opponents" value={opponent} onChange={(e) => changeOpponent(e.target.value)} placeholder="e.g. Alex" />
+        {owner && <div className="setup-row">
+          <label className="field-grow">Opponent name <span className="muted">(optional, so the Coach learns their style)</span><input list="coach-opponents" maxLength={60} value={opponent} onChange={(e) => changeOpponent(e.target.value)} placeholder="e.g. Alex" />
             <datalist id="coach-opponents">{opponents.map((o) => <option key={o.name} value={o.name}>{o.hands} hands</option>)}</datalist>
           </label>
           <label className="coach-toggle"><input type="checkbox" checked={exploit} onChange={(e) => {
             cancelAdviceRequest(); setExploit(e.target.checked);
           }} />Adjust advice to this opponent</label>
-        </div>
+        </div>}
         <fieldset className="speed-options">
           <legend>Speed</legend>
           <label className="coach-toggle"><input type="checkbox" checked={autoContinue} onChange={(e) => setAutoContinue(e.target.checked)} />Go on as soon as the cards are in</label>
-          <label className="coach-toggle"><input type="checkbox" checked={autoSave} onChange={(e) => setAutoSave(e.target.checked)} />Save each hand when I start the next</label>
+          {owner && <label className="coach-toggle"><input type="checkbox" checked={autoSave} onChange={(e) => setAutoSave(e.target.checked)} />Save each hand when I start the next</label>}
           <label className="coach-toggle"><input type="checkbox" checked={carryStacks} onChange={(e) => setCarryStacks(e.target.checked)} />Carry stacks over to the next hand</label>
         </fieldset>
         <div className="coach-form-actions">
@@ -1096,7 +1221,7 @@ export default function Coach() {
                       )}
                     </div>
                     <p className="muted"><small>
-                      {!opponent.trim() ? "Add an opponent name before the hand to save hands and learn their style."
+                      {!owner ? "Guest hands stay out of saved history." : !opponent.trim() ? "Add an opponent name before the hand to save hands and learn their style."
                         : saveFailed ? "Retrying will not duplicate this hand. Discard leaves saved history intact."
                         : logged ? "This hand is saved."
                         : autoSave ? `Saved to ${opponent.trim()}'s profile when you start the next hand.`
@@ -1108,11 +1233,11 @@ export default function Coach() {
             )}
           </div>
 
-          <aside className="coach-profile">
+          {owner && <aside className="coach-profile">
             <div className="coach-panel-header">
               <h3>{opponent.trim() || "Opponent"}</h3>
               {opponent.trim() && (profile || history.length > 0) && (
-                <button type="button" className="secondary danger" onClick={deleteOpponentHands} disabled={deletingOpponent}>
+                <button type="button" className="secondary danger" onClick={deleteOpponentHands} disabled={loading || deletingOpponent || historyLoading}>
                   {deletingOpponent ? "Deleting..." : "Delete opponent"}
                 </button>
               )}
@@ -1148,7 +1273,7 @@ export default function Coach() {
                             </small>
                           </span>
                         </button>
-                        <button type="button" className="secondary danger" onClick={() => deleteHand(record.id)} disabled={deletingId === record.id}>
+                        <button type="button" className="secondary danger" onClick={() => deleteHand(record.id)} disabled={loading || deletingId !== null || saveFailed}>
                           {deletingId === record.id ? "..." : "Delete"}
                         </button>
                       </li>
@@ -1157,7 +1282,7 @@ export default function Coach() {
                 )}
               </div>
             )}
-          </aside>
+          </aside>}
         </div>
       )}
       </>)}

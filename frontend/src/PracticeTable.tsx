@@ -109,7 +109,7 @@ export default function PracticeTable() {
   return (
     <section className="panel" aria-labelledby="practice-title">
       <h2 id="practice-title">Heads-up practice</h2>
-      <p className="muted">Play chips · 50/100 blinds · stacks reset each hand.</p>
+      <p className="muted">Play chips · 50/100 blinds · stacks reset each hand. Host hands are saved in Coach. LAN guest hands last only for this table.</p>
       {notice && <p role="status">{notice}</p>}
       {seats.length > 0 && <nav className="coach-action-row" aria-label="Practice tables">
         {seats.map((seat, index) => <button className="secondary" key={seat.key}

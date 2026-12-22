@@ -56,6 +56,12 @@ class PracticeRoute(APIRoute):
         handle = super().get_route_handler()
 
         async def bounded_request(request):
+            if not request.scope["coach_owner"]:
+                key = request.headers.get("authorization", "").removeprefix("Bearer ")
+                with _TABLES_LOCK:
+                    table = _TABLES.get(key)
+                    if table and table.store is not None:
+                        raise HTTPException(404, "table unavailable")
             if request.method == "POST":
                 length = request.headers.get("content-length")
                 if request.headers.get("transfer-encoding") is not None:
@@ -130,7 +136,8 @@ def _grade_play(action, result):
 
 
 class PracticeTable:
-    def __init__(self, turn_seconds: int = _DEFAULT_TURN_SECONDS, opponent: str = _DEFAULT_OPPONENT):
+    def __init__(self, turn_seconds: int = _DEFAULT_TURN_SECONDS, opponent: str = _DEFAULT_OPPONENT,
+                 owner: bool = True):
         self.lock = Lock()
         self.review_lock = Lock()
         self.rate_lock = Lock()
@@ -140,8 +147,8 @@ class PracticeTable:
         self.turn_seconds = turn_seconds
         self.opponent = opponent
         self.source = token_urlsafe(24)
-        self.store = HandStore()
-        self.through_id = self.store.latest_hand_id()
+        self.store = HandStore() if owner else None
+        self.through_id = self.store.latest_hand_id() if self.store else 0
         self.deadline: float | None = None
         self.timer: Timer | None = None
         self.bot = BOT_TYPES["solver_adaptive"](seed=randbits(63))
@@ -273,7 +280,8 @@ class PracticeTable:
         )
         if settled:
             try:
-                self.store.add(self.opponent, spot_to_dict(spot), practice_source=f"{self.source}:{self.hand}")
+                if self.store:
+                    self.store.add(self.opponent, spot_to_dict(spot), practice_source=f"{self.source}:{self.hand}")
             except SQLiteError as error:
                 raise HTTPException(503, "Coach could not save this hand. Try again.") from error
             self.profile.update(history)
@@ -307,7 +315,7 @@ class PracticeTable:
     def next_hand(self):
         if self.state["status"] != "complete":
             raise HTTPException(409, "finish the current hand first")
-        through_id = self.store.latest_hand_id()
+        through_id = self.store.latest_hand_id() if self.store else 0
         previous = self.hand, self.seed, self.trace, self.decisions, self.through_id
         self.hand += 1
         self.seed = randbits(63)
@@ -345,7 +353,7 @@ class PracticeTable:
         if revision not in self.reviewed:
             rows = []
             for street, spot, action, timed_out in hand.decisions:
-                result = advise(spot, self.opponent, store=self.store, through_id=hand.through_id,
+                result = advise(spot, self.opponent if self.store else None, store=self.store, through_id=hand.through_id,
                                 include_preflop_ev=True)
                 play = {"action": action.type, "amount": action.amount}
                 cost, mistake = _grade_play(action, result)
@@ -440,7 +448,7 @@ def create_table(request: Request, settings: TableSettings | None = None):
         _CREATING += 1
     table = None
     try:
-        table = PracticeTable(settings.turn_seconds, settings.opponent)
+        table = PracticeTable(settings.turn_seconds, settings.opponent, request.scope["coach_owner"])
     finally:
         with _TABLES_LOCK:
             _CREATING -= 1

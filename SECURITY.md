@@ -95,7 +95,7 @@ combos; a test asserts the solver module never references engine internals,
 the deck, or revealed opponent cards.  Mixed-strategy sampling uses a private
 SHA-256-seeded RNG.
 
-**Coach.** Manual entries and completed practice hands share a local SQLite file at
+**Coach.** Manual entries and completed host practice hands share a local SQLite file at
 `backend/data/coach.sqlite` by default. `COACH_DB_PATH` overrides the path, and
 Compose uses a named volume. Rows contain the player's own cards, public board and
 actions, and any opponent cards legitimately revealed at showdown. The app keeps
@@ -114,8 +114,33 @@ one process. It keeps the separate API port on loopback and exposes the web
 port on the selected Private interface. With a Public or unknown network at
 startup, the web port stays on loopback. The LAN listener serves assets from
 `frontend/dist`. The backend uses each client's socket address for practice
-table creation limits and ignores forwarded address headers. Saved Coach data
-remains accessible to people who can reach the shared Coach interface.
+table creation limits. Guests get session-only tables, anonymous advice and
+public settings. Table credentials protect individual sessions. A guest
+connection cannot use a host table key to play or review that table.
+
+**Owner boundary.** Local users and processes on the host can manage saved
+data. There is no per-user login. `coach/access.py` checks the socket peer,
+loopback Host and any Origin before processing Coach and Drills requests.
+Forwarded and guest-marked requests are treated as guests. The owner gate
+covers old name-based paths, query aliases, My leaks and recovery. The public
+advice endpoint refuses named reads from guests. Responses use
+`Cache-Control: no-store`. Use a trusted LAN because the launcher uses HTTP.
+Same-origin scripts can read drafts and make requests.
+
+The launcher disables proxy header trust. Local Vite marks non-loopback
+peers as guests. Compose shares the backend network namespace and publishes
+only loopback ports. Its `COACH_COMPOSE_LOCAL=1` exception assumes those
+bindings and a trusted Docker network. Never enable it on a shared dev server
+or republish the Compose ports. An unmarked relay that rewrites Host to
+localhost and strips peer information can impersonate a local client.
+See the [proxy checklist](docs/https-options.md).
+
+**Recovery.** Drafts and unconfirmed saves live in local storage in plain text.
+SQLite snapshots also contain drill data. History erasure purges managed copies
+under a database writer lock. After a partial erase commits, Coach attempts a new snapshot of surviving hands. Active tables, old backup locations, downloads,
+cloud copies and browser data on other origins remain separate.
+See [recovery and erasure](docs/coach-recovery.md).
+
 Exact solves are cached for speed in `%LOCALAPPDATA%\PokerCoach\coach.exact-solves.sqlite`
 (at most 32 MB, outside the synced project folder). The cache holds solver
 strategies, not names or cards. "Delete all" in Saved data removes it too.
