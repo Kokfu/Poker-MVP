@@ -10,7 +10,8 @@ Run the checks below, from smallest to largest. Report every result exactly as y
 1. **Run the focused tests first.** Pick the suites that cover the files you changed. From `backend`:
    `.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider test_coach.py test_coach_learning.py`
    Coach files map to `test_coach*.py`. Bots and rules map to `test_simulation_*.py`. The solver maps to `test_research_*` and `solver/`.
-2. **Run the full backend suite:** `.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider`.
+2. **Run the full backend suite:** `.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider -m "not machine_exact"`.
+   - Then run the five exact-number tests with the `Prescott` setting, using the commands in the "Exact-number tests" section of `DEVELOPMENT.md`. Without that setting they fail on this PC even when nothing changed.
    - It takes several minutes. If it runs longer than about 2 minutes, start it in the background.
    - Compare the pass count with the last count recorded in `autopilot/reports/`. A lower count needs an explanation.
    - `-p no:cacheprovider` avoids a cache-permission warning caused by OneDrive.

@@ -300,21 +300,23 @@ Replace `path\to\poker-analyzer-mvp` below with the folder of your own clone. Fi
 cd backend
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider   # full suite, takes several minutes
+.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider -m "not machine_exact"   # takes several minutes
 cd ..\frontend
 npm.cmd ci
 npm.cmd run build
 ```
 
-From `backend`, run `./.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider -m "not slow"`
-for the fast test selection. The command without `-m` runs the full suite.
+From `backend`, run `./.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider -m "not slow and not machine_exact"`
+for the fast test selection. Five exact-number tests need a
+[separate command](DEVELOPMENT.md#exact-number-tests).
 [Development commands](DEVELOPMENT.md)
 
 The [Coach reference set](backend/coach/reference_spots.json) freezes 192
 heads-up decisions with synthetic histories, expected actions, sizes,
 probabilities, and response hashes. From `backend`, run
 `./.venv/Scripts/python.exe -m coach.reference_spots` to verify every full
-answer and report quick-answer agreement.
+answer and report quick-answer agreement. Set `OPENBLAS_CORETYPE` to `Prescott`
+first, as the [exact-number tests](DEVELOPMENT.md#exact-number-tests) describe.
 
 Backend:
 
