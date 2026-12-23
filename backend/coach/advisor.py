@@ -9,7 +9,8 @@ from .speculation import StaleSpeculation
 from .store import solve_cache_revision
 
 
-_SOLVES = ExactCache[StreetSolve](4)  # one hand's streets plus an off-tree re-solve
+# One hand's streets plus an off-tree re-solve, with and without reads: the Coach shows both.
+_SOLVES = ExactCache[StreetSolve](8)
 _CAPTURE: list | None = None  # set only inside a presolve worker
 
 

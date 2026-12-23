@@ -3,13 +3,14 @@ import CoachReview from "./CoachReview";
 import CoachData from "./CoachData";
 import CoachMultiway from "./CoachMultiway";
 import { CardInput, PlayingCard, isTypingTarget } from "./CardInput";
+import { BaselinePlay, MixComparison, useBaseline } from "./AdviceComparison";
 import { AdvicePrefetch } from "./AdvicePrefetch";
+import { ACTION_TEXT, type ActionKind, describeLabel } from "./coachText";
 import { adoptGuestDrafts, type Draft, eraseHand, eraseLocal, PREFS, randomId, recover, type SavedHand, Slot, stale } from "./coachRecovery";
 import { access, type Access, coachFetch, UNPAIRED, whoami } from "./device";
 import { KeptHands, PairThisDevice } from "./Pairing";
 
 type Actor = "hero" | "villain";
-type ActionKind = "fold" | "check" | "call" | "bet" | "raise" | "all_in";
 type SpotAction = { actor: Actor; action: ActionKind; amount?: number | null };
 
 type SpotState = {
@@ -155,7 +156,6 @@ export function carriedStacks(stacks: { hero: string; villain: string }, net?: n
 
 type HandRecord = SavedHand & { result?: { showdown: boolean; hero_net: number | null } | null };
 
-const ACTION_TEXT: Record<ActionKind, string> = { fold: "Fold", check: "Check", call: "Call", bet: "Bet", raise: "Raise to", all_in: "All-in" };
 const STAT_TEXT: Record<string, string> = {
   vpip: "Plays hand (VPIP)", preflop_raise: "Raises preflop", limp: "Limps", three_bet: "3-bets",
   fold_to_raise: "Folds to a raise", aggressive: "Aggression", bet: "Bets when checked to",
@@ -218,13 +218,6 @@ function describeError(body: { detail?: unknown } | null, fallback: string): str
     else label = FIELD_LABELS[String(path[0])] ?? path.join(".");
     return label ? `${label}: ${message}` : message;
   }).join("; ");
-}
-
-function describeLabel(label: string): string {
-  const [kind, amount] = label.split("_");
-  if (label === "all_in") return "All-in";
-  if (amount) return `${kind === "bet" ? "Bet" : "Raise to"} ${amount}`;
-  return kind[0].toUpperCase() + kind.slice(1);
 }
 
 function foldedText(actions: SpotAction[]): string {
@@ -487,6 +480,8 @@ function HandEditor({ entry, initial }: { entry: Access; initial: Resume }) {
     hero_cards: heroCards, board, hero_position: position,
     small_blind: +blinds.small, big_blind: +blinds.big, hero_stack: +stacks.hero, villain_stack: +stacks.villain, actions,
   }), [heroCards, board, position, blinds, stacks, actions]);
+
+  const { baseline, retry: retryBaseline } = useBaseline(result, spot, result?.status === "hero_to_act" && result.adjusted === true, loading);
 
   const liveShowdown = !reviewMode && result?.status === "hand_complete" && result.summary.showdown;
   const shown = liveShowdown && villainCards.length === 2;
@@ -1196,8 +1191,10 @@ function HandEditor({ entry, initial }: { entry: Access; initial: Resume }) {
             {!quick && result.status === "hero_to_act" && (
               <div className="coach-advice">
                 <h3 className="coach-recommendation">Recommended: {ACTION_TEXT[result.advice.action]}{result.advice.amount ? ` ${result.advice.amount}` : ""}</h3>
+                {baseline && <BaselinePlay baseline={baseline} adjusted={result.advice} busy={loading} onRetry={retryBaseline} />}
                 {result.explain?.reason && <p className="coach-reason">{result.explain.reason}</p>}
                 {actionButtons("hero")}
+                {baseline && result.explain && <MixComparison baseline={baseline} adjusted={result.explain.options} />}
                 <details className="coach-details" open={showDetails} onToggle={(e) => setShowDetails(e.currentTarget.open)}>
                 <summary>Why: strategy mix, equity and their likely range</summary>
                 {result.explain && <CoachStrategy options={result.explain.options} />}

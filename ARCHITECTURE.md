@@ -335,6 +335,14 @@ the villain's legal actions, or a request for the next board cards.  Logged
 completed hands live in a local SQLite file and are replayed through the same
 `OpponentModel` to build profiles that `solver_adaptive` exploits.
 
+When a response is `adjusted`, `AdviceComparison.tsx` asks for the same spot
+with no opponent and `exploit: false`, and shows both. It starts only after the
+main advice is on screen and changes only its own state. The solve runs as a
+speculative request first, because the server can stop that kind when the
+browser disconnects; a normal request then reads the cached answer. The
+in-memory solve cache holds one hand's streets for both kinds of advice, so the
+extra solves do not push out the adjusted ones.
+
 The host's SQLite file is authoritative for Coach history. The browser keeps
 manual drafts and the original unconfirmed save request per database and hand.
 `coach/access.py` gives each request a level (host, paired or guest) in an ASGI

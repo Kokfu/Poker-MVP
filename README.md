@@ -49,6 +49,13 @@ its sample size over the last 50 hands and over all saved hands. It says
 rates differ by more than 15 percentage points. By default, advice uses
 all saved hands.
 
+When reads change the advice, Coach also shows the **GTO-style (no reads)**
+play for the same spot, with a table of how often each action is played
+without and with the reads. It loads after the main advice. Both plays are
+picked at random from their mix, so compare the percentages as well as the
+actions. GTO-style here means the solver's own approximation, with a few bet
+sizes and one street solved at a time. It is not an exact GTO solution.
+
 In offline development games with the same deals, carrying profiles
 between sessions cost 126 bb/100 against expert and 100 bb/100 against
 range expert across 48 matched sessions each. A lower cap on how much
