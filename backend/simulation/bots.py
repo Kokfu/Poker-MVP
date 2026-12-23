@@ -101,3 +101,11 @@ def _interpolating_solver(*args, **kwargs):
 
 
 OPT_IN_BOTS = {"solver_adaptive_interpolated": _interpolating_solver}
+
+# Test opponents with one human-like mistake each (simulation/leak_bots.py). The plain name
+# uses the development rate; the ``_holdout`` name uses the rate reserved for the final test.
+from functools import partial
+from .leak_bots import LEAK_BOTS, leak_bot_name
+
+OPT_IN_BOTS.update({leak_bot_name(name, setting): partial(bot, setting=setting)
+                    for name, bot in LEAK_BOTS.items() for setting in ("development", "holdout")})
