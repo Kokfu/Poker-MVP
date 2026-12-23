@@ -430,3 +430,7 @@ Built in step 18 (`solver_adaptive_sized`, off by default), pre-registered T1 in
 Both multiway range flags are off by default. The decision used a pre-registered synthetic holdout of 19,000 spots and a timed API check. See the [calibration report](autopilot/overnight/multiway-result-2026-12-12.md).
 
 December 19, 2026: after a re-test against a flat 1.5 s limit, the owner chose to turn both flags on by default ("version D") for 2-7 opponents; `=0` turns either off. With 8 opponents D failed its registered timing test, so both stay off there unless set to `1`. See the [re-test](autopilot/overnight/multiway-retest-result-2026-12-19.md) and the [change](autopilot/overnight/multiway-d-on-result-2026-12-19.md).
+
+## December 23, 2026 — Coach gain over GTO-style play: not proven
+
+A pre-registered paired test compared the Coach's strategy (`solver_adaptive` with capped locks) with plain `solver` over 230,400 hands. Against six bots with human-like mistakes the gain was +12.1 [-2.2, +27.2] bb/100: **not proven**. Against `expert` and `range_expert` it was +2.8 [-19.4, +24.9]: **no meaningful harm**. No gain was seen in hands 1-50 (+0.2 [-24.0, +25.0]). Strategy and defaults are unchanged. Next candidate: starting reads from a typical player type, tried on development seeds first. See the [report](autopilot/reports/gain-over-gto.md) and the [registration](autopilot/prereg-gain-over-gto.md).
