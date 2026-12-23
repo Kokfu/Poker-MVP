@@ -580,3 +580,38 @@ def test_disk_cache_write_runs_after_the_answer(monkeypatch, tmp_path):
         assert connection.execute("SELECT count(*) FROM exact_solves").fetchone() == (1,)
     finally:
         connection.close()
+
+
+def test_showing_unadjusted_advice_keeps_the_adjusted_solves_in_memory(monkeypatch, tmp_path):
+    """The Coach asks for both at every decision; the adjusted advice must not be solved again for that."""
+    store = HandStore(tmp_path / "side-by-side.sqlite")
+    opponent = "Synthetic"
+    # A saved bet gives the reads that make adjusted and unadjusted solves different cache entries.
+    store.add(opponent, spot_to_dict(spot(("villain", "raise", 250), ("hero", "call"), ("hero", "check"),
+                                          ("villain", "bet", 200), ("hero", "fold"),
+                                          board=("7h", "8d", "2c"), position="big_blind")))
+    called = [("villain", "raise", 250), ("hero", "call")]
+    checked = [("hero", "check"), ("villain", "check")]
+    board = ("7h", "8d", "2c", "Jd", "3s")
+    decisions = [spot(*called, *checked * street, board=board[:3 + street], position="big_blind") for street in range(3)]
+    facing_bet = spot(*called, *checked * 2, ("hero", "check"), ("villain", "bet", 250), board=board, position="big_blind")
+    solved = []
+    original = RangeSolver.solve
+
+    def solve(self, *args, **kwargs):
+        solved.append(1)
+        return original(self, *args, **kwargs)
+
+    monkeypatch.setattr(RangeSolver, "solve", solve)
+    monkeypatch.setenv("POKER_COACH_SOLVE_CACHE", "1")
+    monkeypatch.setenv("POKER_COACH_SOLVE_DISK_CACHE", "0")  # count memory misses only
+    monkeypatch.setenv("POKER_COACH_POSTFLOP_ITERATIONS", "8")
+    _SOLVES.clear()
+    counts = []
+    for item in (*decisions, facing_bet):
+        for exploit in (True, False):
+            solved.clear()
+            advise(item, opponent=opponent, exploit=exploit, store=store)
+            counts.append(len(solved))
+    _SOLVES.clear()
+    assert counts == [1, 1, 1, 1, 1, 1, 0, 0]

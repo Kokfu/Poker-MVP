@@ -575,6 +575,15 @@ section > .field { margin-bottom: 16px; }
 .coach-step > .primary { margin-top: 4px; }
 .coach-advice { border-color: var(--line); border-radius: 10px; background: var(--surface-2); }
 .coach-recommendation { font-size: 1.6rem; margin: 0 0 8px; color: var(--accent-strong); }
+/* The min-height keeps the buttons below still when the GTO-style play arrives. */
+.coach-baseline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; min-height: 1.9rem; margin: 0 0 8px; color: var(--text-2); }
+.coach-baseline p { margin: 0; }
+.coach-baseline strong { color: var(--text); }
+.coach-mix { max-width: 560px; margin: 14px 0; }
+.coach-mix caption { padding-bottom: 4px; text-align: left; font-weight: 600; }
+.coach-mix p { margin: 6px 0 0; }
+.coach-mix tbody tr:last-child th { border-bottom: 0; }
+@media (max-width: 520px) { .coach-baseline { min-height: 3.2rem; } }
 .coach-profile { background: var(--surface-2); }
 .coach-review label { max-width: 320px; }
 .equity-meter { position: relative; height: 12px; border-radius: 6px; background: var(--surface-raised); margin: 14px 0 10px; }
