@@ -20,27 +20,44 @@ Use that interpreter for all backend commands:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider -m "not machine_exact"
 .\.venv\Scripts\python.exe -m uvicorn main:app --reload
 ```
 
 `-p no:cacheprovider` avoids the non-blocking Pytest cache permission warning that can occur under OneDrive.
 
 Use the fast selection for the local edit-and-test cycle. It excludes
-the tests marked `slow`. The full command above runs every test. Run it
-on this PC before merging.
-
-Five tests marked `machine_exact` compare bit-exact numbers recorded on
-this PC (an AVX2 CPU). GitHub's runners have AVX-512, which rounds some
-sums differently, so GitHub Actions runs everything else as the required
-check and runs these five in a separate step that reports without failing.
+the tests marked `slow` and the five exact-number tests described below:
 
 ```powershell
 $env:OPENBLAS_NUM_THREADS = "1"
 $env:OMP_NUM_THREADS = "1"
 $env:MKL_NUM_THREADS = "1"
-.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider -m "not slow"
+.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider -m "not slow and not machine_exact"
 ```
+
+### Exact-number tests
+
+Before merging, run the full command above and then the five tests marked
+`machine_exact`:
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OPENBLAS_CORETYPE = "Prescott"
+.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider -m machine_exact
+Remove-Item Env:OPENBLAS_CORETYPE
+```
+
+These tests compare exact recorded numbers. NumPy's math library, OpenBLAS,
+picks its calculation code from the CPU, and each choice rounds differently.
+The recorded numbers match OpenBLAS's `Prescott` code. On an AMD Ryzen 5 3600
+all five pass with it, and all five fail with the default for that CPU (`Zen`)
+or with `Haswell`. So a failure without this setting does not mean the code
+changed.
+
+Use the setting only for these tests. It makes the main matrix product about
+half as fast, so remove it before starting the Coach or measuring speed.
+GitHub Actions runs these five in a separate step that reports without failing.
 
 ## Kuhn CFR research CLI
 
@@ -165,7 +182,7 @@ cd path\to\poker-analyzer-mvp\backend
 Run the complete backend regression after any match or shared `HandEngine` change:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider -m "not machine_exact"
 .\.venv\Scripts\python.exe -m pip check
 ```
 
@@ -549,7 +566,7 @@ without risking different floating-point results.
 
 Live Slumbot runs cannot resolve effects under about 200 bb/100 per 1,000 hands.
 
-**Running things.** Tests: `cd backend; .\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider` (full suite takes several minutes; a count is recorded in the latest `autopilot/reports/`). Frontend: `cd frontend; npm.cmd ci; npm.cmd run build`. Benchmarks: see "Phase 5 workflows" above (`simulation.duplicate_cli`, `simulation.slumbot_cli`); results go under `benchmark-results/` (mostly git-ignored; force-add what must be kept).
+**Running things.** Tests: `cd backend; .\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider -m "not machine_exact"` (takes several minutes; run the five [exact-number tests](#exact-number-tests) separately; a count is recorded in the latest `autopilot/reports/`). Frontend: `cd frontend; npm.cmd ci; npm.cmd run build`. Benchmarks: see "Phase 5 workflows" above (`simulation.duplicate_cli`, `simulation.slumbot_cli`); results go under `benchmark-results/` (mostly git-ignored; force-add what must be kept).
 
 **Coach API smoke test** (backend running on port 8000):
 
