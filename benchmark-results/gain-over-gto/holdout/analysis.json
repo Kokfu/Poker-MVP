@@ -1,0 +1,186 @@
+{
+  "checks": {
+    "between_arm_deal_mismatches": 0,
+    "coach_arm_wrong_weights": 0,
+    "deal_mismatches": 0,
+    "fallback_actions": 0,
+    "illegal_actions": 0,
+    "solver_arm_reads": 0,
+    "solver_fallback_actions": 0,
+    "wrong_plan": 0
+  },
+  "hand_ranges": {
+    "1-50": {
+      "controls": {
+        "estimate": 14.579444444444448,
+        "lower": -34.150680555555546,
+        "upper": 68.7891701388888
+      },
+      "leaky": {
+        "estimate": 0.2114814814814799,
+        "lower": -23.980494212962963,
+        "upper": 24.989524305555545
+      },
+      "opponents": {
+        "expert": -12.217777777777776,
+        "leak_honest": -4.639999999999997,
+        "leak_limper": -27.694444444444446,
+        "leak_nit": 20.391388888888887,
+        "leak_overbluff": -5.2197222222222255,
+        "leak_overfold": 7.322222222222223,
+        "leak_station": 11.109444444444438,
+        "range_expert": 41.37666666666667
+      }
+    },
+    "101-200": {
+      "controls": {
+        "estimate": -16.224722222222223,
+        "lower": -48.28202256944444,
+        "upper": 11.952064236111067
+      },
+      "leaky": {
+        "estimate": 11.294537037037037,
+        "lower": -10.031895833333332,
+        "upper": 31.804517361111103
+      },
+      "opponents": {
+        "expert": 1.9083333333333334,
+        "leak_honest": -15.818611111111112,
+        "leak_limper": 74.60013888888889,
+        "leak_nit": 46.25583333333333,
+        "leak_overbluff": -13.378888888888888,
+        "leak_overfold": -19.589861111111116,
+        "leak_station": -4.301388888888886,
+        "range_expert": -34.35777777777778
+      }
+    },
+    "51-100": {
+      "controls": {
+        "estimate": 29.110555555555557,
+        "lower": -21.15948958333333,
+        "upper": 81.85626388888889
+      },
+      "leaky": {
+        "estimate": 25.622638888888886,
+        "lower": -0.5418043981481313,
+        "upper": 51.94003124999996
+      },
+      "opponents": {
+        "expert": 47.54555555555556,
+        "leak_honest": 38.91416666666667,
+        "leak_limper": 38.24722222222222,
+        "leak_nit": -55.65611111111111,
+        "leak_overbluff": 82.91416666666666,
+        "leak_overfold": 37.72638888888889,
+        "leak_station": 11.589999999999996,
+        "range_expert": 10.675555555555555
+      }
+    }
+  },
+  "hands": 230400,
+  "opponents": {
+    "expert": {
+      "coach": 64.89701388888889,
+      "difference": {
+        "estimate": 9.786111111111111,
+        "lower": -19.640597222222222,
+        "upper": 42.02833506944443
+      },
+      "locked_share": 0.9572241754562196,
+      "session_sd": 94.27055183551762,
+      "solver": 55.11090277777778
+    },
+    "leak_honest": {
+      "coach": 77.63555555555556,
+      "difference": {
+        "estimate": 0.6592361111111101,
+        "lower": -27.646717013888885,
+        "upper": 31.52795312499996
+      },
+      "locked_share": 0.9613806820536195,
+      "session_sd": 93.63269682613823,
+      "solver": 76.97631944444444
+    },
+    "leak_limper": {
+      "coach": 119.67784722222223,
+      "difference": {
+        "estimate": 39.93826388888888,
+        "lower": -0.3731440972222241,
+        "upper": 78.89584722222222
+      },
+      "locked_share": 0.9676978081765895,
+      "session_sd": 125.78716612485246,
+      "solver": 79.73958333333333
+    },
+    "leak_nit": {
+      "coach": 83.03034722222223,
+      "difference": {
+        "estimate": 14.31173611111111,
+        "lower": -9.552184027777775,
+        "upper": 38.43722395833333
+      },
+      "locked_share": 0.951304347826087,
+      "session_sd": 73.30008066118015,
+      "solver": 68.7186111111111
+    },
+    "leak_overbluff": {
+      "coach": 63.55173611111112,
+      "difference": {
+        "estimate": 12.734166666666667,
+        "lower": -21.008951388888885,
+        "upper": 45.77992534722222
+      },
+      "locked_share": 0.9560275450095412,
+      "session_sd": 104.62651147909747,
+      "solver": 50.817569444444445
+    },
+    "leak_overfold": {
+      "coach": 39.46736111111111,
+      "difference": {
+        "estimate": 1.467222222222222,
+        "lower": -35.573480902777774,
+        "upper": 38.669140625
+      },
+      "locked_share": 0.9598341968911918,
+      "session_sd": 115.7917141446809,
+      "solver": 38.000138888888884
+    },
+    "leak_station": {
+      "coach": 84.23277777777778,
+      "difference": {
+        "estimate": 3.524166666666668,
+        "lower": -37.69648958333334,
+        "upper": 41.419059027777784
+      },
+      "locked_share": 0.9689021759230722,
+      "session_sd": 122.39444596409244,
+      "solver": 80.70861111111111
+    },
+    "range_expert": {
+      "coach": 69.70479166666667,
+      "difference": {
+        "estimate": -4.165833333333332,
+        "lower": -34.909279513888876,
+        "upper": 26.92041493055552
+      },
+      "locked_share": 0.9589441607642892,
+      "session_sd": 96.91136201631438,
+      "solver": 73.870625
+    }
+  },
+  "primary": {
+    "estimate": 12.10579861111111,
+    "lower": -2.1670677083333314,
+    "upper": 27.20952777777776,
+    "verdict": "not proven"
+  },
+  "safety": {
+    "estimate": 2.81013888888889,
+    "lower": -19.367407118055556,
+    "upper": 24.896038194444447,
+    "verdict": "no meaningful harm"
+  },
+  "sessions": 36,
+  "valid": true,
+  "worker_hours": 75.49436111111116
+}

@@ -183,7 +183,7 @@ def _play_sessions(config: DuplicateConfig, strategy: str, opponent: str, start:
                     else:
                         profile.showdowns[seat] = bot.showdown_model
         sides[strategy_seat] = {"seats": seats, "models": models, "profile": profile,
-                                "net": 0, "illegal": 0, "fallback": 0, "deals": []}
+                                "net": 0, "nets": [], "illegal": 0, "fallback": 0, "deals": []}
     for index in range(config.session_hands):
         seed = start + index
         for strategy_seat, side in sides.items():
@@ -213,6 +213,7 @@ def _play_sessions(config: DuplicateConfig, strategy: str, opponent: str, start:
                 side["profile"].observe_window(result["history"], side["seats"], notify_completed_hand,
                                                research.window, strategy_seat)
             side["net"] += net_a if strategy_seat == "a" else net_b
+            side["nets"].append(net_a if strategy_seat == "a" else net_b)
             side["illegal"] += result["illegal_actions"]
             side["fallback"] += len(result["illegal_diagnostics"])
             side["deals"].append((holes, tuple(result["state"].community_cards)))

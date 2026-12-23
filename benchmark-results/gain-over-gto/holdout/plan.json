@@ -1,0 +1,45 @@
+{
+  "arms": [
+    "solver",
+    "coach"
+  ],
+  "hands_per_seat": 200,
+  "opponents": {
+    "expert": {
+      "first_seed": 27600000,
+      "rate": null
+    },
+    "leak_honest": {
+      "first_seed": 27300000,
+      "rate": 0.75
+    },
+    "leak_limper": {
+      "first_seed": 27500000,
+      "rate": 0.6
+    },
+    "leak_nit": {
+      "first_seed": 27400000,
+      "rate": 0.5
+    },
+    "leak_overbluff": {
+      "first_seed": 27200000,
+      "rate": 0.6
+    },
+    "leak_overfold": {
+      "first_seed": 27100000,
+      "rate": 0.45
+    },
+    "leak_station": {
+      "first_seed": 27000000,
+      "rate": 0.6
+    },
+    "range_expert": {
+      "first_seed": 27700000,
+      "rate": null
+    }
+  },
+  "registration_commit": "264ee3eef97939ac44a44a79d887e2d19d489943",
+  "revision": "9b46dc876143a2b005c8a421b747d8469f7d3ea2",
+  "sessions": 36,
+  "setting": "holdout"
+}
