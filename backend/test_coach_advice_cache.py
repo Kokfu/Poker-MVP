@@ -457,12 +457,18 @@ def test_coach_store_closes_sqlite_connections_after_each_operation(monkeypatch,
         return connection
 
     monkeypatch.setattr("coach.store.sqlite3.connect", tracked_connect)
+    monkeypatch.setenv("COACH_BACKUP_DIR", str(tmp_path / "backups"))
     store = HandStore(tmp_path / "handles.sqlite")
+    assert closed == opened
     payload = spot_to_dict(spot(("hero", "fold")))
     store.add("practice", payload)
+    # First save also opens a writer lock, online backup source/destination
+    # and read-only verifier. Nested handles close in reverse order.
+    assert len(opened) == 6 and sorted(map(id, closed)) == sorted(map(id, opened))
     assert store.hands("practice") == [payload]
+    assert closed[-1] is opened[-1]
     assert store.delete_all() == 1
-    assert len(opened) == 5 and closed == opened
+    assert len(opened) == 9 and sorted(map(id, closed)) == sorted(map(id, opened))
 
 
 def test_default_solve_cache_lives_outside_the_synced_project_folder(monkeypatch, tmp_path):

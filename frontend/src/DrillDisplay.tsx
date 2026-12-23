@@ -1,4 +1,5 @@
 import { PlayingCard } from "./CardInput";
+import { coachFetch } from "./device";
 
 export const CATEGORIES = {
   preflop_open: "Preflop open",
@@ -23,7 +24,7 @@ export function actionName(action: Choice, amount?: number | null) {
 }
 
 export async function drillRequest<T>(path: string, body?: object): Promise<T> {
-  const response = await fetch(`/api/drills/${path}`, body === undefined ? { cache: "no-store" } : {
+  const response = await coachFetch(`/api/drills/${path}`, body === undefined ? { cache: "no-store" } : {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
   });
   const value = await response.json();

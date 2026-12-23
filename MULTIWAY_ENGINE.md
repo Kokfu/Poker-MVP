@@ -103,7 +103,8 @@ submitted action. Each table owns its own timer and lock.
 Completed public histories go into a SQLite database beside the configured
 Coach database. For `coach.sqlite`, the separate file is
 `coach.multiway.sqlite`. `MULTIWAY_HISTORY_DB_PATH` overrides this path
-for a scratch run. An idempotent table-and-hand key preserves one record
+for a scratch run. Only tables opened on the host computer or a paired device
+are stored. Guest hands last as long as the table. No route reads this file. An idempotent table-and-hand key preserves one record
 per completed hand.
 
 ## Coach review handoff

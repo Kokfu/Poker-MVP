@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CardInput, isTypingTarget } from "./CardInput";
+import { coachFetch } from "./device";
 
 type MultiwayAdvice = {
   opponents: number;
@@ -66,7 +67,7 @@ export default function CoachMultiway({ opponents, settings: initial }: { oppone
   useEffect(() => {
     const abort = new AbortController();
     // The settings depend on the opponent count: 8 opponents keep the old default (both off).
-    fetch(`/api/coach/multiway/settings?opponents=${opponents}`, { signal: abort.signal }).then(response =>
+    coachFetch(`/api/coach/multiway/settings?opponents=${opponents}`, { signal: abort.signal }).then(response =>
       response.ok ? response.json() : null
     ).then(settings => {
       if (abort.signal.aborted) return;
@@ -100,7 +101,7 @@ export default function CoachMultiway({ opponents, settings: initial }: { oppone
     request.current = pending;
     setLoading(true);
     try {
-      const response = await fetch("/api/coach/multiway", {
+      const response = await coachFetch("/api/coach/multiway", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ hero_cards: heroCards, board, opponents, pot: Number(pot) || 0, to_call: Number(toCall) || 0,
           ...(useRanges && actions.length ? { actions } : {}) }),

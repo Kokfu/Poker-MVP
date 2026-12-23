@@ -56,6 +56,12 @@ class PracticeRoute(APIRoute):
         handle = super().get_route_handler()
 
         async def bounded_request(request):
+            key = request.headers.get("authorization", "").removeprefix("Bearer ")
+            with _TABLES_LOCK:
+                table = _TABLES.get(key)
+                # A table that saves hands answers only to the host or device that opened it.
+                if table and table.client not in (None, request.scope["coach_client"]):
+                    raise HTTPException(404, "table unavailable")
             if request.method == "POST":
                 length = request.headers.get("content-length")
                 if request.headers.get("transfer-encoding") is not None:
@@ -130,7 +136,8 @@ def _grade_play(action, result):
 
 
 class PracticeTable:
-    def __init__(self, turn_seconds: int = _DEFAULT_TURN_SECONDS, opponent: str = _DEFAULT_OPPONENT):
+    def __init__(self, turn_seconds: int = _DEFAULT_TURN_SECONDS, opponent: str = _DEFAULT_OPPONENT,
+                 client: str | None = "host"):
         self.lock = Lock()
         self.review_lock = Lock()
         self.rate_lock = Lock()
@@ -140,8 +147,9 @@ class PracticeTable:
         self.turn_seconds = turn_seconds
         self.opponent = opponent
         self.source = token_urlsafe(24)
-        self.store = HandStore()
-        self.through_id = self.store.latest_hand_id()
+        self.client = client  # "host", a paired device ID, or None for a guest
+        self.store = HandStore() if client else None
+        self.through_id = self.store.latest_hand_id() if self.store else 0
         self.deadline: float | None = None
         self.timer: Timer | None = None
         self.bot = BOT_TYPES["solver_adaptive"](seed=randbits(63))
@@ -273,7 +281,8 @@ class PracticeTable:
         )
         if settled:
             try:
-                self.store.add(self.opponent, spot_to_dict(spot), practice_source=f"{self.source}:{self.hand}")
+                if self.store:
+                    self.store.add(self.opponent, spot_to_dict(spot), practice_source=f"{self.source}:{self.hand}")
             except SQLiteError as error:
                 raise HTTPException(503, "Coach could not save this hand. Try again.") from error
             self.profile.update(history)
@@ -307,7 +316,7 @@ class PracticeTable:
     def next_hand(self):
         if self.state["status"] != "complete":
             raise HTTPException(409, "finish the current hand first")
-        through_id = self.store.latest_hand_id()
+        through_id = self.store.latest_hand_id() if self.store else 0
         previous = self.hand, self.seed, self.trace, self.decisions, self.through_id
         self.hand += 1
         self.seed = randbits(63)
@@ -345,7 +354,7 @@ class PracticeTable:
         if revision not in self.reviewed:
             rows = []
             for street, spot, action, timed_out in hand.decisions:
-                result = advise(spot, self.opponent, store=self.store, through_id=hand.through_id,
+                result = advise(spot, self.opponent if self.store else None, store=self.store, through_id=hand.through_id,
                                 include_preflop_ev=True)
                 play = {"action": action.type, "amount": action.amount}
                 cost, mistake = _grade_play(action, result)
@@ -440,7 +449,7 @@ def create_table(request: Request, settings: TableSettings | None = None):
         _CREATING += 1
     table = None
     try:
-        table = PracticeTable(settings.turn_seconds, settings.opponent)
+        table = PracticeTable(settings.turn_seconds, settings.opponent, request.scope["coach_client"])
     finally:
         with _TABLES_LOCK:
             _CREATING -= 1
@@ -492,10 +501,7 @@ def review_session(authorization: TableKey = None):
     return _lookup(authorization).session_review()
 
 
-@router.delete("/table", status_code=204)
-def close_table(authorization: TableKey = None):
-    table = _lookup(authorization)
-    key = authorization[7:]
+def _close(key: str, table: PracticeTable):
     with table.lock, _TABLES_LOCK:
         if _TABLES.get(key) is table:
             del _TABLES[key]
@@ -503,4 +509,17 @@ def close_table(authorization: TableKey = None):
             if table.timer is not None:
                 table.timer.cancel()
             table.deadline = None
+
+
+def close_device_tables(client: str):
+    """Close the tables a removed device had open. Hands it finished stay saved."""
+    with _TABLES_LOCK:
+        tables = [(key, table) for key, table in _TABLES.items() if table.client == client]
+    for key, table in tables:
+        _close(key, table)
+
+
+@router.delete("/table", status_code=204)
+def close_table(authorization: TableKey = None):
+    _close(authorization[7:] if authorization else "", _lookup(authorization))
     return Response(status_code=204, headers={"Cache-Control": "no-store"})

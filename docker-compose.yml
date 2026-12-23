@@ -1,10 +1,13 @@
 services:
   backend:
     build: ./backend
-    ports: ["127.0.0.1:8000:8000"]
+    ports: ["127.0.0.1:8000:8000", "127.0.0.1:5173:5173"]
+    environment:
+      COACH_BACKUP_DIR: /backups
     volumes:
       # Coach hand logs (SQLite) persist across container rebuilds.
       - coach-data:/app/data
+      - coach-backups:/backups
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
       interval: 10s
@@ -12,10 +15,14 @@ services:
       retries: 3
   frontend:
     build: ./frontend
-    ports: ["127.0.0.1:5173:5173"]
+    network_mode: service:backend
+    environment:
+      API_PROXY: http://127.0.0.1:8000
+      COACH_COMPOSE_LOCAL: "1"
     depends_on:
       backend:
         condition: service_healthy
 
 volumes:
   coach-data:
+  coach-backups:

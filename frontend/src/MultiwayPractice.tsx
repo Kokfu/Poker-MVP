@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { isTypingTarget, PlayingCard } from "./CardInput";
 import "./multiway-practice.css";
+import { coachFetch } from "./device";
 
 type Action = "fold" | "check" | "call" | "bet" | "raise" | "all_in";
 type Baseline = "tight" | "equity" | "legal-random";
@@ -160,13 +161,13 @@ export default function MultiwayPractice() {
     if (key) headers.set("Authorization", `Bearer ${key}`);
     if (data) headers.set("Content-Type", "application/json");
     try {
-      const response = await fetch(API + path, { method, headers, body: data ? JSON.stringify(data) : undefined, cache: "no-store" });
+      const response = await coachFetch(API + path, { method, headers, body: data ? JSON.stringify(data) : undefined, cache: "no-store" });
       if (response.status === 404 && key) {
         forget();
         throw new Error("That table has expired.");
       }
       if (response.status === 409 && key) {
-        const latest = await fetch(API, { headers, cache: "no-store" });
+        const latest = await coachFetch(API, { headers, cache: "no-store" });
         if (latest.ok) accept(await latest.json());
       }
       if (!response.ok) {
@@ -236,7 +237,7 @@ export default function MultiwayPractice() {
       <header className="mw-header">
         <div>
           <h2 id="mw-heading">6-max practice</h2>
-          <p className="muted">Play chips · 25/50 blinds · 5,000 starting stack</p>
+          <p className="muted">Play chips · 25/50 blinds · 5,000 starting stack · hands stay out of Coach</p>
         </div>
         {table && <button type="button" className="secondary" disabled={pending} onClick={() => void send("DELETE")}>Close table</button>}
       </header>

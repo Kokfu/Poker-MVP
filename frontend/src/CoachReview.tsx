@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { coachFetch } from "./device";
 
 type Stat = { frequency: number | null; opportunities: number; occurrences: number; confidence: string };
 type Review = {
@@ -25,7 +26,7 @@ export default function CoachReview({ opponents }: { opponents: { name: string; 
     let current = true;
     setLoading(true); setError("");
     const query = opponent ? `?opponent=${encodeURIComponent(opponent)}` : "";
-    fetch(`/api/coach/review${query}`)
+    coachFetch(`/api/coach/review${query}`)
       .then(async (response) => {
         if (!response.ok) throw new Error("Could not load the review.");
         return response.json();

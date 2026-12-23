@@ -242,7 +242,7 @@ if ($share) {
 Write-Host ""
 Write-Host "  Notes:" -ForegroundColor DarkGray
 Write-Host "  - If Windows Firewall asks, allow Python on Private networks only." -ForegroundColor DarkGray
-Write-Host "  - Everyone shares one saved-hands file, and anyone who can open the page can delete saved hands." -ForegroundColor DarkGray
+Write-Host "  - Other devices are guests: advice and practice only, nothing saved. To use your own phone fully,`n    open localhost here and choose Coach > Saved data > Pair a phone." -ForegroundColor DarkGray
 Write-Host "    Only share the address on a network you trust (home Wi-Fi, not public hotspots)." -ForegroundColor DarkGray
 Write-Host "  - Logs: $CoachRunDir" -ForegroundColor DarkGray
 Write-Host ""

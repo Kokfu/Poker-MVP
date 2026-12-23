@@ -1,4 +1,7 @@
 from typing import Literal
+from coach.access import GUEST, AccessBoundary
+from coach.pairing import router as pairing_router
+from coach.recovery import router as recovery_router
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, StrictInt, field_validator, model_validator
@@ -37,6 +40,9 @@ app.include_router(multiway_practice_router)
 app.include_router(drills_router)
 app.include_router(drill_attempts_router)
 app.include_router(leaks_router)
+app.include_router(recovery_router)
+app.include_router(pairing_router)
+app.add_middleware(AccessBoundary)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type"])
 
 class AnalyzeRequest(BaseModel):
@@ -276,6 +282,8 @@ def coach_advise(request: CoachAdviseRequest, *, cancelled=None):
 
 @app.post("/api/coach/advise", name="coach_advise")
 async def coach_advise_endpoint(request: CoachAdviseRequest, http: Request):
+    if request.opponent and http.scope["coach_level"] == GUEST:
+        raise HTTPException(403, "This device is not paired with Coach. Pair it to use saved reads.")
     if http.headers.get("X-Coach-Speculative") == "1":
         from coach.speculation import speculate
 
@@ -309,11 +317,12 @@ def coach_advise_quick(request: CoachSpot):
 
 
 @app.post("/api/coach/hands")
-def coach_log_hand(request: CoachLogRequest, background: BackgroundTasks):
+def coach_log_hand(request: CoachLogRequest, background: BackgroundTasks, http: Request):
     from coach import refresh
     from coach.service import log_hand
     spot = request.to_spot()
-    result = _coach_call(log_hand, spot, request.opponent, save_id=request.save_id)
+    result = _coach_call(log_hand, spot, request.opponent, save_id=request.save_id,
+                         target=http.headers.get("x-coach-target"))
     # On by default (POKER_COACH_REFRESH_AFTER_LOG=0 turns it off); queued after the response is sent.
     background.add_task(refresh.after_log, spot, request.opponent)
     return result
@@ -352,7 +361,7 @@ def coach_opponent_hands(name: str):
 @app.delete("/api/coach/hands/{hand_id}")
 def coach_delete_hand(hand_id: int):
     from coach.store import HandStore
-    if not HandStore().delete_hand(hand_id):
+    if not _coach_call(HandStore().delete_hand, hand_id):
         raise HTTPException(status_code=404, detail="hand not found")
     return {"deleted": True}
 
@@ -376,7 +385,7 @@ def coach_storage():
 def coach_delete_all(confirm: Literal["delete-all"]):
     from coach import presolve
     from coach.store import HandStore
-    deleted = HandStore().delete_all()
+    deleted = _coach_call(HandStore().delete_all)
     presolve.clear()
     return {"deleted": deleted}
 

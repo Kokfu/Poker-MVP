@@ -305,7 +305,10 @@ def _build_profile(hands, observer=None, *, recent_model=None, recent_start=0) -
 
 
 def _display_models(store: HandStore, opponent: str) -> tuple[OpponentModel, OpponentModel]:
-    hands = store.hands(opponent)
+    return _models_from_hands(store.hands(opponent))
+
+
+def _models_from_hands(hands):
     recent = OpponentModel(VILLAIN)
     all_time = _build_profile(hands, recent_model=recent, recent_start=len(hands) - RECENT_PROFILE_HANDS)
     return all_time, recent
@@ -426,14 +429,21 @@ def _observe_river(advisor, engine, profile, started):
         getLogger(__name__).warning("River shadow output failed (%s)", type(error).__name__)
 
 
-def log_hand(spot: Spot, opponent: str, store: HandStore | None = None, *, save_id: str | None = None) -> dict[str, Any]:
+def log_hand(spot: Spot, opponent: str, store: HandStore | None = None, *, save_id: str | None = None,
+             target: str | None = None) -> dict[str, Any]:
     store = store or HandStore()
     status, payload, _ = _replay(spot)
     if status != "hand_complete":
         raise ValueError("only completed hands can be logged; finish entering the actions")
-    store.add(opponent, spot_to_dict(spot), save_id=save_id)
-    model, recent = _display_models(store, opponent)
-    store.save_sized_reads(opponent, {bucket: (v.opportunities, v.folds, v.calls, v.raises) for bucket, v in model.sized_stats.items()})
+    if spot.villain_cards and not payload["result"]["showdown"]:
+        raise ValueError("only enter shown cards at showdown")
+    if list(payload["result"]["state"].community_cards) != list(spot.board):
+        raise ValueError("remove any cards after the end of the hand")
+    store.add(opponent, spot_to_dict(spot), save_id=save_id, target=target)
+    hands = store.hands(opponent)
+    model, recent = _models_from_hands(hands)
+    store.save_sized_reads(opponent, {bucket: (v.opportunities, v.folds, v.calls, v.raises)
+                                     for bucket, v in model.sized_stats.items()}, expected_history=hands)
     return {"logged": True, "opponent_profile": profile_summary(model.snapshot(), recent=recent.snapshot())}
 
 
